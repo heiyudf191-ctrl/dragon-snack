@@ -120,6 +120,42 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
 .play-word{margin-top:10px;font-size:13px;color:#fff;text-shadow:1px 1px 0 var(--line);padding:3px 8px;border:2px solid var(--line);background:rgba(0,0,0,.35)}
 .play-word.on{background:var(--green);color:var(--accent-ink);text-shadow:none}
 .dbtn.locked i,.btn.locked{filter:grayscale(1) brightness(.7)}
+.focus{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.focus[data-phase="focus"]{border-color:var(--orange)}
+.focus[data-phase="short"],.focus[data-phase="long"]{border-color:var(--green)}
+.f-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.f-cycle{font-size:14px;color:var(--accent);letter-spacing:2px}
+.f-clock{font-size:72px;line-height:1;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:5px 5px 0 var(--line)}
+.focus[data-phase="focus"] .f-clock{color:var(--accent)}
+.focus[data-phase="short"] .f-clock,.focus[data-phase="long"] .f-clock{color:var(--lime)}
+.f-bar{height:12px;border:3px solid var(--line);background:var(--bg)}
+.f-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--orange) 0 8px,var(--accent) 8px 10px)}
+.f-phase{text-align:center;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.f-target{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.f-target select{flex:1;min-width:0;background:var(--bg);border:3px solid var(--line);padding:4px 6px;color:var(--ink)}
+.f-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.f-set summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.f-set-body{display:flex;flex-direction:column;gap:6px;padding:8px 0 0;font-size:14px}
+.f-set-body select{background:var(--bg);border:2px solid var(--line);padding:1px 4px;color:var(--ink)}
+.plan h3,.sub-title{font-size:18px;color:var(--accent);margin-top:4px}
+.sub-title small{font-size:13px;color:var(--muted)}
+.plan-row{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:2px dashed #566c86;font-size:14px}
+.plan-row.done .plan-title{color:var(--muted);text-decoration:line-through}
+.plan-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.plan-pomo{white-space:nowrap;font-variant-numeric:tabular-nums}
+.est-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.est-row b{font-weight:400;color:var(--ink);min-width:1.2em;text-align:center}
+.plan-btn{margin-left:auto;border:2px solid var(--line)!important;background:var(--bg)!important}
+.plan-btn.on{background:var(--accent)!important;color:var(--accent-ink)!important}
+.stats{padding:12px 14px;margin-top:12px}
+.stats p{margin:0}
+.stats canvas{width:100%;height:auto;margin:10px 0;border:3px solid var(--line);image-rendering:auto}
+.ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.ach{border:3px dashed #566c86;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}
+.ach b{font-weight:400;font-size:15px}
+.ach.got{border-style:solid;border-color:var(--line);background:var(--plum);color:var(--ink)}
+.ach.got b{color:var(--accent)}
+@media (max-width:480px){ .f-clock{font-size:56px} .ach-list{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .rules{padding:14px 16px}
 .rules summary{cursor:pointer;font-size:18px}
 .rules table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
@@ -309,10 +345,6 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         <button class="btn" type="submit">喂一口</button>
       </form>
       <div class="setting">
-        <label for="pomoSel">番茄钟</label>
-        <select id="pomoSel"><option value="15">15 分钟</option><option value="25">25 分钟</option><option value="45">45 分钟</option></select>
-      </div>
-      <div class="setting">
         <label for="temperSel">脾气</label>
         <select id="temperSel">
           <option value="mild">温和：3 天不高兴，7 天生气</option>
@@ -340,6 +372,31 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <p>把拖着没做的事，拆成 5 分钟就能做完的小零食。做完一口，喂小龙一口。一件事放太久没动静，小龙会先不高兴、再生气；动一下那件事，它就消气了。</p>
     </header>
 
+    <section class="focus box" id="focusPanel" aria-labelledby="t-focus" data-phase="idle">
+      <div class="f-head"><h2 class="sec-title" id="t-focus">专注台</h2><span class="f-cycle" id="fCycle"></span></div>
+      <div class="f-clock" id="fClock">25:00</div>
+      <div class="f-bar"><i id="fBar"></i></div>
+      <div class="f-phase" id="fPhase"></div>
+      <label class="f-target">专注在：<select id="fTarget"></select></label>
+      <div class="f-btns" id="fBtns"></div>
+      <details class="f-set">
+        <summary>计时设置</summary>
+        <div class="f-set-body">
+          <label>专注 <select id="fFocusMin"><option value="15">15 分钟</option><option value="25">25 分钟</option><option value="45">45 分钟</option><option value="50">50 分钟</option></select></label>
+          <label>短休息 <select id="fShortMin"><option value="5">5 分钟</option><option value="10">10 分钟</option></select></label>
+          <label>长休息（每 4 个番茄） <select id="fLongMin"><option value="15">15 分钟</option><option value="20">20 分钟</option><option value="30">30 分钟</option></select></label>
+          <label><input type="checkbox" id="fAuto"> 番茄结束后自动开始休息</label>
+          <label><input type="checkbox" id="fNotify"> 到点时弹出通知</label>
+          <span class="tip" id="fNotifyMsg">页面标签上也会显示倒计时，切到别的窗口也能看到。</span>
+        </div>
+      </details>
+      <div class="plan">
+        <h3>今日计划</h3>
+        <div id="planList"></div>
+        <p class="tip" id="planSum"></p>
+      </div>
+    </section>
+
     <section aria-labelledby="t-tasks">
       <h2 class="sec-title" id="t-tasks">在拖的事 <small>拆一步、做一步，都算动过它</small></h2>
       <form class="add" id="addForm">
@@ -363,9 +420,22 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         <tr><td>做完一整件事</td><td>一件宝物；5 步以上的大任务更容易出稀有</td></tr>
         <tr><td>拆一步 / 开沙漏 / 做一步</td><td>都算「动过它」，小龙会消气</td></tr>
         <tr><td>每种龙</td><td>还有自己的特长奖励，在图鉴里点开龙种就能看到</td></tr>
-        <tr><td>养法（成龙时决定形态）</td><td>认真分高 → 威武形（帅）；宠爱分高 → 萌系形（可爱）；常被惹生气 → 暴走形（狂野帅）；都不突出 → 平和形</td></tr>
+        <tr><td>专注台的一个番茄钟</td><td>喂 3 口；之后的休息时间就是玩耍时间（每 4 个番茄有一次长休息）</td></tr>
+        <tr><td>排进「今日计划」的事全部做完（至少 2 件）</td><td>计划宝箱</td></tr>
+        <tr><td>还有呢？</td><td>小龙长大后会变成什么样、隐藏徽章怎么拿……这些就留给你自己慢慢发现吧</td></tr>
       </table></div>
     </details>
+
+    <section aria-labelledby="t-stats">
+      <h2 class="sec-title" id="t-stats">专注记录</h2>
+      <div class="stats box">
+        <p id="statToday"></p>
+        <canvas id="statChart" width="560" height="150" aria-label="最近 7 天每天完成的番茄数"></canvas>
+        <p class="tip" id="statTotal"></p>
+      </div>
+      <h3 class="sub-title">隐藏徽章 <small id="achCount"></small></h3>
+      <div class="ach-list" id="achList"></div>
+    </section>
 
     <section aria-labelledby="t-dex">
       <h2 class="sec-title" id="t-dex">龙种图鉴 <small id="dexCount"></small></h2>
@@ -464,6 +534,15 @@ const SPECIES = {
   rock:  {name:"岩甲龙", nick:"小岩", desc:"不会飞，但背着一排石板，鼻子上一根角，尾巴是一把锤子。", unlock:{stat:"raised", n:1, text:"养大 1 只成龙，送去龙谷"}},
   star:  {name:"星辉龙", nick:"小星", desc:"身上的鳞片会一闪一闪，像把夜空披在身上。", unlock:{stat:"treasureKinds", n:8, text:"宝物架收集 8 种宝物"}}
 };
+// 解锁条件先只给一句模糊的线索，进度过半才说清楚
+const VAGUE = {frost:"好像和「坚持计时」有关……", storm:"好像和「把事情做完」有关……", tide:"好像和「喂了多少口」有关……",
+  plume:"好像和「温柔地对待它」有关……", cloud:"好像和「一起玩」有关……", bone:"好像和「龙的坏心情」有关……",
+  rock:"好像要先「送别一只龙」……", star:"好像和「收集亮晶晶的东西」有关……"};
+function unlockHint(k){
+  const u = SPECIES[k].unlock; if (!u) return "一开始就有";
+  const v = Math.min(u.n, statVal(u.stat));
+  return v / u.n >= .5 ? "解锁：" + u.text + "（" + v + "/" + u.n + "）" : "线索：" + VAGUE[k];
+}
 const SP_ORDER = ["shadow", "flame", "moss", "frost", "storm", "tide", "plume", "cloud", "bone", "rock", "star"];
 /* 每种龙的性格：怎么动（move）、多久犯困（sleepAfter 秒）、做事给什么额外奖励（perk） */
 const TRAITS = {
@@ -1050,9 +1129,9 @@ const STAT_KEYS = ["steps", "timers", "tasksDone", "bites", "pets", "plays", "ca
 function seedState(){
   const now = Date.now();
   return {
-    v:3, temper:"normal", lastSeen:now, treasures:{}, dex:{}, shinyDex:{}, history:[], pettedAt:0, lightsOff:false,
+    v:4, epoch:DATA_EPOCH, temper:"normal", lastSeen:now, treasures:{}, dex:{}, shinyDex:{}, history:[], pettedAt:0, lightsOff:false,
     stats:{steps:0, timers:0, tasksDone:0, bites:0, pets:0, plays:0, calms:0, raised:0}, unlocked:[],
-    pet:newPet("shadow", "小影"), needEgg:true, guideDone:false, playUntil:0, pomoMin:25,
+    pet:newPet("shadow", "小影"), needEgg:true, guideDone:false, playUntil:0,
     tasks:[]
   };
 }
@@ -1085,7 +1164,11 @@ function clean(s){
   if (s.guideDone === undefined) s.guideDone = s.tasks.length > 0;   // 老玩家不弹引导
   s.needEgg = !!s.needEgg;
   s.playUntil = Number(s.playUntil) || 0;
-  s.pomoMin = [15, 25, 45].indexOf(Number(s.pomoMin)) >= 0 ? Number(s.pomoMin) : 25;
+  s.focusSet = Object.assign({focus:25, short:5, long:15, autoBreak:true, notify:false}, s.focusSet || {});
+  s.days = s.days && typeof s.days === "object" ? s.days : {};
+  s.ach = s.ach && typeof s.ach === "object" ? s.ach : {};
+  s.setCount = Number(s.setCount) || 0;
+  s.epoch = DATA_EPOCH;
   s.stats.pomos = Math.max(0, Number(s.stats.pomos) || 0);
   s.combo = s.combo && typeof s.combo === "object" ? s.combo : {n:0, last:0};
   s.daily = s.daily && typeof s.daily === "object" ? s.daily : {date:"", steps:0, chest:false};
@@ -1094,7 +1177,16 @@ function clean(s){
   s.tasks.forEach(t => { t.created = Number(t.created) || Date.now(); t.touched = Number(t.touched) || t.created; });
   return s;
 }
-function loadLocal(){ try { const raw = localStorage.getItem(SAVE_KEY); return raw ? clean(JSON.parse(raw)) : null; } catch(e){ return null; } }
+// 存档版本号：改了这个数字，所有设备下次打开都会从头开始（新蛋、空待办、重新引导）
+const DATA_EPOCH = 2;
+function loadLocal(){
+  try {
+    const raw = localStorage.getItem(SAVE_KEY); if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || s.epoch !== DATA_EPOCH){ localStorage.removeItem(SAVE_KEY); return null; }
+    return clean(s);
+  } catch(e){ return null; }
+}
 function saveLocal(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){} }
 let state = loadLocal() || clean(seedState());
 function scheduleSave(){ state.lastSeen = Date.now(); saveLocal(); }
@@ -1348,7 +1440,7 @@ function frame(){
   const now = Date.now(), st = stageOf(state.pet.food), sp = state.pet.species, emo = emotion();
   if ((act === "eat" || act === "pet") && now > actUntil) act = "idle";
   const SA = sleepAfterMs();
-  if (act === "idle" && (state.lightsOff || (now - lastActive > SA && !timer))) act = "sleep";
+  if (act === "idle" && (state.lightsOff || (now - lastActive > SA && !timer && !(state.focus && state.focus.phase === "focus")))) act = "sleep";
   if (act === "sleep" && !state.lightsOff && now - lastActive < SA) act = "idle";
 
   // 情绪变了 / 生气时隔一阵念叨一次
@@ -1457,7 +1549,7 @@ function drawStats(emo, st){
 }
 let wasPlay = null;
 setInterval(() => {
-  tickN++; frame(); updatePreviews(tickN);
+  tickN++; frame(); updatePreviews(tickN); if (tickN % 2 === 0) focusTick();
   if (tickN % 8 === 0){ renderPlay(); const p = canPlay(); if (wasPlay === true && !p){ say("玩耍时间结束啦。去做下一件事吧，做完再来找我玩。"); game = null; } wasPlay = p; }
   if (tickN % 40 === 0) renderRewards();
 }, 125);
@@ -1551,6 +1643,7 @@ function renderPet(){
 }
 let confirmValley = false;
 function sendToValley(){
+  checkAch("valley");
   const p = state.pet;
   state.dex[p.species] = (state.dex[p.species] || 0) + 1;
   if (p.shiny) state.shinyDex[p.species] = (state.shinyDex[p.species] || 0) + 1;
@@ -1576,7 +1669,7 @@ function openPicker(forced){
     if (open) kids.push(h("span", {text:SPECIES[k].desc}));
     else {
       const v = Math.min(u.n, statVal(u.stat));
-      kids.push(h("span", {class:"hint", text:"解锁：" + u.text + "（" + v + "/" + u.n + "）"}));
+      kids.push(h("span", {class:"hint", text:unlockHint(k)}));
       const bar = h("div", {class:"prog"}, [h("i")]); bar.firstChild.style.width = (v / u.n * 100) + "%"; kids.push(bar);
     }
     box.appendChild(h("button", {class:"egg-card", type:"button", disabled:!open, onclick:open ? () => chooseEgg(k) : null}, kids));
@@ -1610,7 +1703,7 @@ function renderDex(){
     if (open || seen) kids.push(h("span", {class:"tag", text:TRAITS[k].tag}));
     if (seen) kids.push(h("p", {text:SPECIES[k].desc}));
     else if (open) kids.push(h("p", {text:"蛋已经解锁了，还没养大过。"}));
-    else { const v = Math.min(u.n, statVal(u.stat)); kids.push(h("span", {class:"hint", text:"解锁：" + u.text + "（" + v + "/" + u.n + "）"})); }
+    else kids.push(h("span", {class:"hint", text:unlockHint(k)}));
     if (n) kids.push(h("span", {class:"raised", text:"养大过 " + n + " 只" + (sh ? "（异色 " + sh + "）" : "") + "：" + names.slice(0, 3).join("、")}));
     else if (current) kids.push(h("span", {class:"raised", text:"正在养" + (state.pet.shiny ? "（异色！）" : "")}));
     kids.push(h("span", {class:"more", text:"点开看详情 ›"}));
@@ -1638,23 +1731,25 @@ function renderDexView(){
   tabs($("dxStages"), DX_STAGES, v.stage, x => { v.stage = x; });
   tabs($("dxMoods"), DX_MOODS, v.mood, x => { v.mood = x; });
   const got = state.forms[k] || {};
-  tabs($("dxForms"), FORM_ORDER.map(f => [f, FORMS[f].name + (got[f] ? " ✓" : "")]), v.form, x => { v.form = x; v.stage = 4; });
+  // 没见过的形态只显示问号，预览是灰色剪影
+  tabs($("dxForms"), FORM_ORDER.map(f => [f, f === "normal" || got[f] ? FORMS[f].name + (got[f] ? " ✓" : "") : "？？？形"]), v.form, x => { v.form = x; v.stage = 4; });
+  v.formHidden = v.form !== "normal" && !got[v.form];
   const info = $("dxInfo"); info.textContent = "";
   const row = (a, b) => { info.appendChild(h("dt", {text:a})); info.appendChild(h("dd", {text:b})); };
   if (!v.locked) row("样子", SPECIES[k].desc);
-  row("性格", tr.tag + "：" + tr.act);
-  row("特长奖励", tr.perk);
-  if (u) row("怎么解锁", u.text + "（现在 " + Math.min(u.n, statVal(u.stat)) + "/" + u.n + "）" + (isUnlocked(k) ? "　已解锁" : ""));
-  else row("怎么解锁", "一开始就有");
+  row("性格", v.locked ? "？？？" : tr.tag + "：" + tr.act);
+  row("特长奖励", v.locked ? "？？？（解锁后揭晓）" : tr.perk);
+  row("怎么解锁", isUnlocked(k) ? (u ? "已解锁" : "一开始就有") : unlockHint(k));
   const n = state.dex[k] || 0;
   row("养大过", n ? n + " 只" : "还没有");
-  row("进化形态", FORMS[v.form].name + "（" + FORMS[v.form].look + "）：" + FORMS[v.form].how);
+  const FCLUE = {cool:"听说和「专心」有关……", cute:"听说和「陪伴」有关……", wild:"听说和「拖延」有关……"};
+  row("进化形态", v.formHidden ? "还没见过这种形态。" + FCLUE[v.form] : FORMS[v.form].name + "（" + FORMS[v.form].look + "）：" + FORMS[v.form].how);
   row("已收集形态", FORM_ORDER.filter(f => got[f]).map(f => FORMS[f].name).join("、") || "还没有");
 }
 $("dxClose").addEventListener("click", () => { $("dexOverlay").hidden = true; dexView = null; });
 // 每帧刷新图鉴小屏幕（只刷看得见的）
 function updatePreviews(t){
-  if (dexView) renderPreview($("dxLcd"), dexView.sp, dexView.stage, dexView.mood, dexView.sim, t, dexView.locked, dexView.shiny, dexView.form);
+  if (dexView) renderPreview($("dxLcd"), dexView.sp, dexView.stage, dexView.mood, dexView.sim, t, dexView.locked || (dexView.formHidden && dexView.stage === 4), dexView.shiny, dexView.form);
   if (t % 2) return;
   dexLive.forEach(d => {
     const r = d.cv.getBoundingClientRect();
@@ -1689,6 +1784,7 @@ function feed(amount, fromEl, line){
     if (after > before){
       setTimeout(() => {
         sfx.up();
+        if (before === 0) checkAch("hatch");
         if (before === 0 && state.pet.shiny){ sfx.prize(); say("咔嚓——是稀有的异色" + SPECIES[state.pet.species].name + "！十颗蛋里才有一颗！"); }
         else if (after === 4){ const f = evolve(); sfx.prize(); say("进化了！长成了「" + SPECIES[state.pet.species].name + "·" + FORMS[f].name + "」（" + FORMS[f].look + "）！"); }
         else say(before === 0 ? pick(LINES.hatch) : "我长大了，现在是「" + STAGES[after].name + "」！");
@@ -1714,7 +1810,6 @@ function feed(amount, fromEl, line){
 }
 
 try { localStorage.removeItem(CUSTOM_KEY); } catch(e){}   // 「换成我的龙」已经删掉，顺手清掉旧图片
-$("pomoSel").addEventListener("change", function(){ state.pomoMin = Number(this.value) || 25; scheduleSave(); renderRewards(); });
 $("temperSel").addEventListener("change", function(){
   state.temper = TEMPERS[this.value] ? this.value : "normal"; scheduleSave(); renderTasks(); renderMeters();
   say({mild:"好，我会耐心一点。", normal:"好，照平常的脾气来。", fiery:"好！拖太久我可是会马上发火的！"}[state.temper]);
@@ -1822,8 +1917,8 @@ function renderRewards(){
   $("comboWord").textContent = c >= 2 ? "连击 ×" + c + "（10 分钟内再做一步能接上）" : "10 分钟内连着做完两步就开始连击";
   const sc = state.pet.score, st4 = stageOf(state.pet.food) === 4;
   $("evoWord").textContent = st4 ? "已经进化成「" + FORMS[state.pet.form || "normal"].name + "」" :
-    "认真 " + (sc.focus || 0) + " · 宠爱 " + (sc.love || 0) + " · 暴躁 " + (sc.rage || 0) + "　→ 现在会长成「" + FORMS[formLeaning()].name + "」";
-  $("pomoWord").textContent = (d.pomos || 0) ? "🍅".repeat(Math.min(8, d.pomos)) + "（" + d.pomos + " 个）" : "还没有。番茄钟专注 " + state.pomoMin + " 分钟算一个";
+    "认真 " + (sc.focus || 0) + " · 宠爱 " + (sc.love || 0) + " · 暴躁 " + (sc.rage || 0) + "　→ 长成成龙时揭晓";
+  $("pomoWord").textContent = (d.pomos || 0) ? "🍅".repeat(Math.min(8, d.pomos)) + "（" + d.pomos + " 个）" : "还没有。在专注台完成一个 " + state.focusSet.focus + " 分钟的番茄就算一个";
   renderPlay();
   $("perkTag").textContent = tr.tag;
   $("perkText").textContent = tr.perk;
@@ -1845,6 +1940,15 @@ function renderTasks(){
   active.forEach(t => {
     const left = t.steps.filter(s => !s.done).length, lv = staleLevel(t), d = daysIdle(t);
     const staleText = lv === 3 ? "放了 " + daysText(d) + " · 小龙生气了" : lv === 2 ? "放了 " + daysText(d) + " · 小龙不高兴" : lv === 1 ? "放了 " + daysText(d) : null;
+    const planBtn = h("button", {class:"x plan-btn" + (isToday(t) ? " on" : ""), type:"button", text:isToday(t) ? "★ 今天做" : "☆ 排进今天", onclick:() => { t.today = isToday(t) ? null : todayKey(); scheduleSave(); renderTasks(); renderFocus(); }});
+    const estRow = h("div", {class:"est-row"}, [
+      h("span", {text:"番茄：已用 " + (t.pomos || 0) + " 个 · 预计"}),
+      h("button", {class:"x", type:"button", "aria-label":"预计少一个番茄", text:"−", onclick:() => { t.est = Math.max(0, (t.est || 0) - 1); scheduleSave(); renderTasks(); renderPlan(); }}),
+      h("b", {text:String(t.est || 0)}),
+      h("button", {class:"x", type:"button", "aria-label":"预计多一个番茄", text:"+", onclick:() => { t.est = Math.min(12, (t.est || 0) + 1); scheduleSave(); renderTasks(); renderPlan(); }}),
+      h("span", {text:"个"}),
+      planBtn
+    ]);
     const head = h("div", {class:"task-head"}, [
       h("h3", {text:t.title}),
       staleText ? h("span", {class:"stale s" + lv, text:staleText}) : null,
@@ -1864,7 +1968,8 @@ function renderTasks(){
         if (at) acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:(at.mode === "pomo" ? "番茄钟" : "沙漏") + "进行中", onclick:() => { if (!timer) runTimer(); $("overlay").hidden = false; }}));
         else {
           acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:"沙漏5分钟", onclick:() => openTimer(t.id, s.id, "start")}));
-          acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:"番茄钟", onclick:() => openTimer(t.id, s.id, "pomo")}));
+          const fo = state.focus && state.focus.stepId === s.id;
+          acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:fo ? "番茄进行中" : "番茄钟", onclick:() => focusOnStep(t.id, s.id)}));
         }
         acts.appendChild(h("button", {class:"btn sm", type:"button", text:"做完了，喂龙", onclick:e => completeStep(t.id, s.id, e.currentTarget)}));
         acts.appendChild(h("button", {class:"x", type:"button", text:"×", "aria-label":"删掉这一步", onclick:() => { t.steps = t.steps.filter(x => x !== s); scheduleSave(); renderTasks(); }}));
@@ -1878,7 +1983,7 @@ function renderTasks(){
       t.steps.push({id:uid(), text:v, done:false}); touch(t); scheduleSave(); renderTasks(); renderMeters();
       const again = $(inpId); if (again) again.focus();
     }}, [inp, h("button", {class:"btn sm soft", type:"submit", text:"加一步"})]);
-    const card = h("article", {class:"task box" + (lv === 3 ? " angry" : lv === 2 ? " grumpy" : "")}, [head, list, form]);
+    const card = h("article", {class:"task box" + (lv === 3 ? " angry" : lv === 2 ? " grumpy" : "")}, [head, estRow, list, form]);
     if (!left) card.appendChild(h("p", {class:"tip", text:"步骤都做完了吗？再加一步，或者等小龙送你礼物。"}));
     box.appendChild(card);
   });
@@ -1901,12 +2006,15 @@ function completeStep(taskId, stepId, fromEl){
   const wasStale = staleLevel(t) >= 2;
   s.done = true; touch(t);
   state.stats.steps = (state.stats.steps || 0) + 1;
+  const idleDays = daysIdle(t);
+  dayRec().s++;
   const items = stepRewards(t, wasStale);
 
   const allDone = t.steps.every(x => x.done);
   let prizes = [];
   if (allDone){
     t.done = Date.now(); state.stats.tasksDone = (state.stats.tasksDone || 0) + 1;
+    checkAch("taskDone", {task:t, idleDays});
     const r = taskRewards(t); items.push(...r.items); prizes = r.prizes;
     prizes.forEach(giveTreasure); t.prize = prizes[0].id;
     setTimeout(() => { sfx.prize(); say(pick(LINES.taskDone) + " 找到了：" + prizes.map(p => p.name + "（" + RARITY[p.r] + "）").join("、") + "！"); renderShelf(); checkUnlocks(); }, 2600);
@@ -1915,8 +2023,8 @@ function completeStep(taskId, stepId, fromEl){
   logRewards(items, prizes.map(p => "宝物：" + p.name));
   grantPlay();
   feed(total, fromEl, rewardLine(items));
-  checkDailyChest();
-  scheduleSave(); renderTasks();
+  checkDailyChest(); checkPlanDone();
+  scheduleSave(); renderTasks(); renderFocus(); renderStats();
 }
 $("addForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -2130,12 +2238,14 @@ const GUIDE = [
   {id:"task", sel:"#addForm", wait:true,
    text:"写下一件你一直在拖的事，再点「放进零食罐」。很小的事也可以，比如「回那条消息」。"},
   {id:"step", sel:".task", text:"放进来的事会自动拆好第一步「只要打开它」。门槛低到不可能失败。做完就点「做完了，喂龙」，龙就能吃到 2 口。也可以在下面再拆几小步。"},
-  {id:"timer", sel:".task .acts", text:"不想动的时候点「沙漏5分钟」，先开个头；想认真做就点「番茄钟」，专心 25 分钟（长度可以在设置里改）。坚持到底都有奖励。"},
+  {id:"timer", sel:".task .acts", text:"不想动的时候点「沙漏5分钟」，先开个头；想认真做就点「番茄钟」，会跳到上面的专注台开始计时。"},
+  {id:"focus", sel:"#focusPanel", text:"这是专注台：专注 25 分钟 → 休息 5 分钟，每 4 个番茄有一次长休息。可以暂停，刷新页面也不会丢。时长和到点通知在「计时设置」里改。"},
+  {id:"plan", sel:".plan", text:"今日计划：在事情上点「☆ 排进今天」，再估一下要几个番茄。今天排的事全部做完，会有计划宝箱。"},
   {id:"play", sel:"#playWord", text:"重要规则：龙只能靠做事来喂。摸摸、小游戏、探险也都锁着，只有做完一件事（一步、一个沙漏或一个番茄钟）才会解锁 5 分钟玩耍时间。"},
   {id:"reward", sel:".rewards", text:"这是奖励板：一天做完 3 步能开今日宝箱，10 分钟内连着做会连击，还会记下今天完成了几个番茄。"},
   {id:"buttons", sel:".dbtns", text:"掌机按钮：摸摸它、看看状态、玩猜方向、关灯睡觉。孵化以后在玩耍时间里还能「带龙去探险」。"},
   {id:"angry", sel:"#t-tasks", text:"注意：一件事放太久没动，小龙会不高兴、再生气。动一下那件事（做一步、拆一步、开沙漏都算）它就消气了。"},
-  {id:"dex", sel:"#t-dex", text:"最后是图鉴：11 种龙、4 种进化形态，点开能看预览。养法不同，进化的样子也不同。就这些，开始吧！"}
+  {id:"dex", sel:"#t-stats", text:"下面有你的专注记录，还有图鉴和一些问号……它们会怎么揭开，就留给你慢慢发现吧。开始第一个番茄吧！"}
 ];
 let guideAt = -1;
 function startGuide(from){
@@ -2306,10 +2416,252 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeExplore();
 });
 
+/* ================= 专注台：番茄钟循环 + 今日计划 + 专注记录 ================= */
+// 一个循环 = 专注 → 短休息，每 4 个番茄换一次长休息。休息时间就是玩耍时间。
+function dayRec(k){ k = k || todayKey(); state.days[k] = state.days[k] || {p:0, m:0, s:0}; return state.days[k]; }
+function activeSteps(){
+  const out = [];
+  state.tasks.filter(t => !t.done).forEach(t => t.steps.filter(s => !s.done).forEach(s => out.push({t, s})));
+  return out;
+}
+function focusOnStep(taskId, stepId){
+  state.focusTarget = {taskId, stepId};
+  scheduleSave(); renderFocus();
+  $("focusPanel").scrollIntoView({block:"start", behavior:"smooth"});
+  if (!state.focus) startFocus("focus");
+}
+function startFocus(phase){
+  const fs = state.focusSet, min = phase === "focus" ? fs.focus : phase === "short" ? fs.short : fs.long;
+  const tg = phase === "focus" ? state.focusTarget : null;
+  state.focus = {phase, dur:min * MIN, ends:Date.now() + min * MIN, paused:false, remain:0, taskId:tg && tg.taskId, stepId:tg && tg.stepId};
+  if (phase === "focus"){
+    const t = tg && findTask(tg.taskId); if (t){ touch(t); renderTasks(); }
+    say("番茄开始！" + min + " 分钟里只做一件事，我在旁边陪你。");
+  } else {
+    state.playUntil = Math.max(state.playUntil || 0, state.focus.ends);
+    logRewards([], [(phase === "long" ? "长休息 " : "休息 ") + min + " 分钟 = 玩耍时间"]);
+    say(phase === "long" ? "连着 4 个番茄，辛苦了！好好休息 " + min + " 分钟，可以找我玩。" : "休息 " + min + " 分钟！这段时间可以摸我、玩游戏、去探险。");
+  }
+  scheduleSave(); renderFocus(); renderPlay(); sfx.beep();
+}
+function pauseFocus(){ const f = state.focus; if (!f || f.paused) return; f.paused = true; f.remain = Math.max(0, f.ends - Date.now()); scheduleSave(); renderFocus(); }
+function resumeFocus(){ const f = state.focus; if (!f || !f.paused) return; f.paused = false; f.ends = Date.now() + f.remain; scheduleSave(); renderFocus(); }
+function stopFocus(){
+  const f = state.focus; if (!f) return;
+  state.focus = null; scheduleSave(); renderFocus(); document.title = "小龙零食罐";
+  say(f.phase === "focus" ? "这个番茄先放下了。没关系，准备好了再来。" : "休息结束得早，好样的。");
+}
+function notifyMe(text){
+  if (!state.focusSet.notify || !("Notification" in window) || Notification.permission !== "granted") return;
+  try { new Notification("小龙零食罐", {body:text}); } catch(e){}
+}
+function chime(up){ (up ? [784, 988, 1175, 1568] : [1175, 988, 784]).forEach((f, i) => tone(f, i * .14, .18, "triangle", .09)); }
+function finishFocus(){
+  const f = state.focus; if (!f) return;
+  state.focus = null;
+  if (f.phase === "focus"){
+    const min = Math.round(f.dur / MIN), t = f.taskId && findTask(f.taskId), frost = state.pet.species === "frost";
+    addScore("focus", 2);
+    state.stats.timers = (state.stats.timers || 0) + 1; state.stats.pomos = (state.stats.pomos || 0) + 1;
+    const d = daily(); d.pomos = (d.pomos || 0) + 1;
+    const rec = dayRec(); rec.p++; rec.m += min;
+    if (t){ t.pomos = (t.pomos || 0) + 1; }
+    state.setCount = (state.setCount || 0) + 1;
+    const items = [{n:3, why:"完成一个番茄钟"}];
+    if (frost) items.push({n:2, why:"专注"});
+    logRewards(items);
+    feed(items.reduce((a, i) => a + i.n, 0), null, "番茄完成！专心了 " + min + " 分钟。" + (t ? "「" + t.title + "」用掉 " + t.pomos + " 个番茄了。" : ""));
+    checkAch("pomo", {hour:new Date().getHours()});
+    chime(true); notifyMe("番茄完成！休息一下吧。");
+    const next = state.setCount % 4 === 0 ? "long" : "short";
+    if (state.focusSet.autoBreak) startFocus(next);
+    else { state.pendingBreak = next; say("番茄完成！点「开始休息」就能玩一会儿。"); }
+  } else {
+    chime(false); notifyMe("休息结束，准备下一个番茄吧。");
+    say("休息结束。准备好了就开始下一个番茄吧。");
+  }
+  scheduleSave(); renderFocus(); renderTasks(); renderRewards(); renderStats();
+}
+function focusTick(){
+  const f = state.focus;
+  if (!f){ if (document.title !== "小龙零食罐") document.title = "小龙零食罐"; return; }
+  const left = f.paused ? f.remain : Math.max(0, f.ends - Date.now());
+  const sec = Math.ceil(left / 1000), txt = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  $("fClock").textContent = txt;
+  $("fBar").style.width = (100 - left / f.dur * 100) + "%";
+  document.title = (f.paused ? "⏸ " : "") + txt + " " + (f.phase === "focus" ? "专注中" : "休息中") + " · 小龙";
+  if (!f.paused && left <= 0) finishFocus();
+}
+function renderFocus(){
+  const f = state.focus, fs = state.focusSet, panel = $("focusPanel");
+  panel.dataset.phase = f ? f.phase : "idle";
+  const n = (state.setCount || 0) % 4;
+  $("fCycle").textContent = "本轮 " + "●".repeat(n) + "○".repeat(4 - n);
+  const names = {focus:"专注中", short:"短休息（玩耍时间）", long:"长休息（玩耍时间）"};
+  if (f){
+    const t = f.taskId && findTask(f.taskId), s = t && t.steps.find(x => x.id === f.stepId);
+    $("fPhase").textContent = (f.paused ? "已暂停 · " : "") + names[f.phase] + (s ? "：" + s.text : f.phase === "focus" ? "（没指定事情）" : "");
+  } else {
+    $("fClock").textContent = String(fs.focus).padStart(2, "0") + ":00";
+    $("fBar").style.width = "0%";
+    $("fPhase").textContent = state.pendingBreak ? "番茄完成！该休息了" : "准备好了就开始一个番茄";
+  }
+  // 专注目标下拉
+  const sel = $("fTarget"), cur = state.focusTarget;
+  sel.textContent = "";
+  sel.appendChild(h("option", {value:"", text:"不指定，先专注再说"}));
+  activeSteps().forEach(({t, s}) => { const o = h("option", {value:t.id + "|" + s.id, text:t.title + " → " + s.text}); if (cur && cur.stepId === s.id) o.selected = true; sel.appendChild(o); });
+  sel.disabled = !!f;
+  // 按钮
+  const b = $("fBtns"); b.textContent = "";
+  const B = (text, fn, cls) => b.appendChild(h("button", {class:"btn" + (cls ? " " + cls : ""), type:"button", text, onclick:fn}));
+  if (!f){
+    if (state.pendingBreak){ B("开始休息", () => { const p = state.pendingBreak; state.pendingBreak = null; startFocus(p); }); B("跳过休息，继续专注", () => { state.pendingBreak = null; startFocus("focus"); }, "soft"); }
+    else { B("开始专注 " + fs.focus + " 分钟", () => startFocus("focus")); B("只休息一下", () => startFocus("short"), "soft"); }
+  } else {
+    if (f.paused) B("继续", resumeFocus); else B("暂停", pauseFocus, "soft");
+    B(f.phase === "focus" ? "放弃这个番茄" : "结束休息", stopFocus, "soft");
+    if (f.phase === "focus" && f.stepId){ const tk = f.taskId, st = f.stepId; B("这一步做完了", () => { completeStep(tk, st, null); renderFocus(); }, "soft"); }
+  }
+  renderPlan();
+}
+$("fTarget").addEventListener("change", function(){
+  const v = this.value.split("|"); state.focusTarget = this.value ? {taskId:v[0], stepId:v[1]} : null; scheduleSave();
+});
+["fFocusMin", "fShortMin", "fLongMin"].forEach(id => $(id).addEventListener("change", function(){
+  const k = {fFocusMin:"focus", fShortMin:"short", fLongMin:"long"}[id];
+  state.focusSet[k] = Number(this.value); scheduleSave(); renderFocus(); renderRewards();
+}));
+$("fAuto").addEventListener("change", function(){ state.focusSet.autoBreak = this.checked; scheduleSave(); });
+$("fNotify").addEventListener("change", function(){
+  state.focusSet.notify = this.checked; scheduleSave();
+  if (this.checked && "Notification" in window && Notification.permission === "default") Notification.requestPermission().then(p => { if (p !== "granted"){ $("fNotify").checked = false; state.focusSet.notify = false; scheduleSave(); $("fNotifyMsg").textContent = "浏览器没允许通知，到点时只会响提示音。"; } });
+  if (this.checked && !("Notification" in window)) $("fNotifyMsg").textContent = "这个浏览器不支持通知，到点时会响提示音。";
+});
+function renderFocusSettings(){
+  const fs = state.focusSet;
+  $("fFocusMin").value = String(fs.focus); $("fShortMin").value = String(fs.short); $("fLongMin").value = String(fs.long);
+  $("fAuto").checked = !!fs.autoBreak; $("fNotify").checked = !!fs.notify;
+}
+
+/* ---------- 今日计划 ---------- */
+function isToday(t){ return t.today === todayKey(); }
+function renderPlan(){
+  const list = $("planList"); list.textContent = "";
+  const planned = state.tasks.filter(t => isToday(t));
+  if (!planned.length){
+    list.appendChild(h("p", {class:"tip", text:"还没有排今天的计划。在下面的事情上点「☆ 排进今天」，再估一下要几个番茄。"}));
+    $("planSum").textContent = "";
+    return;
+  }
+  let est = 0, used = 0, done = 0;
+  planned.forEach(t => {
+    est += t.est || 0; used += t.pomos || 0; if (t.done) done++;
+    const row = h("div", {class:"plan-row" + (t.done ? " done" : "")}, [
+      h("span", {class:"plan-check", text:t.done ? "✔" : "□"}),
+      h("span", {class:"plan-title", text:t.title}),
+      h("span", {class:"plan-pomo", text:"🍅 " + (t.pomos || 0) + " / " + (t.est || "?")})
+    ]);
+    list.appendChild(row);
+  });
+  $("planSum").textContent = "今天计划 " + planned.length + " 件，做完 " + done + " 件；预计 " + est + " 个番茄，已经用了 " + used + " 个。";
+}
+function checkPlanDone(){
+  const planned = state.tasks.filter(t => isToday(t)), d = daily();
+  if (planned.length >= 2 && planned.every(t => t.done) && !d.planBonus){
+    d.planBonus = true;
+    const tr = rollTreasure(1); giveTreasure(tr);
+    logRewards([{n:3, why:"今日计划全部完成"}], ["计划宝箱：" + tr.name]);
+    setTimeout(() => { sfx.prize(); say("今天的计划全部完成！计划宝箱里有：" + tr.name + "（" + RARITY[tr.r] + "）"); renderShelf(); }, 5200);
+    state.pet.food += 3;
+    checkAch("plan");
+  }
+}
+
+/* ---------- 专注记录 ---------- */
+function renderStats(){
+  const rec = dayRec(), total = Object.values(state.days).reduce((a, r) => a + (r.m || 0), 0);
+  $("statToday").textContent = "今天：" + rec.p + " 个番茄 · 专注 " + rec.m + " 分钟 · 做完 " + (rec.s || 0) + " 步";
+  $("statTotal").textContent = "一共：" + (state.stats.pomos || 0) + " 个番茄 · 专注 " + Math.floor(total / 60) + " 小时 " + (total % 60) + " 分钟 · 有专注记录的日子 " + Object.values(state.days).filter(r => r.p > 0).length + " 天";
+  // 最近 7 天的像素柱状图
+  const c = $("statChart"), g = c.getContext("2d"), W = c.width, H = c.height;
+  g.fillStyle = "#1a1c2c"; g.fillRect(0, 0, W, H);
+  const days = [], now = new Date();
+  for (let i = 6; i >= 0; i--){ const d = new Date(now.getTime() - i * DAY); const k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); days.push({k, label:(d.getMonth() + 1) + "/" + d.getDate(), p:(state.days[k] || {}).p || 0}); }
+  const maxP = Math.max(4, ...days.map(d => d.p)), bw = Math.floor(W / 7), base = H - 22, cell = 6;
+  g.font = "12px DotGothic16, monospace"; g.textAlign = "center";
+  days.forEach((d, i) => {
+    const x = i * bw + bw / 2, hh = Math.round(d.p / maxP * (base - 18) / cell) * cell;
+    g.fillStyle = i === 6 ? "#ffcd75" : "#a7f070";
+    for (let y = 0; y < hh; y += cell) g.fillRect(x - 12, base - y - cell + 1, 24, cell - 1);
+    g.fillStyle = "#94b0c2"; g.fillText(d.label, x, H - 6);
+    g.fillStyle = "#f4f4f4"; if (d.p) g.fillText(String(d.p), x, base - hh - 4);
+  });
+  g.fillStyle = "#566c86"; g.fillRect(0, base + 1, W, 1);
+  renderAch();
+}
+
+/* ---------- 隐藏徽章：没拿到之前都是问号 ---------- */
+const ACH = [
+  {id:"first",  name:"第一个番茄",   desc:"完成第一个番茄钟。"},
+  {id:"early",  name:"早起的番茄",   desc:"早上 8 点前完成一个番茄。"},
+  {id:"night",  name:"月下专注",     desc:"晚上 11 点以后完成一个番茄。"},
+  {id:"set4",   name:"一整轮",       desc:"连着完成 4 个番茄，迎来长休息。"},
+  {id:"farm",   name:"番茄农场",     desc:"一天完成 8 个番茄。"},
+  {id:"plan",   name:"计划通",       desc:"今天排的计划（至少 2 件）全部做完。"},
+  {id:"exact",  name:"神算子",       desc:"一件事实际用的番茄数和预计的一模一样（至少 2 个）。"},
+  {id:"week",   name:"七个专注日",   desc:"累计有 7 天专注过（不用连续）。"},
+  {id:"old",    name:"唤醒旧事",     desc:"做完一件放了 7 天以上的事。"},
+  {id:"hatch",  name:"破壳",         desc:"孵出第一只龙。"},
+  {id:"valley", name:"龙谷之友",     desc:"把一只成龙送去龙谷。"},
+  {id:"hundred",name:"百番茄",       desc:"一共完成 100 个番茄。"}
+];
+function giveAch(id){
+  if (state.ach[id]) return;
+  state.ach[id] = Date.now();
+  const a = ACH.find(x => x.id === id);
+  state.pet.food += 3;
+  logRewards([{n:3, why:"隐藏徽章「" + a.name + "」"}]);
+  setTimeout(() => { sfx.prize(); say("解锁隐藏徽章：「" + a.name + "」！" + a.desc); }, 1800);
+  scheduleSave(); renderAch();
+}
+function checkAch(ev, info){
+  const d = daily(), pomos = state.stats.pomos || 0;
+  if (ev === "pomo"){
+    giveAch("first");
+    if (info.hour < 8 && info.hour >= 4) giveAch("early");
+    if (info.hour >= 23 || info.hour < 4) giveAch("night");
+    if ((state.setCount || 0) % 4 === 0) giveAch("set4");
+    if ((d.pomos || 0) >= 8) giveAch("farm");
+    if (Object.values(state.days).filter(r => r.p > 0).length >= 7) giveAch("week");
+    if (pomos >= 100) giveAch("hundred");
+  }
+  if (ev === "plan") giveAch("plan");
+  if (ev === "taskDone"){
+    const t = info.task;
+    if ((t.est || 0) >= 2 && t.est === (t.pomos || 0)) giveAch("exact");
+    if (info.idleDays >= 7) giveAch("old");
+  }
+  if (ev === "hatch") giveAch("hatch");
+  if (ev === "valley") giveAch("valley");
+}
+function renderAch(){
+  const box = $("achList"); box.textContent = "";
+  let got = 0;
+  ACH.forEach(a => {
+    const has = !!state.ach[a.id]; if (has) got++;
+    box.appendChild(h("div", {class:"ach" + (has ? " got" : "")}, [
+      h("b", {text:has ? a.name : "？？？"}),
+      h("span", {text:has ? a.desc : "还没有发现。"})
+    ]));
+  });
+  $("achCount").textContent = "已发现 " + got + " / " + ACH.length;
+}
+
 /* ================= 启动 ================= */
 function renderAll(){
-  $("temperSel").value = state.temper; $("pomoSel").value = String(state.pomoMin);
-  renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn();
+  $("temperSel").value = state.temper; renderFocusSettings();
+  renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn(); renderFocus(); renderStats();
 }
 renderAll();
 if (stageOf(state.pet.food) === 4 && !state.pet.form) evolve();   // 旧存档里已经是成龙的，补一个形态
