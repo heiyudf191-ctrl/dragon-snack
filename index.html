@@ -156,6 +156,38 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
 .ach.got{border-style:solid;border-color:var(--line);background:var(--plum);color:var(--ink)}
 .ach.got b{color:var(--accent)}
 @media (max-width:480px){ .f-clock{font-size:56px} .ach-list{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* ---------- 分页：一次只看一块，不用一直往下滑 ---------- */
+.main > [data-page]{display:none}
+.main > [data-page].on{display:block}
+.main > .focus.on{display:flex}
+.tabbar{display:flex;gap:6px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20;background:var(--bg);padding:6px;border:4px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.tabbar button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--line);background:var(--panel-2);color:var(--ink);padding:6px 4px;font-size:15px;position:relative;-webkit-tap-highlight-color:transparent}
+.tabbar button i{font-style:normal;font-size:12px;width:20px;height:20px;line-height:16px;text-align:center;border:2px solid var(--line);background:var(--panel)}
+.tabbar button[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.tabbar button[aria-current="page"] i{background:var(--accent-ink);color:var(--accent)}
+.tabbar .dot{position:absolute;top:3px;right:5px;width:8px;height:8px;background:var(--orange);border:2px solid var(--line)}
+.tabbar .cnt{font-weight:400;font-size:11px;background:var(--orange);color:var(--accent-ink);border:2px solid var(--line);padding:0 4px;line-height:1.3}
+.tabbar .cnt:empty{display:none}
+.only-phone{display:none!important}
+.minibar{display:none}
+@media (max-width:840px){
+  .only-phone{display:flex!important}
+  .tabbar{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:30;border-width:4px 0 0;box-shadow:none;gap:4px;
+    padding:6px max(6px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 6px) max(6px,env(safe-area-inset-left,0px))}
+  .tabbar button{flex-direction:column;gap:2px;font-size:12px;padding:4px 2px}
+  .tabbar button i{width:22px;height:22px;line-height:18px;font-size:13px}
+  body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+  .intro{display:none}
+  body:not([data-tab="dragon"]) .side{display:none}
+  body[data-tab="dragon"] .main > [data-page]{display:none!important}
+  body[data-tab="dragon"] .minibar{display:none!important}
+  .minibar{display:flex;width:100%;align-items:center;gap:8px;border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 10px;font-size:13px;text-align:left;
+    position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:20;box-shadow:3px 3px 0 var(--line)}
+  .minibar .mb-name{color:var(--accent)}
+  .minibar .mb-sep{color:#566c86}
+  .minibar .mb-go{margin-left:auto;color:var(--muted)}
+  .main{gap:16px}
+}
 .rules{padding:14px 16px}
 .rules summary{cursor:pointer;font-size:18px}
 .rules table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
@@ -302,7 +334,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 <body>
 
 <div class="app">
-  <aside class="side">
+  <aside class="side" data-page="dragon">
     <div class="device" id="device" data-sp="shadow">
       <div class="dev-top">
         <div class="dname" id="dname"></div>
@@ -366,13 +398,21 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
   </aside>
 
   <main class="main">
+    <nav class="tabbar" id="tabbar" aria-label="分页">
+      <button type="button" data-tab="dragon" class="only-phone"><i>龙</i>小龙</button>
+      <button type="button" data-tab="focus"><i>钟</i>专注<b class="dot" id="dotFocus" hidden></b></button>
+      <button type="button" data-tab="todo"><i>单</i>待办<b class="cnt" id="cntTodo"></b></button>
+      <button type="button" data-tab="dex"><i>鉴</i>图鉴</button>
+      <button type="button" data-tab="record"><i>录</i>记录</button>
+    </nav>
+    <button type="button" class="minibar" id="minibar" aria-label="回到小龙"></button>
     <header class="intro">
       <h1>小龙零食罐</h1>
       <button class="btn sm soft guide-btn" type="button" id="guideBtn">玩法指南</button>
       <p>把拖着没做的事，拆成 5 分钟就能做完的小零食。做完一口，喂小龙一口。一件事放太久没动静，小龙会先不高兴、再生气；动一下那件事，它就消气了。</p>
     </header>
 
-    <section class="focus box" id="focusPanel" aria-labelledby="t-focus" data-phase="idle">
+    <section class="focus box" id="focusPanel" aria-labelledby="t-focus" data-phase="idle" data-page="focus">
       <div class="f-head"><h2 class="sec-title" id="t-focus">专注台</h2><span class="f-cycle" id="fCycle"></span></div>
       <div class="f-clock" id="fClock">25:00</div>
       <div class="f-bar"><i id="fBar"></i></div>
@@ -397,7 +437,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       </div>
     </section>
 
-    <section aria-labelledby="t-tasks">
+    <section aria-labelledby="t-tasks" data-page="todo">
       <h2 class="sec-title" id="t-tasks">在拖的事 <small>拆一步、做一步，都算动过它</small></h2>
       <form class="add" id="addForm">
         <input class="field" id="addInput" maxlength="60" placeholder="写一件你在拖的事，比如：回复那封邮件" aria-label="在拖的事">
@@ -406,7 +446,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="tasks" id="tasks"></div>
     </section>
 
-    <details class="rules box">
+    <details class="rules box" data-page="todo">
       <summary>奖励怎么拿？</summary>
       <div class="wrap"><table>
         <tr><th>做了什么</th><th>拿到什么</th></tr>
@@ -426,7 +466,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       </table></div>
     </details>
 
-    <section aria-labelledby="t-stats">
+    <section aria-labelledby="t-stats" data-page="record">
       <h2 class="sec-title" id="t-stats">专注记录</h2>
       <div class="stats box">
         <p id="statToday"></p>
@@ -437,19 +477,19 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="ach-list" id="achList"></div>
     </section>
 
-    <section aria-labelledby="t-dex">
+    <section aria-labelledby="t-dex" data-page="dex">
       <h2 class="sec-title" id="t-dex">龙种图鉴 <small id="dexCount"></small></h2>
       <p class="tip">点开任意一种龙，可以看它的动作预览、性格和特长奖励。养到「成龙」能送去龙谷，再挑一颗新蛋。一开始只有 3 种蛋，其余要达成条件才解锁；每颗蛋有 1/10 机会孵出异色龙。</p>
       <div class="dex" id="dex"></div>
     </section>
 
-    <section aria-labelledby="t-shelf">
+    <section aria-labelledby="t-shelf" data-page="dex">
       <h2 class="sec-title" id="t-shelf">宝物架 <small id="shelfCount"></small></h2>
       <p class="tip">每做完一整件事，小龙会从宝库里叼一件宝物送你。</p>
       <div class="shelf" id="shelf"></div>
     </section>
 
-    <div id="doneWrap"></div>
+    <div id="doneWrap" data-page="record"></div>
   </main>
 </div>
 
@@ -1606,7 +1646,7 @@ function drawStats(emo, st){
 let wasPlay = null;
 setInterval(() => {
   tickN++; frame(); updatePreviews(tickN); if (tickN % 2 === 0) focusTick();
-  if (tickN % 8 === 0){ renderPlay(); const p = canPlay(); if (wasPlay === true && !p){ say("玩耍时间结束啦。去做下一件事吧，做完再来找我玩。"); game = null; } wasPlay = p; }
+  if (tickN % 8 === 0){ renderPlay(); renderMinibar(); const p = canPlay(); if (wasPlay === true && !p){ say("玩耍时间结束啦。去做下一件事吧，做完再来找我玩。"); game = null; } wasPlay = p; }
   if (tickN % 40 === 0) renderRewards();
 }, 125);
 
@@ -1808,6 +1848,7 @@ function updatePreviews(t){
   if (dexView) renderPreview($("dxLcd"), dexView.sp, dexView.stage, dexView.mood, dexView.sim, t, dexView.locked || (dexView.formHidden && dexView.stage === 4), dexView.shiny, dexView.form);
   if (t % 2) return;
   dexLive.forEach(d => {
+    if (!d.cv.offsetParent) return;
     const r = d.cv.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     renderPreview(d.cv, d.sp, d.stage, "idle", d.sim, t, d.locked, d.shiny);
@@ -1850,7 +1891,7 @@ function feed(amount, fromEl, line){
   };
   const target = $("screen");
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!fromEl || reduce || !target.animate){ finish(); return; }
+  if (!fromEl || reduce || !target.animate || !target.offsetParent){ finish(); return; }
   const a = fromEl.getBoundingClientRect(), b = target.getBoundingClientRect();
   const fly = h("div", {class:"flying"}, [snackImg()]);
   fly.firstChild.style.width = "28px"; fly.firstChild.style.height = "28px";
@@ -2311,7 +2352,9 @@ function startGuide(from){
 function showGuide(){
   document.querySelectorAll(".coach-on").forEach(e => e.classList.remove("coach-on"));
   if (guideAt < 0 || guideAt >= GUIDE.length){ $("coach").hidden = true; guideAt = -1; state.guideDone = true; scheduleSave(); return; }
-  const g = GUIDE[guideAt], el = document.querySelector(g.sel);
+  const g = GUIDE[guideAt];
+  if (GUIDE_TAB[g.id]) setTab(GUIDE_TAB[g.id], true);
+  const el = document.querySelector(g.sel);
   if (el){ el.classList.add("coach-on"); el.scrollIntoView({block:"center", behavior:"smooth"}); }
   $("coachStep").textContent = (guideAt + 1) + " / " + GUIDE.length;
   $("coachText").textContent = g.text;
@@ -2483,7 +2526,7 @@ function activeSteps(){
 function focusOnStep(taskId, stepId){
   state.focusTarget = {taskId, stepId};
   scheduleSave(); renderFocus();
-  $("focusPanel").scrollIntoView({block:"start", behavior:"smooth"});
+  setTab("focus");
   if (!state.focus) startFocus("focus");
 }
 function startFocus(phase){
@@ -2714,12 +2757,46 @@ function renderAch(){
   $("achCount").textContent = "已发现 " + got + " / " + ACH.length;
 }
 
+/* ================= 分页 ================= */
+const TAB_KEY = "dragon-snack-tab";
+const isPhone = () => matchMedia("(max-width:840px)").matches;
+let curTab = "focus";
+function setTab(tab, noScroll){
+  if (tab === "dragon" && !isPhone()) tab = "focus";     // 电脑上小龙一直在左边，不用单独一页
+  curTab = tab;
+  document.body.dataset.tab = tab;
+  document.querySelectorAll(".main > [data-page]").forEach(el => el.classList.toggle("on", el.dataset.page === tab));
+  document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
+  try { localStorage.setItem(TAB_KEY, tab); } catch(e){}
+  if (!noScroll) window.scrollTo({top:0});
+  renderMinibar();
+}
+document.querySelectorAll("#tabbar button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+$("minibar").addEventListener("click", () => setTab("dragon"));
+matchMedia("(max-width:840px)").addEventListener("change", () => setTab(curTab, true));
+// 手机上不在「小龙」页时，顶上有一条小龙状态条
+function renderMinibar(){
+  const mb = $("minibar"), emo = emotion(), st = stageOf(state.pet.food), f = state.focus;
+  mb.textContent = "";
+  mb.appendChild(h("span", {class:"mb-name", text:state.pet.name}));
+  mb.appendChild(h("span", {text:st === 0 ? "龙蛋" : EMO[emo.k].word}));
+  if (f){ mb.appendChild(h("span", {class:"mb-sep", text:"|"})); mb.appendChild(h("span", {text:(f.phase === "focus" ? "专注 " : "休息 ") + $("fClock").textContent})); }
+  if (canPlay()){ mb.appendChild(h("span", {class:"mb-sep", text:"|"})); mb.appendChild(h("span", {text:"玩耍 " + playLeftText()})); }
+  mb.appendChild(h("span", {class:"mb-go", text:"看小龙 ›"}));
+  $("dotFocus").hidden = !f;
+  const n = state.tasks.filter(t => !t.done).length;
+  $("cntTodo").textContent = n ? String(n) : "";
+}
+const GUIDE_TAB = {egg:"dragon", task:"todo", step:"todo", timer:"todo", focus:"focus", plan:"focus", play:"dragon", reward:"dragon", buttons:"dragon", angry:"todo", dex:"record"};
+
 /* ================= 启动 ================= */
 function renderAll(){
   $("temperSel").value = state.temper; renderFocusSettings();
   renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn(); renderFocus(); renderStats();
 }
 renderAll();
+let savedTab = "focus"; try { savedTab = localStorage.getItem(TAB_KEY) || (state.tasks.length ? "focus" : "todo"); } catch(e){}
+setTab(state.needEgg ? "dragon" : savedTab, true);
 if (stageOf(state.pet.food) === 4 && !state.pet.form) evolve();   // 旧存档里已经是成龙的，补一个形态
 checkUnlocks();
 (function greet(){
