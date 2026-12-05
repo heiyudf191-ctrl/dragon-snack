@@ -102,6 +102,21 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
 .dxbox dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
 .dxbox dt{color:var(--muted)}
 .dxbox dd{margin:0}
+.intro{position:relative}
+.guide-btn{position:absolute;right:0;top:4px}
+@media (max-width:480px){ .guide-btn{position:static;margin-top:8px} }
+.coach{position:fixed;z-index:60;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  max-width:560px;margin:0 auto;padding:12px 14px;border-color:var(--accent)}
+.coach-top{display:flex;justify-content:space-between;color:var(--accent);font-size:14px}
+.coach p{margin:6px 0 8px;font-size:15px;line-height:1.6}
+.coach-row{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.coach-wait{flex:1;font-size:12px;color:var(--muted)}
+.coach-on{outline:4px dashed var(--accent)!important;outline-offset:4px;position:relative;z-index:5}
+.ex-hud{font-size:16px;min-height:1.5em;color:var(--accent);font-variant-numeric:tabular-nums}
+.ex-info{margin:0;font-size:13px;color:var(--muted)}
+.ex-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ex-jump{flex:1;min-height:56px;font-size:20px}
+#exLcd{touch-action:manipulation;cursor:pointer}
 .rules{padding:14px 16px}
 .rules summary{cursor:pointer;font-size:18px}
 .rules table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
@@ -290,6 +305,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <h3>奖励板</h3>
       <div class="rb-row"><span class="lab">今日小目标</span><span class="pips daily" id="dailyPips"></span><span class="val" id="dailyWord"></span></div>
       <div class="rb-row"><span class="lab">连击</span><span class="val" id="comboWord"></span></div>
+      <div class="rb-row"><span class="lab">探险券</span><span class="val" id="ticketWord"></span></div>
       <div class="rb-row"><span class="lab">进化倾向</span><span class="val" id="evoWord"></span></div>
       <div class="perk"><b id="perkTag"></b><span id="perkText"></span></div>
       <ul class="rlog" id="rewardLog"></ul>
@@ -327,6 +343,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
           <button class="ghost" id="exportBtn" type="button">导出备份</button>
           <button class="ghost" id="importBtn" type="button">导入备份</button>
           <button class="ghost" id="soundBtn" type="button"></button>
+          <button class="ghost" id="musicBtn" type="button"></button>
         </span>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
@@ -336,6 +353,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
   <main class="main">
     <header class="intro">
       <h1>小龙零食罐</h1>
+      <button class="btn sm soft guide-btn" type="button" id="guideBtn">玩法指南</button>
       <p>把拖着没做的事，拆成 5 分钟就能做完的小零食。做完一口，喂小龙一口。一件事放太久没动静，小龙会先不高兴、再生气；动一下那件事，它就消气了。</p>
     </header>
 
@@ -388,6 +406,27 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
     <div class="clock" id="clock">5:00</div>
     <p class="msg" id="timerMsg"></p>
     <div class="row" id="timerRow"></div>
+  </div>
+</div>
+
+<div class="coach box" id="coach" hidden role="dialog" aria-live="polite" aria-label="新手引导">
+  <div class="coach-top"><b>新手引导</b><span id="coachStep"></span></div>
+  <p id="coachText"></p>
+  <div class="coach-row"><span class="coach-wait" id="coachWait"></span><button class="x" type="button" id="coachSkip">跳过引导</button><button class="btn sm" type="button" id="coachNext">下一步</button></div>
+</div>
+
+<div class="overlay" id="exOverlay" hidden>
+  <div class="dxbox box" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+    <h2 id="exTitle">带龙去探险</h2>
+    <canvas id="exLcd" width="640" height="320" aria-label="探险画面，点一下跳"></canvas>
+    <div class="ex-hud" id="exHud"></div>
+    <p class="ex-info" id="exInfo"></p>
+    <p class="ex-info" id="exTickets"></p>
+    <div class="ex-row">
+      <button class="btn" type="button" id="exStart">出发！</button>
+      <button class="btn ex-jump" type="button" id="exJump" hidden>跳！</button>
+      <button class="btn soft" type="button" id="exClose">回家</button>
+    </div>
   </div>
 </div>
 
@@ -1027,10 +1066,9 @@ function seedState(){
   const now = Date.now();
   return {
     v:3, temper:"normal", lastSeen:now, treasures:{}, dex:{}, shinyDex:{}, history:[], pettedAt:0, lightsOff:false,
-    stats:{steps:1, timers:0, tasksDone:0, bites:2, pets:0, plays:0, calms:0, raised:0}, unlocked:[],
-    pet:Object.assign(newPet("shadow", "小影"), {food:2}),
-    tasks:[{ id:uid(), title:"整理参考图文件夹（示例，可删除）", created:now, touched:now, done:null, prize:null,
-      steps:[{id:uid(), text:"只要打开那个文件夹就行", done:true},{id:uid(), text:"把桌面上的图拖进去", done:false},{id:uid(), text:"挑出 5 张最喜欢的", done:false}] }]
+    stats:{steps:0, timers:0, tasksDone:0, bites:0, pets:0, plays:0, calms:0, raised:0}, unlocked:[],
+    pet:newPet("shadow", "小影"), needEgg:true, guideDone:false, tickets:0,
+    tasks:[]
   };
 }
 function clean(s){
@@ -1059,6 +1097,9 @@ function clean(s){
   s.pet.score = s.pet.score && typeof s.pet.score === "object" ? s.pet.score : {focus:0, love:0, rage:0};
   if (!FORMS[s.pet.form]) s.pet.form = null;
   s.forms = s.forms && typeof s.forms === "object" ? s.forms : {};
+  if (s.guideDone === undefined) s.guideDone = s.tasks.length > 0;   // 老玩家不弹引导
+  s.needEgg = !!s.needEgg;
+  s.tickets = Math.max(0, Math.min(5, Number(s.tickets) || 0));
   s.combo = s.combo && typeof s.combo === "object" ? s.combo : {n:0, last:0};
   s.daily = s.daily && typeof s.daily === "object" ? s.daily : {date:"", steps:0, chest:false};
   s.log = Array.isArray(s.log) ? s.log.slice(0, 20) : [];
@@ -1513,6 +1554,7 @@ function renderPet(){
   $("lightLabel").textContent = state.lightsOff ? "开灯" : "关灯";
   const acts = $("devActions"); acts.textContent = "";
   if (st === 0) acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:"换一颗蛋", onclick:() => openPicker(false)}));
+  if (st > 0) acts.appendChild(h("button", {class:"btn sm", type:"button", id:"exploreBtn", text:"带龙去探险（券 " + exTickets() + "）", onclick:openExplore}));
   if (st === 4){
     if (confirmValley) acts.appendChild(h("span", {style:"font-size:13px;color:#fff;text-shadow:1px 1px 0 #0b0c16", text:"送它去龙谷？它会被记进图鉴。"}));
     acts.appendChild(h("button", {class:"btn sm", type:"button", text:confirmValley ? "送它去" : "送它去龙谷", onclick:() => {
@@ -1538,10 +1580,11 @@ function sendToValley(){
 /* ================= 选蛋 ================= */
 let pickerForced = false;
 function openPicker(forced){
-  pickerForced = forced;
-  $("pickerTitle").textContent = forced ? "挑一颗新的龙蛋" : "换一颗龙蛋";
-  $("pickerSub").textContent = forced ? "上一只龙已经去了龙谷。这次想养哪一种？" : "现在还是蛋，可以换成别的龙种，已经喂的口数会保留。";
-  $("pickerClose").hidden = forced;
+  const first = forced === "first";
+  pickerForced = !!forced;
+  $("pickerTitle").textContent = first ? "挑你的第一颗龙蛋" : forced ? "挑一颗新的龙蛋" : "换一颗龙蛋";
+  $("pickerSub").textContent = first ? "一开始有 3 种蛋可以挑，别的龙种要在玩的过程中解锁。点开图鉴能先看它们长大后的样子。" : forced ? "上一只龙已经去了龙谷。这次想养哪一种？" : "现在还是蛋，可以换成别的龙种，已经喂的口数会保留。";
+  $("pickerClose").hidden = !!forced;
   const box = $("eggs"); box.textContent = "";
   SP_ORDER.forEach(k => {
     const u = SPECIES[k].unlock, open = isUnlocked(k);
@@ -1555,13 +1598,14 @@ function openPicker(forced){
     box.appendChild(h("button", {class:"egg-card", type:"button", disabled:!open, onclick:open ? () => chooseEgg(k) : null}, kids));
   });
   $("pickerOverlay").hidden = false;
-  const first = box.querySelector("button"); if (first) first.focus();
+  const firstBtn = box.querySelector("button"); if (firstBtn) firstBtn.focus();
 }
 function chooseEgg(k){
   if (pickerForced) state.pet = newPet(k, SPECIES[k].nick);
   else state.pet.species = k;
   $("pickerOverlay").hidden = true; scheduleSave(); renderPet(); renderDex();
   say("这是一颗" + SPECIES[k].name + "的蛋。喂 " + (STAGES[1].min - state.pet.food) + " 口就会孵化。");
+  if (state.needEgg){ state.needEgg = false; scheduleSave(); guideDone("egg"); }
 }
 $("pickerClose").addEventListener("click", () => { $("pickerOverlay").hidden = true; });
 
@@ -1889,6 +1933,8 @@ function renderRewards(){
   const sc = state.pet.score, st4 = stageOf(state.pet.food) === 4;
   $("evoWord").textContent = st4 ? "已经进化成「" + FORMS[state.pet.form || "normal"].name + "」" :
     "认真 " + (sc.focus || 0) + " · 宠爱 " + (sc.love || 0) + " · 暴躁 " + (sc.rage || 0) + "　→ 现在会长成「" + FORMS[formLeaning()].name + "」";
+  $("ticketWord").textContent = exTickets() + " 张（做完一步 +1，最多存 5 张；每天另送 1 张）";
+  const eb = $("exploreBtn"); if (eb) eb.textContent = "带龙去探险（券 " + exTickets() + "）";
   $("perkTag").textContent = tr.tag;
   $("perkText").textContent = tr.perk;
   const ul = $("rewardLog"); ul.textContent = "";
@@ -1961,6 +2007,8 @@ function completeStep(taskId, stepId, fromEl){
   s.done = true; touch(t);
   state.stats.steps = (state.stats.steps || 0) + 1;
   const items = stepRewards(t, wasStale);
+  const hadMax = (state.tickets || 0) >= 5;
+  state.tickets = Math.min(5, (state.tickets || 0) + 1);
   const allDone = t.steps.every(x => x.done);
   let prizes = [];
   if (allDone){
@@ -1970,7 +2018,7 @@ function completeStep(taskId, stepId, fromEl){
     setTimeout(() => { sfx.prize(); say(pick(LINES.taskDone) + " 找到了：" + prizes.map(p => p.name + "（" + RARITY[p.r] + "）").join("、") + "！"); renderShelf(); checkUnlocks(); }, 2600);
   }
   const total = items.reduce((a, i) => a + i.n, 0);
-  logRewards(items, prizes.map(p => "宝物：" + p.name));
+  logRewards(items, prizes.map(p => "宝物：" + p.name).concat(hadMax ? [] : ["探险券 +1"]));
   feed(total, fromEl, rewardLine(items));
   checkDailyChest();
   scheduleSave(); renderTasks();
@@ -1982,6 +2030,7 @@ $("addForm").addEventListener("submit", e => {
   const t = {id:uid(), title:v, created:now, touched:now, done:null, prize:null, steps:[{id:uid(), text:"只要打开它／开个头就行", done:false}]};
   state.tasks.unshift(t); $("addInput").value = "";
   scheduleSave(); renderTasks(); say(pick(LINES.addTask));
+  guideDone("task");
   const ni = $("step-" + t.id); if (ni) ni.focus();
 });
 $("quickForm").addEventListener("submit", function(e){
@@ -2060,16 +2109,284 @@ document.addEventListener("keydown", e => {
   else if (!$("dexOverlay").hidden){ $("dexOverlay").hidden = true; dexView = null; }
 });
 
+/* ================= 背景音乐：程序即时生成的原创 8-bit 小曲 ================= */
+const MUSIC_KEY = "dragon-snack-music";
+let musicOn = false; try { musicOn = localStorage.getItem(MUSIC_KEY) === "on"; } catch(e){}
+const Music = {iv:null, next:0, step:0, mode:"home", pat:null, master:null, noise:null};
+const SONGS = {
+  home:   {bpm:88,  seed:11, roots:[0, 9, 5, 7, 0, 9, 2, 7], lead:"square",   vol:.035},
+  explore:{bpm:136, seed:29, roots:[0, 5, 7, 0, 9, 5, 7, 7], lead:"square",   vol:.04},
+  night:  {bpm:66,  seed:5,  roots:[0, 5, 9, 7, 0, 5, 7, 0], lead:"triangle", vol:.03}
+};
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// 用五声音阶随机写一段 8 小节旋律（每次同一首歌生成的都一样）
+function makePattern(song){
+  const R = rng(song.seed), scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21], mel = [];
+  let idx = 4;
+  song.roots.forEach((root, bar) => {
+    for (let e = 0; e < 8; e++){
+      const rest = R() < (e % 2 ? .45 : .15);
+      if (rest || (bar % 4 === 3 && e >= 6)){ mel.push(null); continue; }
+      idx = Math.max(0, Math.min(scale.length - 1, idx + Math.round((R() - .5) * 3.2)));
+      const chordTone = [root, root + 4, root + 7].map(v => v % 12);
+      let note = scale[idx];
+      if (e % 4 === 0 && chordTone.indexOf(note % 12) < 0) note = chordTone[Math.floor(R() * 3)] + 12;
+      mel.push(72 + note);
+    }
+  });
+  return {mel, roots:song.roots};
+}
+const midiHz = m => 440 * Math.pow(2, (m - 69) / 12);
+function ensureAudio(){
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === "suspended") actx.resume();
+  if (!Music.master){
+    Music.master = actx.createGain(); Music.master.gain.value = 1;
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400;
+    Music.master.connect(lp); lp.connect(actx.destination);
+    const len = actx.sampleRate * .05, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    Music.noise = buf;
+  }
+}
+function note(freq, at, dur, type, vol){
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, at);
+  g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(vol, at + .01);
+  g.gain.setValueAtTime(vol, at + dur * .6); g.gain.linearRampToValueAtTime(0.0001, at + dur);
+  o.connect(g); g.connect(Music.master); o.start(at); o.stop(at + dur + .02);
+}
+function hat(at, vol){
+  const s = actx.createBufferSource(), g = actx.createGain(), hp = actx.createBiquadFilter();
+  hp.type = "highpass"; hp.frequency.value = 6000; s.buffer = Music.noise; g.gain.value = vol;
+  s.connect(hp); hp.connect(g); g.connect(Music.master); s.start(at);
+}
+function musicMode(){ return exRun ? "explore" : (act === "sleep" || state.lightsOff) ? "night" : "home"; }
+function schedule(){
+  const mode = musicMode();
+  if (mode !== Music.mode || !Music.pat){ Music.mode = mode; Music.pat = makePattern(SONGS[mode]); Music.step = 0; }
+  const song = SONGS[Music.mode], eighth = 60 / song.bpm / 2, P = Music.pat, n = P.mel.length;
+  while (Music.next < actx.currentTime + .2){
+    const i = Music.step % n, bar = Math.floor(i / 8), t = Music.next;
+    if (P.mel[i]) note(midiHz(P.mel[i]), t, eighth * .9, song.lead, song.vol);
+    if (i % 4 === 0){ const r = 48 + P.roots[bar]; note(midiHz(i % 8 === 0 ? r : r + 7), t, eighth * 1.8, "triangle", song.vol * 1.6); }
+    if (i % 2 === 1 && Music.mode !== "night") hat(t, song.vol * .5);
+    Music.next += eighth; Music.step++;
+  }
+}
+function startMusic(){
+  try {
+    ensureAudio();
+    if (Music.iv) return;
+    Music.next = actx.currentTime + .1; Music.pat = null;
+    Music.iv = setInterval(schedule, 25);
+  } catch(e){}
+}
+function stopMusic(){ clearInterval(Music.iv); Music.iv = null; }
+function renderMusicBtn(){ $("musicBtn").textContent = musicOn ? "音乐：开" : "音乐：关"; }
+$("musicBtn").addEventListener("click", () => {
+  musicOn = !musicOn; try { localStorage.setItem(MUSIC_KEY, musicOn ? "on" : "off"); } catch(e){}
+  if (musicOn) startMusic(); else stopMusic();
+  renderMusicBtn();
+});
+// 浏览器不允许网页自己出声，所以等你第一次点页面时再开始播
+window.addEventListener("pointerdown", function once(){ if (musicOn) startMusic(); window.removeEventListener("pointerdown", once); });
+
+/* ================= 新手引导 ================= */
+// 第一次打开：先挑蛋 → 写下第一件待办 → 看看怎么喂龙和拿奖励
+const GUIDE = [
+  {id:"egg",  sel:"#device", wait:true,
+   text:"欢迎！这是你的电子宠物掌机。先挑一颗龙蛋吧，每颗蛋孵出来的龙性格和奖励都不一样。"},
+  {id:"task", sel:"#addForm", wait:true,
+   text:"写下一件你一直在拖的事，再点「放进零食罐」。很小的事也可以，比如「回那条消息」。"},
+  {id:"step", sel:".task", text:"放进来的事会自动拆好第一步「只要打开它」。门槛低到不可能失败。做完就点「做完了，喂龙」，龙就能吃到 2 口。也可以在下面再拆几小步。"},
+  {id:"timer", sel:".task .acts", text:"实在不想动的时候，点「沙漏5分钟」。坚持满 5 分钟，就算没做完也有奖励。"},
+  {id:"reward", sel:".rewards", text:"这是奖励板：一天做完 3 步能开今日宝箱，10 分钟内连着做会连击，每做完一步还送一张探险券。"},
+  {id:"buttons", sel:".dbtns", text:"掌机按钮：摸摸它、看看状态、玩猜方向、关灯睡觉。孵化以后还能「带龙去探险」。"},
+  {id:"angry", sel:"#t-tasks", text:"注意：一件事放太久没动，小龙会不高兴、再生气。动一下那件事（做一步、拆一步、开沙漏都算）它就消气了。"},
+  {id:"dex", sel:"#t-dex", text:"最后是图鉴：11 种龙、4 种进化形态，点开能看预览。养法不同，进化的样子也不同。就这些，开始吧！"}
+];
+let guideAt = -1;
+function startGuide(from){
+  guideAt = from == null ? (state.needEgg ? 0 : state.tasks.some(t => !t.done) ? 2 : 1) : from;
+  showGuide();
+}
+function showGuide(){
+  document.querySelectorAll(".coach-on").forEach(e => e.classList.remove("coach-on"));
+  if (guideAt < 0 || guideAt >= GUIDE.length){ $("coach").hidden = true; guideAt = -1; state.guideDone = true; scheduleSave(); return; }
+  const g = GUIDE[guideAt], el = document.querySelector(g.sel);
+  if (el){ el.classList.add("coach-on"); el.scrollIntoView({block:"center", behavior:"smooth"}); }
+  $("coachStep").textContent = (guideAt + 1) + " / " + GUIDE.length;
+  $("coachText").textContent = g.text;
+  $("coachNext").hidden = !!g.wait;
+  $("coachWait").hidden = !g.wait;
+  $("coachWait").textContent = g.id === "egg" ? "挑好蛋会自动进入下一步" : "放进零食罐后会自动进入下一步";
+  $("coachNext").textContent = guideAt === GUIDE.length - 1 ? "开始玩" : "下一步";
+  $("coach").hidden = false;
+  if (g.id === "egg" && state.needEgg) setTimeout(() => openPicker("first"), 400);
+  if (g.id === "task") setTimeout(() => $("addInput").focus({preventScroll:true}), 500);
+}
+function guideDone(id){ if (guideAt >= 0 && GUIDE[guideAt].id === id){ guideAt++; showGuide(); } }
+$("coachNext").addEventListener("click", () => { guideAt++; showGuide(); });
+$("coachSkip").addEventListener("click", () => { guideAt = -1; showGuide(); });
+$("guideBtn").addEventListener("click", () => startGuide(state.needEgg ? 0 : state.tasks.some(t => !t.done) ? 2 : 1));
+
+/* ================= 带龙去探险（跑酷小游戏） ================= */
+const EXP_W = 64, EXP_H = 32, GROUND = 28;
+const FLYERS = ["shadow", "storm", "plume", "cloud", "star", "bone"];
+const EXP_PERK = {
+  shadow:"有翅膀：可以二段跳", flame:"跑得快：分数和宝石更多，但更难躲", moss:"跑得慢：更容易躲开障碍",
+  frost:"腿长：跳得更高", storm:"会飞：可以二段跳", tide:"会游：跳得更远（落得慢）",
+  plume:"羽毛翅膀：可以二段跳", cloud:"会飘：二段跳，而且落得很慢", bone:"幽灵：多一条命，还能二段跳",
+  rock:"岩甲：撞碎石头不受伤，还能捡到宝石", star:"幸运星：宝石出现得更多，还能二段跳"
+};
+let exRun = null, exIv = null;
+function exTickets(){ return (state.tickets || 0) + (state.freeExplore !== todayKey() ? 1 : 0); }
+function openExplore(){
+  const st = stageOf(state.pet.food);
+  if (st === 0){ say("蛋还不能去探险，先孵出来吧。"); return; }
+  game = null;
+  $("exOverlay").hidden = false;
+  showExIntro();
+}
+function showExIntro(msg){
+  const sp = state.pet.species, n = exTickets();
+  $("exTitle").textContent = "带" + state.pet.name + "去探险";
+  $("exInfo").textContent = (msg ? msg + "　" : "") + "本领：" + EXP_PERK[sp] + "。点屏幕或按「跳」跳过石头和荆棘，捡宝石。最远纪录：" + (state.bestRun || 0) + " 米。";
+  $("exTickets").textContent = "探险券：" + n + " 张" + (state.freeExplore !== todayKey() ? "（含今天免费的 1 张）" : "") + "。做完一步送 1 张，最多存 5 张。";
+  $("exStart").hidden = false; $("exStart").disabled = n <= 0;
+  $("exStart").textContent = n > 0 ? "出发！（用 1 张券）" : "没有探险券了，去做一步吧";
+  $("exJump").hidden = true;
+  $("exHud").textContent = "";
+  drawExScene(true);
+}
+function startRun(){
+  if (exTickets() <= 0) return;
+  if (state.freeExplore !== todayKey()) state.freeExplore = todayKey(); else state.tickets = Math.max(0, (state.tickets || 0) - 1);
+  scheduleSave();
+  const sp = state.pet.species;
+  exRun = {sp, t:0, dist:0, y:GROUND, vy:0, jumps:0, lives:sp === "bone" ? 2 : 1, inv:0, gems:0, obs:[], gemList:[], nextObs:40, nextGem:20,
+    speed:sp === "flame" ? .8 : sp === "moss" ? .5 : .62, smashed:0, over:false};
+  $("exStart").hidden = true; $("exJump").hidden = false; $("exJump").focus();
+  clearInterval(exIv); exIv = setInterval(exTick, 50);
+  if (musicOn){ Music.pat = null; }
+}
+function exJump(){
+  const r = exRun; if (!r || r.over) return;
+  const canDouble = FLYERS.indexOf(r.sp) >= 0;
+  if (r.jumps === 0 || (r.jumps === 1 && canDouble)){
+    r.vy = r.sp === "frost" ? -3.5 : -3.0; if (r.jumps === 1) r.vy = -2.6;
+    r.jumps++; tone(r.jumps === 1 ? 660 : 880, 0, .06, "square", .05);
+  }
+}
+function exTick(){
+  const r = exRun; if (!r || r.over) return;
+  r.t++;
+  const sp = r.sp, spd = Math.min(1.5, r.speed + r.dist * .0004);
+  r.dist += spd;
+  // 物理
+  const grav = (sp === "cloud" || sp === "tide") && r.vy > 0 ? .17 : .3;
+  r.vy += grav; r.y += r.vy;
+  if (r.y >= GROUND){ r.y = GROUND; r.vy = 0; r.jumps = 0; }
+  // 生成障碍和宝石
+  if (r.dist >= r.nextObs){
+    const roll = Math.random(), bat = r.dist > 220 && roll < .25;
+    r.obs.push(bat ? {x:EXP_W + 2, type:"bat", w:4, h:3, y:GROUND - 13} : roll < .6 ? {x:EXP_W + 2, type:"rock", w:4, h:4, y:GROUND - 4} : {x:EXP_W + 2, type:"thorn", w:5, h:3, y:GROUND - 3});
+    r.nextObs = r.dist + 26 + Math.random() * 26 - Math.min(10, r.dist / 80);
+  }
+  if (r.dist >= r.nextGem){
+    r.gemList.push({x:EXP_W + 2, y:GROUND - 5 - Math.floor(Math.random() * 12)});
+    r.nextGem = r.dist + (sp === "star" ? 9 : 14) + Math.random() * 14;
+  }
+  r.obs.forEach(o => { o.x -= spd; }); r.gemList.forEach(g => { g.x -= spd; });
+  r.obs = r.obs.filter(o => o.x > -6); r.gemList = r.gemList.filter(g => g.x > -4 && !g.got);
+  // 碰撞（龙的身体大概在 x 8~20）
+  const px0 = 9, px1 = 19, py1 = r.y, py0 = r.y - 12;
+  r.gemList.forEach(g => { if (g.x + 2 >= px0 && g.x <= px1 && g.y + 2 >= py0 && g.y <= py1){ g.got = true; r.gems += sp === "flame" ? 2 : 1; tone(1320, 0, .05, "square", .04); } });
+  if (r.inv > 0) r.inv--;
+  else r.obs.forEach(o => {
+    if (o.hit) return;
+    if (o.x + o.w - 1 >= px0 && o.x <= px1 && o.y + o.h - 1 >= py0 + 2 && o.y <= py1 - 1){
+      o.hit = true;
+      if (sp === "rock" && o.type === "rock"){ r.smashed++; r.gems += 2; tone(180, 0, .08, "sawtooth", .06); return; }
+      r.lives--; r.inv = 30; sfx.angry();
+      if (r.lives <= 0) endRun();
+    }
+  });
+  $("exHud").textContent = Math.floor(r.dist / 4) + " 米　宝石 " + r.gems + "　" + "♥".repeat(Math.max(0, r.lives));
+  drawExScene(false);
+}
+const exL = BM(EXP_W, EXP_H), exS = BM(26, 24);
+function drawExScene(idle){
+  const r = exRun, sp = state.pet.species, t = r ? r.t : tickN, scroll = r ? r.dist : 0;
+  exL.d.fill(0); exS.d.fill(0);
+  // 远处的小山和云（慢慢往后退）
+  for (let x = 0; x < EXP_W; x++){
+    const hh = 3 + Math.round(2.2 * Math.sin((x + scroll * .3) / 6) + Math.sin((x + scroll * .3) / 2.3));
+    bset(exL, x, GROUND - 3 - hh, 19);
+    if ((x + Math.floor(scroll * .15)) % 23 < 4) bset(exL, x, 4 + ((x + Math.floor(scroll * .15)) % 23 === 1 ? -1 : 0), 16);
+  }
+  // 地面
+  for (let x = 0; x < EXP_W; x++){ bset(exL, x, GROUND + 1, 11); if ((x + Math.floor(scroll)) % 5 === 0) bset(exL, x, GROUND + 2, 19); if ((x + Math.floor(scroll)) % 7 === 3) bset(exL, x, GROUND + 3, 20); }
+  if (r){
+    r.gemList.forEach(g => { const x = Math.round(g.x); bset(exL, x + 1, g.y, 22); bset(exL, x, g.y + 1, 22); bset(exL, x + 1, g.y + 1, 16); bset(exL, x + 2, g.y + 1, 22); bset(exL, x + 1, g.y + 2, 22); });
+    r.obs.forEach(o => {
+      const x = Math.round(o.x);
+      if (o.type === "rock"){ for (let yy = 0; yy < o.h; yy++) for (let xx = 0; xx < o.w; xx++) bset(exL, x + xx, o.y + yy, (yy === 0 || xx === 0) ? 19 : 11); }
+      if (o.type === "thorn"){ for (let xx = 0; xx < o.w; xx++){ const hgt = xx % 2 ? 3 : 2; for (let yy = 0; yy < hgt; yy++) bset(exL, x + xx, GROUND - yy, yy === hgt - 1 ? 17 : 20); } }
+      if (o.type === "bat"){ const f = t % 6 < 3; bset(exL, x + 1, o.y + 1, 11); bset(exL, x + 2, o.y + 1, 11); bset(exL, x, o.y + (f ? 0 : 2), 11); bset(exL, x + 3, o.y + (f ? 0 : 2), 11); bset(exL, x + 1, o.y + 1, 17); }
+    });
+  }
+  // 龙（缩小成「小龙」大小，脸朝右跑）
+  const st = Math.min(2, stageOf(state.pet.food));
+  const blink = r && r.inv > 0 && r.inv % 4 < 2;
+  if (!blink){
+    drawSpecies(exS, sp, Math.max(2, st), {eye:r && r.over ? "sleep" : "normal", mouth:"closed", wing:idle ? 0 : Math.floor(t / 3) % 2, bob:!idle && r && r.y >= GROUND ? Math.floor(t / 3) % 2 : 0, t, form:null});
+    blit(exL, exS, 1, Math.round((r ? r.y : GROUND) - 23), true);
+  }
+  paintLCD($("exLcd"), exL, false, palFor(sp, !!state.pet.shiny, false, stageOf(state.pet.food) === 4 ? state.pet.form : null));
+}
+function endRun(){
+  const r = exRun; if (!r) return;
+  r.over = true; clearInterval(exIv); exIv = null;
+  drawExScene(false);
+  const m = Math.floor(r.dist / 4), food = Math.floor(r.gems / 3) + Math.floor(m / 100);
+  const parts = ["跑了 " + m + " 米", "捡到 " + r.gems + " 颗宝石"];
+  if (r.smashed) parts.push("撞碎 " + r.smashed + " 块石头");
+  let prize = null;
+  if (m >= 150){ prize = rollTreasure(m >= 400 ? 1 : 0); giveTreasure(prize); renderShelf(); }
+  const best = m > (state.bestRun || 0); if (best) state.bestRun = m;
+  const items = food > 0 ? [{n:food, why:"探险带回的零食"}] : [];
+  logRewards(items, prize ? ["探险宝物：" + prize.name] : []);
+  if (food > 0) feed(food, null, "探险回来了！带回 " + food + " 口零食。");
+  scheduleSave();
+  const summary = parts.join("，") + "。" + (food ? "换成 " + food + " 口零食。" : "宝石太少，没换到零食（3 颗换 1 口）。") + (prize ? " 还挖到了宝物：" + prize.name + "（" + RARITY[prize.r] + "）！" : m < 150 ? " 跑满 150 米能挖到宝物。" : "") + (best ? " 新纪录！" : "");
+  exRun = null;
+  showExIntro(summary);
+}
+function closeExplore(){ if (exRun && !exRun.over) endRun(); clearInterval(exIv); exIv = null; exRun = null; $("exOverlay").hidden = true; renderPet(); }
+$("exStart").addEventListener("click", startRun);
+$("exJump").addEventListener("pointerdown", e => { e.preventDefault(); exJump(); });
+$("exJump").addEventListener("click", e => { if (e.detail === 0) exJump(); });
+$("exLcd").addEventListener("pointerdown", e => { e.preventDefault(); if (exRun) exJump(); else if (!$("exStart").disabled) startRun(); });
+$("exClose").addEventListener("click", closeExplore);
+document.addEventListener("keydown", e => {
+  if ($("exOverlay").hidden) return;
+  if (e.key === " " || e.key === "ArrowUp"){ e.preventDefault(); if (exRun) exJump(); else if (!$("exStart").disabled) startRun(); }
+  if (e.key === "Escape") closeExplore();
+});
+
 /* ================= 启动 ================= */
 function renderAll(){
   $("temperSel").value = state.temper;
-  renderSlots(); renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards();
+  renderSlots(); renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn();
 }
 renderAll();
 if (stageOf(state.pet.food) === 4 && !state.pet.form) evolve();   // 旧存档里已经是成龙的，补一个形态
 checkUnlocks();
 (function greet(){
   const emo = emotion(), st = stageOf(state.pet.food);
+  if (state.needEgg){ say("欢迎！先挑一颗龙蛋吧。"); return; }
   if (st === 0){ say("这是一颗" + SPECIES[state.pet.species].name + "的蛋。做完小事喂它，喂 " + (STAGES[1].min - state.pet.food) + " 口就会孵化。"); return; }
   if (emo.k === "angry") say("「" + emo.task.title + "」已经放了 " + daysText(emo.days) + "！哼！");
   else if (emo.k === "grumpy") say("「" + emo.task.title + "」放了 " + daysText(emo.days) + "了……");
@@ -2078,6 +2395,7 @@ checkUnlocks();
   lastEmo = emo.k; nagAt = Date.now();
 })();
 setInterval(() => { renderMeters(); renderTasks(); }, 10 * MIN);
+if (!state.guideDone) setTimeout(() => startGuide(), 700);
 })();
 </script>
 </body>
