@@ -1412,7 +1412,7 @@ function clean(s){
   return s;
 }
 // 存档版本号：改了这个数字，所有设备下次打开都会从头开始（新蛋、空待办、重新引导）
-const DATA_EPOCH = 2;
+const DATA_EPOCH = 3;
 function loadLocal(){
   try {
     const raw = localStorage.getItem(SAVE_KEY); if (!raw) return null;
