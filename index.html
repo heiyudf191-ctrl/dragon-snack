@@ -188,6 +188,107 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
   .minibar .mb-go{margin-left:auto;color:var(--muted)}
   .main{gap:16px}
 }
+/* ---------- 待办树：文件夹 → 任务 → 步骤 ---------- */
+.todo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.todo-head .sec-title{margin-right:auto}
+#addForm{margin-top:10px}
+#addForm .mini-sel{flex:0 1 8em}
+.mini-sel{background:var(--bg);border:3px solid var(--line);color:var(--ink);padding:5px 4px;min-width:0;max-width:100%}
+.tree{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.fd{background:var(--panel);border:4px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.fd-row,.tk-row,.st{display:flex;align-items:center;gap:8px;min-width:0}
+.fd-row{padding:8px 10px}
+.tw{flex:none;width:30px;height:30px;border:3px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:14px;line-height:1;padding:0}
+.fd-icon{flex:none;width:20px;height:14px;background:var(--accent);border:2px solid var(--line);position:relative}
+.fd-icon::before{content:"";position:absolute;left:-2px;top:-6px;width:9px;height:5px;background:var(--accent);border:2px solid var(--line);border-bottom:none}
+.fd-name{font-size:17px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{flex:none;font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sdot{flex:none;width:12px;height:12px;border:2px solid var(--line)}
+.sdot.s1{background:#566c86}.sdot.s2{background:#c98a1a}.sdot.s3{background:var(--red)}
+.more{flex:none;font-size:18px;line-height:1;padding:4px 8px}
+.menu{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:var(--bg);border-top:3px dashed #566c86;font-size:13px}
+.menu .est{display:flex;align-items:center;gap:4px;color:var(--muted)}
+.menu .est b{font-weight:400;color:var(--ink);min-width:1.2em;text-align:center}
+.warn{color:var(--accent);font-size:13px}
+.fd-kids{padding:0 10px 10px 18px;display:flex;flex-direction:column;gap:8px;border-left:3px dotted #566c86;margin-left:24px}
+.tk{background:var(--bg);border:3px solid var(--line)}
+.tk.stale2{border-color:#c98a1a}.tk.stale3{border-color:var(--red)}
+.tk.focusing{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.tk-row{padding:6px 8px}
+.tk-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.tk.open .tk-title{white-space:normal;overflow-wrap:anywhere}
+.star{flex:none;color:var(--accent)}
+.tk-kids{padding:4px 8px 8px 16px;display:flex;flex-direction:column;gap:6px}
+.st{padding:4px 0;border-bottom:2px dashed #333c57}
+.st.focusing .st-txt{color:var(--accent)}
+.ck{flex:none;width:26px;height:26px;border:3px solid var(--line);background:var(--panel);padding:0;position:relative}
+.ck:hover::after,.ck:focus-visible::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--lime);font-size:16px}
+.st-txt{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.done-steps{margin:2px 0 0;font-size:12px}
+.add-line{display:flex;gap:6px}
+.add-line .field{flex:1;padding:5px 8px;font-size:14px}
+.inline-edit{flex:1;min-width:0;padding:3px 6px;font-size:15px}
+.empty-line{margin:4px 0}
+.f-len{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.f-len button{border:3px solid var(--line);background:var(--panel-2);color:var(--ink);padding:3px 10px;font-size:14px}
+.f-len button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.f-len button:disabled{opacity:.5}
+.f-btns .warn{width:100%;text-align:center}
+@media (max-width:480px){
+  .fd-kids{margin-left:10px;padding-left:8px;padding-right:6px}
+  .tk-kids{padding-left:6px}
+  .st{flex-wrap:wrap}
+  .st .st-txt{flex-basis:calc(100% - 40px)}
+  .st .btn{margin-left:34px}
+  .tw{width:34px;height:34px}
+  .ck{width:30px;height:30px}
+  #addForm .mini-sel{flex-basis:100%}
+}
+.today-cards{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.tcard{border:3px solid var(--line);background:var(--bg);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.tcard.running{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.tc-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tc-title{font-weight:400;font-size:17px;flex:1;min-width:0;overflow-wrap:anywhere}
+.tc-next{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.tc-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tc-btns .btn{min-width:6em}
+.today-empty{border:3px dashed #566c86;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.today-empty p{margin:0;color:var(--muted)}
+.add-today{align-self:flex-start}
+.ask-done{border:3px solid var(--accent);background:var(--panel-2);padding:10px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.ask-done b{font-weight:400;color:var(--accent);overflow-wrap:anywhere}
+.day-list{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
+.dp-row{display:flex;gap:10px;align-items:center;border:3px solid var(--line);background:var(--bg);padding:8px 10px;cursor:pointer}
+.dp-row input{width:20px;height:20px;flex:none}
+.dp-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.star-btn{flex:none;font-size:18px;line-height:1;padding:2px 4px;color:var(--muted)}
+.star-btn.on{color:var(--accent)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.shop-item{border:3px solid var(--line);background:var(--panel);padding:8px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;box-shadow:3px 3px 0 var(--line)}
+.shop-item.using{border-color:var(--accent)}
+.shop-item b{font-weight:400}
+.shop-item canvas{height:48px;width:auto;border:2px solid var(--line)}
+.swatch{width:100%;height:28px;border:2px solid var(--line)}
+.sell-ic{width:32px;height:32px}
+.shop-item .btn:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:480px){ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.rpg-box{margin-top:12px;border:3px solid var(--line);background:rgba(0,0,0,.3);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.lv-row{display:flex;align-items:center;gap:8px}
+.lv{font-weight:400;font-size:18px;color:var(--accent);text-shadow:2px 2px 0 var(--line);min-width:3.4em}
+.ebar,.abar{flex:1;height:12px;border:2px solid var(--line);background:rgba(0,0,0,.4);position:relative;min-width:0}
+.ebar i,.abar i{display:block;height:100%;width:0;transition:width .6s steps(8)}
+.ebar i{background:repeating-linear-gradient(90deg,var(--accent) 0 6px,var(--orange) 6px 8px)}
+.rpg-box .meta{color:#fff;opacity:.8}
+.attr-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.arow{display:flex;align-items:center;gap:6px;font-size:12px;color:#fff;text-shadow:1px 1px 0 var(--line)}
+.aname{flex:none;width:2.4em}
+.aval{flex:none;min-width:2em;text-align:right;font-variant-numeric:tabular-nums}
+.attr-hint{margin:0;font-size:11px;color:#fff;opacity:.75;text-shadow:1px 1px 0 var(--line)}
+.atag{flex:none;font-size:11px;padding:0 5px;border:2px solid var(--line);color:var(--accent-ink);line-height:1.4}
+.attr-pick{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--muted);width:100%}
+.chip{border:2px solid var(--line);background:var(--panel-2);color:var(--ink);padding:1px 8px;font-size:12px}
+.chip.on{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:480px){ .attr-list{grid-template-columns:1fr} }
 .rules{padding:14px 16px}
 .rules summary{cursor:pointer;font-size:18px}
 .rules table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
@@ -355,6 +456,11 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         <span>饱食</span><span class="pips" id="fullPips"></span><span class="mood-word" id="fullWord"></span>
       </div>
       <div class="play-word" id="playWord"></div>
+      <div class="rpg-box" id="attrPanel">
+        <div class="lv-row"><b class="lv" id="lvBadge">Lv.1</b><span class="ebar"><i id="expBar"></i></span><span class="meta" id="expWord"></span></div>
+        <div id="attrList" class="attr-list"></div>
+        <p class="attr-hint" id="attrHint"></p>
+      </div>
       <div class="stage-row"><span id="stageName"></span><span id="growLabel"></span></div>
       <div class="bar"><i id="growBar"></i></div>
       <div class="dev-actions" id="devActions"></div>
@@ -363,7 +469,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
     <div class="rewards box" aria-label="奖励">
       <h3>奖励板</h3>
       <div class="rb-row"><span class="lab">今日小目标</span><span class="pips daily" id="dailyPips"></span><span class="val" id="dailyWord"></span></div>
-      <div class="rb-row"><span class="lab">连击</span><span class="val" id="comboWord"></span></div>
+      <div class="rb-row"><span class="lab">龙鳞币</span><span class="val" id="miniCoins"></span></div>
       <div class="rb-row"><span class="lab">玩耍时间</span><span class="val" id="playWord2"></span></div>
       <div class="rb-row"><span class="lab">今日番茄</span><span class="val" id="pomoWord"></span></div>
       <div class="rb-row"><span class="lab">进化倾向</span><span class="val" id="evoWord"></span></div>
@@ -372,10 +478,6 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
     </div>
 
     <div class="panel box">
-      <form class="quick" id="quickForm">
-        <input class="field" id="quickInput" maxlength="60" placeholder="刚做完了什么小事？写下来才能喂" aria-label="刚做完的小事">
-        <button class="btn" type="submit">喂一口</button>
-      </form>
       <div class="setting">
         <label for="temperSel">脾气</label>
         <select id="temperSel">
@@ -400,29 +502,34 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
   <main class="main">
     <nav class="tabbar" id="tabbar" aria-label="分页">
       <button type="button" data-tab="dragon" class="only-phone"><i>龙</i>小龙</button>
-      <button type="button" data-tab="focus"><i>钟</i>专注<b class="dot" id="dotFocus" hidden></b></button>
+      <button type="button" data-tab="focus"><i>今</i>今天<b class="dot" id="dotFocus" hidden></b></button>
       <button type="button" data-tab="todo"><i>单</i>待办<b class="cnt" id="cntTodo"></b></button>
-      <button type="button" data-tab="dex"><i>鉴</i>图鉴</button>
+      <button type="button" data-tab="dex"><i>店</i>收藏</button>
       <button type="button" data-tab="record"><i>录</i>记录</button>
     </nav>
     <button type="button" class="minibar" id="minibar" aria-label="回到小龙"></button>
     <header class="intro">
       <h1>小龙零食罐</h1>
       <button class="btn sm soft guide-btn" type="button" id="guideBtn">玩法指南</button>
-      <p>把拖着没做的事，拆成 5 分钟就能做完的小零食。做完一口，喂小龙一口。一件事放太久没动静，小龙会先不高兴、再生气；动一下那件事，它就消气了。</p>
+      <p>把拖着的事放进文件夹，拆成小步骤，用专注计时一口一口啃掉。只有完整坚持完一次专注，小龙才吃得到东西；中途放弃，它会很失望。</p>
     </header>
 
     <section class="focus box" id="focusPanel" aria-labelledby="t-focus" data-phase="idle" data-page="focus">
-      <div class="f-head"><h2 class="sec-title" id="t-focus">专注台</h2><span class="f-cycle" id="fCycle"></span></div>
+      <div class="f-head"><h2 class="sec-title" id="t-focus">今天</h2><span class="f-cycle" id="fCycle"></span></div>
       <div class="f-clock" id="fClock">25:00</div>
       <div class="f-bar"><i id="fBar"></i></div>
       <div class="f-phase" id="fPhase"></div>
-      <label class="f-target">专注在：<select id="fTarget"></select></label>
+      <div class="tabs f-len" id="fLen" aria-label="专注时长"></div>
+      <select id="fTarget" hidden aria-hidden="true"></select>
       <div class="f-btns" id="fBtns"></div>
+      <div class="ask-done" id="askDone" hidden>
+        <b id="askText"></b>
+        <div class="f-btns"><button class="btn" type="button" id="askYes">做完了，勾掉</button><button class="btn soft" type="button" id="askNo">还没，下次继续</button></div>
+      </div>
       <details class="f-set">
         <summary>计时设置</summary>
         <div class="f-set-body">
-          <label>专注 <select id="fFocusMin"><option value="15">15 分钟</option><option value="25">25 分钟</option><option value="45">45 分钟</option><option value="50">50 分钟</option></select></label>
+          <label>默认专注 <select id="fFocusMin"><option value="15">15 分钟</option><option value="25">25 分钟</option><option value="45">45 分钟</option></select></label>
           <label>短休息 <select id="fShortMin"><option value="5">5 分钟</option><option value="10">10 分钟</option></select></label>
           <label>长休息（每 4 个番茄） <select id="fLongMin"><option value="15">15 分钟</option><option value="20">20 分钟</option><option value="30">30 分钟</option></select></label>
           <label><input type="checkbox" id="fAuto"> 番茄结束后自动开始休息</label>
@@ -431,40 +538,57 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         </div>
       </details>
       <div class="plan">
-        <h3>今日计划</h3>
-        <div id="planList"></div>
-        <p class="tip" id="planSum"></p>
+        <h3>今天要做的事</h3>
+        <div id="todayCards" class="today-cards"></div>
       </div>
     </section>
 
     <section aria-labelledby="t-tasks" data-page="todo">
-      <h2 class="sec-title" id="t-tasks">在拖的事 <small>拆一步、做一步，都算动过它</small></h2>
+      <div class="todo-head">
+        <h2 class="sec-title" id="t-tasks">待办</h2>
+        <button class="btn sm soft" type="button" id="newFolderBtn">+ 文件夹</button>
+        <button class="x" type="button" id="foldAllBtn">全部折叠 / 展开</button>
+      </div>
       <form class="add" id="addForm">
-        <input class="field" id="addInput" maxlength="60" placeholder="写一件你在拖的事，比如：回复那封邮件" aria-label="在拖的事">
-        <button class="btn" type="submit">放进零食罐</button>
+        <select id="addFolder" class="mini-sel" aria-label="放进哪个文件夹"></select>
+        <input class="field" id="addInput" maxlength="60" placeholder="写一件你在拖的事" aria-label="在拖的事">
+        <button class="btn" type="submit">添加</button>
       </form>
-      <div class="tasks" id="tasks"></div>
+      <div class="tree" id="tree"></div>
     </section>
 
     <details class="rules box" data-page="todo">
       <summary>奖励怎么拿？</summary>
       <div class="wrap"><table>
         <tr><th>做了什么</th><th>拿到什么</th></tr>
-        <tr><td>做完一步</td><td>喂 2 口</td></tr>
-        <tr><td>沙漏坚持满 5 分钟</td><td>喂 1 口（就算没做完也有）</td></tr>
-        <tr><td>完成一个番茄钟（专注 15/25/45 分钟）</td><td>喂 3 口，记一个番茄</td></tr>
-        <tr><td>随手做完一件小事（喂一口，要写下做了什么）</td><td>喂 1 口</td></tr>
-        <tr><td>以上任何一件做完</td><td>解锁 <b>5 分钟玩耍时间</b>：只有这段时间里能摸龙、玩猜方向、去探险</td></tr>
-        <tr><td>10 分钟内连着做完第 3 步起</td><td>连击：每步多 1 口</td></tr>
-        <tr><td>今天做完 3 步</td><td>今日宝箱：一件宝物（偏稀有）。没做到也不扣任何东西</td></tr>
-        <tr><td>做完一整件事</td><td>一件宝物；5 步以上的大任务更容易出稀有</td></tr>
-        <tr><td>拆一步 / 开沙漏 / 做一步</td><td>都算「动过它」，小龙会消气</td></tr>
+        <tr><td>完整坚持完一次专注</td><td>每专注 5 分钟喂 1 口（5 分钟热身 = 1 口，25 分钟番茄 = 5 口）</td></tr>
+        <tr><td>专注 15 分钟以上</td><td>算一个番茄，之后的休息时间就是<b>玩耍时间</b>（每 4 个番茄一次长休息）</td></tr>
+        <tr><td>只有玩耍时间里</td><td>才能摸龙、玩猜方向、去探险</td></tr>
+        <tr><td>今天完成 3 个番茄</td><td>今日宝箱（偏稀有）</td></tr>
+        <tr><td>勾掉一步</td><td>本身不喂食，只是记录进度</td></tr>
+        <tr><td>做完一整件事</td><td>专注过 15 分钟以上才有宝物；没专注过的事没有宝物</td></tr>
+        <tr><td>今天选的事全部做完</td><td>计划宝箱 + 5 龙鳞币</td></tr>
+        <tr><td>每专注 5 分钟</td><td>1 枚龙鳞币，可以在商店买背景和摆件；宝物也能卖钱</td></tr>
+        <tr><td>每专注 1 分钟</td><td>1 点经验（没暂停 +10%，45 分钟 +20%，今天选的事 +10%）。升级送 3 枚龙鳞币</td></tr>
+        <tr><td>在贴了属性的文件夹里专注</td><td>小龙长对应属性（智慧 / 体力 / 灵感 / 魅力），成龙时属性决定进化方向</td></tr>
+        <tr><td>中途放弃一个番茄</td><td>没有任何奖励，这一轮番茄重新数，小龙失望 20 分钟（不能摸、不能玩）。重新开始专注它就原谅你</td></tr>
+        <tr><td>暂停</td><td>每次专注只能暂停 1 次，最多 2 分钟，到时间自动继续</td></tr>
+        <tr><td>拆一步 / 开始专注 / 勾掉一步</td><td>都算「动过它」，小龙会消气</td></tr>
         <tr><td>每种龙</td><td>还有自己的特长奖励，在图鉴里点开龙种就能看到</td></tr>
-        <tr><td>专注台的一个番茄钟</td><td>喂 3 口；之后的休息时间就是玩耍时间（每 4 个番茄有一次长休息）</td></tr>
-        <tr><td>排进「今日计划」的事全部做完（至少 2 件）</td><td>计划宝箱</td></tr>
         <tr><td>还有呢？</td><td>小龙长大后会变成什么样、隐藏徽章怎么拿……这些就留给你自己慢慢发现吧</td></tr>
       </table></div>
     </details>
+
+    <section aria-labelledby="t-shop" data-page="dex">
+      <h2 class="sec-title" id="t-shop">龙谷商店 <small>龙鳞币：<b id="coinWord"></b></small></h2>
+      <p class="tip">每专注 5 分钟得 1 枚龙鳞币，开宝箱、拿徽章也有。买来的背景和摆件会出现在小龙的屏幕里。</p>
+      <h3 class="sub-title">小窝背景</h3>
+      <div class="shop-grid" id="shopBg"></div>
+      <h3 class="sub-title">摆件 <small>屏幕左右两边各能摆一个</small></h3>
+      <div class="shop-grid" id="shopDecor"></div>
+      <h3 class="sub-title">卖宝物给商人 <small>普通 3 · 稀有 8 · 传说 20 币</small></h3>
+      <div class="shop-grid" id="shopSell"></div>
+    </section>
 
     <section aria-labelledby="t-stats" data-page="record">
       <h2 class="sec-title" id="t-stats">专注记录</h2>
@@ -493,17 +617,6 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
   </main>
 </div>
 
-<div class="overlay" id="overlay" hidden>
-  <div class="timer box" role="dialog" aria-modal="true" aria-labelledby="timerTitle">
-    <h2 id="timerTitle">五分钟沙漏</h2>
-    <p class="what" id="timerWhat"></p>
-    <canvas id="glass" width="20" height="28" aria-hidden="true"></canvas>
-    <div class="clock" id="clock">5:00</div>
-    <p class="msg" id="timerMsg"></p>
-    <div class="row" id="timerRow"></div>
-  </div>
-</div>
-
 <div class="coach box" id="coach" hidden role="dialog" aria-live="polite" aria-label="新手引导">
   <div class="coach-top"><b>新手引导</b><span id="coachStep"></span></div>
   <p id="coachText"></p>
@@ -522,6 +635,16 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <button class="btn ex-jump" type="button" id="exJump" hidden>跳！</button>
       <button class="btn soft" type="button" id="exClose">回家</button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="dayOverlay" hidden>
+  <div class="dxbox box" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
+    <h2 id="dayTitle">今天做什么？</h2>
+    <p class="tip">勾 1～3 件今天想推进的事，它们会出现在「今天」页，点一下就能开始专注。少一点更容易做完。</p>
+    <div class="day-list" id="dayList"></div>
+    <p class="tip" id="dayEmpty" hidden>待办里还没有事情，先去加几件吧。</p>
+    <div class="ex-row"><button class="x" type="button" id="dayGoTodo">去待办加事情</button><button class="btn soft" type="button" id="daySkip">今天先不排</button><button class="btn" type="button" id="dayOk">就这些</button></div>
   </div>
 </div>
 
@@ -565,7 +688,7 @@ const SPECIES = {
   shadow:{name:"影鳞龙", nick:"小影", desc:"黑色的夜行龙，翅膀像撕开的夜空，尾巴是一片刀刃。"},
   flame: {name:"焰冠龙", nick:"小焰", desc:"头顶燃着一圈火冠，尾巴尖的火苗一直在跳。"},
   moss:  {name:"苔角龙", nick:"小苔", desc:"头上长着小树枝一样的角，翅膀像两片大叶子。"},
-  frost: {name:"霜晶龙", nick:"小霜", desc:"背上长着冰晶，喷出来的是一阵亮晶晶的雪。", unlock:{stat:"timers", n:5, text:"用沙漏坚持满 5 分钟，累计 5 次"}},
+  frost: {name:"霜晶龙", nick:"小霜", desc:"背上长着冰晶，喷出来的是一阵亮晶晶的雪。", unlock:{stat:"timers", n:5, text:"完整坚持完 5 次专注"}},
   storm: {name:"雷纹龙", nick:"小雷", desc:"身子细长，角和尾巴都是闪电的形状。", unlock:{stat:"tasksDone", n:5, text:"做完 5 件事"}},
   tide:  {name:"潮鳍龙", nick:"小潮", desc:"没有腿的海龙，贴着地面像波浪一样游，背上一排鳍。", unlock:{stat:"bites", n:40, text:"一共喂 40 口"}},
   plume: {name:"羽冠龙", nick:"小羽", desc:"翅膀是一根根长羽毛，头顶和尾巴都拖着漂亮的翎子。", unlock:{stat:"pets", n:20, text:"摸摸小龙 20 次"}},
@@ -588,42 +711,43 @@ const SP_ORDER = ["shadow", "flame", "moss", "frost", "storm", "tide", "plume", 
 const TRAITS = {
   shadow:{tag:"夜猫子", move:{style:"walk", every:6}, sleepAfter:45,
     act:"白天老是打瞌睡，天黑以后才精神。晚上眼睛会发紫光。",
-    perk:"晚上 8 点到凌晨 2 点做完的每一步，多喂 1 口。"},
+    perk:"晚上 8 点到凌晨 2 点完成的番茄，多喂 1 口。"},
   flame: {tag:"急性子", move:{style:"dash", every:2}, sleepAfter:60, angerShift:-1,
     act:"一刻也停不下来，在屏幕里来回冲，鼻子还会冒烟。",
-    perk:"连击时（10 分钟内接着做完下一步）每步多喂 1 口。但脾气急，生气会早 1 天。"},
+    perk:"休息完 15 分钟内接着开下一个番茄（接力），多喂 2 口。但脾气急，生气会早 1 天。"},
   moss:  {tag:"慢性子", move:{style:"walk", every:18}, sleepAfter:30, angerShift:2,
     act:"慢吞吞地挪，经常停下来啃一口草，很容易就睡着。",
     perk:"脾气特别好，生气会晚 2 天。做完放了 3 天以上的老任务，多送一件宝物。"},
   frost: {tag:"专注", move:{style:"still", every:30}, sleepAfter:60,
     act:"安安静静站着不动，身边偶尔闪出冰晶。",
-    perk:"用沙漏坚持满 5 分钟，奖励从 1 口变成 3 口。"},
+    perk:"每完成一个番茄，多喂 2 口。"},
   storm: {tag:"闪电", move:{style:"zip", every:1}, sleepAfter:45,
     act:"在空中飞来飞去，身后拖着电火花。",
     perk:"放进罐子 24 小时内就做完的事，多喂 3 口，宝物更容易出稀有。"},
   tide:  {tag:"早潮", move:{style:"sway", every:8}, sleepAfter:45,
     act:"在浪里一摇一摆，时不时吐泡泡。",
-    perk:"每天中午 12 点前做完的第一步，多喂 2 口。"},
+    perk:"每天中午 12 点前完成的第一个番茄，多喂 2 口。"},
   plume: {tag:"爱漂亮", move:{style:"hop", every:4}, sleepAfter:45,
     act:"一蹦一跳地走，经常梳理羽毛，掉下小羽毛。",
     perk:"摸摸它会开心 1 小时（别的龙只有半小时）。做完整件事时，一半机会多送一件宝物。"},
   cloud: {tag:"佛系", move:{style:"drift", every:10}, sleepAfter:25, noAngry:true,
     act:"慢慢飘来飘去，特别爱睡觉。",
-    perk:"从来不会真的生气，最多只是不高兴。随手做的小事（喂一口）算 2 口。"},
+    perk:"从来不会真的生气，最多只是不高兴。5 分钟热身也能多喂 1 口。"},
   bone:  {tag:"复活师", move:{style:"teleport", every:40}, sleepAfter:45,
     act:"会突然消失，再从屏幕另一边冒出来。",
-    perk:"去碰一件已经让龙不高兴的旧任务时，那一步多喂 3 口。"},
+    perk:"给一件已经让龙不高兴的旧任务完成一个番茄，多喂 3 口。"},
   rock:  {tag:"大工程", move:{style:"walk", every:12}, sleepAfter:45,
     act:"走一步地面就扬起一阵灰，很稳很重。",
     perk:"做完 5 步以上的大任务，多喂 5 口，宝物至少是稀有。"},
   star:  {tag:"幸运星", move:{style:"sit", every:0}, sleepAfter:45,
     act:"喜欢坐着看天，常常有流星从头顶划过。",
-    perk:"每做完一步，有 1/5 机会触发幸运星，多喂 2 口。宝物出传说的机会翻倍。"}
+    perk:"每完成一个番茄，有 1/5 机会触发幸运星，多喂 2 口。宝物出传说的机会翻倍。"}
 };
 const TEMPERS = {mild:{g:3, a:7}, normal:{g:2, a:4}, fiery:{g:1, a:2}};
 const EMO = {
   angry: {word:"生气",   pips:0},
   grumpy:{word:"不高兴", pips:1},
+  sulk:  {word:"失望",   pips:1},
   hungry:{word:"饿了",   pips:2},
   calm:  {word:"平静",   pips:3},
   happy: {word:"开心",   pips:4}
@@ -771,20 +895,22 @@ function hueShift(hex, deg){
 /* ---------- 进化形态：成龙时按养法决定 ---------- */
 const FORMS = {
   normal:{name:"平和形", look:"平平稳稳", how:"养法比较均衡时会长成这样。"},
-  cool:  {name:"威武形", look:"帅气", how:"多用沙漏、多连击、多做 5 步以上的大任务（认真分高）。头上长出金色冠角，眼睛发蓝光。"},
-  cute:  {name:"萌系形", look:"可爱", how:"多摸摸它、多陪它玩猜方向（宠爱分高）。颜色变成粉嫩色，头上戴蝴蝶结，脸上有腮红。"},
-  wild:  {name:"暴走形", look:"狂野帅", how:"经常让它生气（暴躁分高）。颜色偏红，眼睛冒红光，带一道伤疤，身上冒火星。"}
+  cool:  {name:"威武形", look:"帅气", how:"智慧和体力练得最多时会长成这样。身体更高挺拔，背上一排金色背鳍，眼睛发蓝光。"},
+  cute:  {name:"萌系形", look:"可爱", how:"灵感和魅力练得最多时会长成这样。矮矮圆圆，粉嫩色，戴蝴蝶结，背上有心形小翅膀。"},
+  wild:  {name:"暴走形", look:"狂野帅", how:"经常放弃专注、让它生气时会长成这样。身子压低往前冲，满背乱刺，红眼，翅膀破了洞。"}
 };
 const FORM_ORDER = ["normal", "cool", "cute", "wild"];
 function mixHex(a, b, k){
   const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16));
   return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * k).toString(16).padStart(2, "0")).join("");
 }
+// 进化方向看属性：智慧 + 体力 → 威武形；灵感 + 魅力 → 萌系形；常放弃、常被惹生气 → 暴走形
 function decideForm(sc){
-  const f = sc.focus || 0, l = sc.love || 0, r = sc.rage || 0;
-  if (r >= 6 && r >= f && r >= l) return "wild";
-  if (f >= 5 && f >= l) return "cool";
-  if (l >= 5) return "cute";
+  const r = (state.pet && state.pet.rpg) || {}, rage = sc.rage || 0;
+  const cool = (r.wis || 0) + (r.str || 0), cute = (r.ins || 0) + (r.cha || 0);
+  if (rage >= 6 && rage * 20 >= Math.max(cool, cute)) return "wild";
+  if (cool >= 60 && cool >= cute) return "cool";
+  if (cute >= 60) return "cute";
   return "normal";
 }
 function palFor(sp, shiny, locked, form){
@@ -1124,12 +1250,13 @@ function drawEggBM(bm, sp, food, wob){
 
 /* ---------- 把点阵画到屏幕上（彩色液晶格子） ---------- */
 const LCD_W = 40, LCD_H = 28, CELL = 10;
-function paintLCD(canvas, bm, dim, pal){
+function paintLCD(canvas, bm, dim, pal, room){
   const g = canvas.getContext("2d"), CELL = canvas.width / bm.w;
-  g.fillStyle = "#e7ebd9"; g.fillRect(0, 0, canvas.width, canvas.height);
+  g.fillStyle = room ? room.bg : "#e7ebd9"; g.fillRect(0, 0, canvas.width, canvas.height);
+  const off = room ? room.off : "rgba(40,50,30,.06)";
   for (let y = 0; y < bm.h; y++) for (let x = 0; x < bm.w; x++){
     const c = bm.d[y * bm.w + x];
-    g.fillStyle = !c ? "rgba(40,50,30,.06)" : c >= 10 ? ICON_COL[c] : pal[c - 1];
+    g.fillStyle = !c ? off : c >= 10 ? ICON_COL[c] : pal[c - 1];
     g.fillRect(x * CELL + 1, y * CELL + 1, CELL - 1.6, CELL - 1.6);
   }
   if (dim){ g.fillStyle = "rgba(18,22,60,.42)"; g.fillRect(0, 0, canvas.width, canvas.height); }
@@ -1228,7 +1355,7 @@ function seedState(){
     v:4, epoch:DATA_EPOCH, temper:"normal", lastSeen:now, treasures:{}, dex:{}, shinyDex:{}, history:[], pettedAt:0, lightsOff:false,
     stats:{steps:0, timers:0, tasksDone:0, bites:0, pets:0, plays:0, calms:0, raised:0}, unlocked:[],
     pet:newPet("shadow", "小影"), needEgg:true, guideDone:false, playUntil:0,
-    tasks:[]
+    tasks:[], folders:[{id:"inbox", name:"收件箱", open:true}]
   };
 }
 function clean(s){
@@ -1264,6 +1391,17 @@ function clean(s){
   s.days = s.days && typeof s.days === "object" ? s.days : {};
   s.ach = s.ach && typeof s.ach === "object" ? s.ach : {};
   s.setCount = Number(s.setCount) || 0;
+  if (!Array.isArray(s.folders) || !s.folders.length) s.folders = [{id:"inbox", name:"收件箱", open:true}];
+  s.tasks.forEach(t => { if (!s.folders.some(f => f.id === t.folderId)) t.folderId = s.folders[0].id; });
+  s.sulkUntil = Number(s.sulkUntil) || 0;
+  s.coins = Math.max(0, Number(s.coins) || 0);
+  if (!s.pet.rpg){
+    let exp = Object.values(s.days || {}).reduce((a, r) => a + (r.m || 0), 0), lv = 1;
+    while (exp >= 60 + 20 * (lv - 1) && lv < 50){ exp -= 60 + 20 * (lv - 1); lv++; }
+    s.pet.rpg = {lv, exp, wis:0, str:0, ins:0, cha:0};
+  }
+  s.decor = s.decor && typeof s.decor === "object" ? s.decor : {bg:"meadow", owned:{meadow:true}, left:null, right:null};
+  s.activeTimer = null;
   s.epoch = DATA_EPOCH;
   s.stats.pomos = Math.max(0, Number(s.stats.pomos) || 0);
   s.combo = s.combo && typeof s.combo === "object" ? s.combo : {n:0, last:0};
@@ -1352,6 +1490,7 @@ function temperFor(){
 }
 function emotion(){
   const T = temperFor(), w = worstTask(), now = Date.now(), tr = TRAITS[state.pet.species] || {};
+  if (now < (state.sulkUntil || 0)) return {k:"sulk"};
   if (w && w.days >= T.a && !tr.noAngry) return {k:"angry", task:w.task, days:w.days};
   if (w && w.days >= T.g) return {k:"grumpy", task:w.task, days:w.days};
   if (now - state.pet.lastFed > 48 * HOUR) return {k:"hungry"};
@@ -1392,6 +1531,7 @@ function startGame(){
   if (!canPlay()) return lockedSay();
   sfx.beep();
   if (st === 0){ say("蛋还不能玩，先孵出来吧。"); return; }
+  if (emo.k === "sulk"){ say("……你刚刚放弃了，我还在失望。先去完成一次专注吧。"); sfx.angry(); return; }
   if (emo.k === "angry" || emo.k === "grumpy"){ say("不想玩。先去动一下「" + emo.task.title + "」。"); sfx.angry(); return; }
   if (state.lightsOff){ say("关着灯呢，先开灯。"); return; }
   game = {round:0, score:0, phase:"pick", face:-1, ok:false};
@@ -1561,13 +1701,14 @@ function frame(){
     blit(lcd, spr, 7, 3, f === 1);
     if (game.phase === "show") bicon(lcd, 18, 0, game.ok ? ICON.heart : ICON.cross, game.ok ? 10 : 17);
     for (let i = 0; i < 5; i++){ bset(lcd, 14 + i * 3, 27, 11); if (i < game.round) bset(lcd, 14 + i * 3, 26, 15); }
-    paintLCD($("lcd"), lcd, false, pal);
+    paintLCD($("lcd"), lcd, false, pal, roomColors());
     return;
   }
 
+  drawRoom(lcd, t);
   // 走动：按龙种自己的方式动；生气时原地跺脚，不高兴时背对着你
   if (st > 0 && act === "idle"){
-    if (emo.k === "grumpy"){ petSim.face = 1; petSim.moved = false; }
+    if (emo.k === "grumpy" || emo.k === "sulk"){ petSim.face = 1; petSim.moved = false; }
     else if (emo.k !== "angry") behave(petSim, sp, t);
   }
   petX = petSim.x; face = petSim.face;
@@ -1586,7 +1727,7 @@ function frame(){
     } else if (act === "sleep") pose = {eye:"sleep", mouth:"closed", wing:0, bob:Math.floor(t / 12) % 2, t};
     else if (act === "pet") pose = {eye:emo.k === "angry" || emo.k === "grumpy" ? "angry" : "happy", mouth:"closed", wing:Math.floor(t / 2) % 2, bob:t % 2, t};
     else if (emo.k === "angry") pose = {eye:"angry", mouth:t % 8 < 4 ? "open" : "closed", wing:t % 4 < 2 ? 1 : 0, bob:t % 2, t};
-    else if (emo.k === "grumpy") pose = {eye:"angry", mouth:"closed", wing:0, bob:0, t};
+    else if (emo.k === "grumpy" || emo.k === "sulk") pose = {eye:"angry", mouth:"closed", wing:0, bob:0, t};
     else if (emo.k === "hungry") pose = {eye:"normal", mouth:"open", wing:0, bob:Math.floor(t / 8) % 2, t};
     else pose = idlePose(sp, t, petSim);
     const hidden = sp === "bone" && petSim.vanish > 1 && act === "idle";
@@ -1626,7 +1767,8 @@ function frame(){
   // 左上角：心情图标
   const icon = act === "sleep" ? [ICON.z, 12] : emo.k === "angry" ? [ICON.vein, 17] : emo.k === "hungry" ? [ICON.drop, 12] : [ICON.heart, 10];
   if (st > 0) bicon(lcd, 0, 0, icon[0], icon[1]);
-  paintLCD($("lcd"), lcd, act === "sleep", pal);
+  if (lvFxUntil > now && st > 0){ for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4 + t * .4, rr = 9 + (t % 4); bset(lcd, Math.round(petX + 12 + Math.cos(a) * rr), Math.round(15 + Math.sin(a) * rr * .7), i % 2 ? 15 : 16); } bicon(lcd, 15, 0, ["X...X.XXX", "X...X.X.X", "X...X.XXX", "X....XX..", "XXX..X..."], 15); }
+  paintLCD($("lcd"), lcd, act === "sleep", pal, roomColors());
   $("screen").classList.toggle("dark", !!state.lightsOff);
 }
 function drawStats(emo, st){
@@ -1653,11 +1795,13 @@ setInterval(() => {
 /* 三个按钮 */
 function petIt(){
   const st = stageOf(state.pet.food), emo = emotion();
+  if (emo.k === "sulk" && st > 0){ say("（扭过头去）……说好坚持的。重新开始专注我就原谅你。"); sfx.angry(); return; }
   if (!canPlay()) return lockedSay();
   sfx.beep();
   if (st === 0){ say(pick(LINES.eggPoke)); act = "eat"; actUntil = Date.now() + 600; return; }
   if (act === "sleep" && state.lightsOff){ say("Zzz……（关着灯睡得正香）"); return; }
   act = "pet"; actUntil = Date.now() + 1500; lastActive = Date.now();
+  if (emo.k === "sulk"){ say("（扭过头去）……说好坚持的。"); sfx.angry(); return; }
   if (emo.k === "angry" || emo.k === "grumpy"){ say(pick(LINES.petGrumpy)); sfx.angry(); return; }
   if (emo.k === "hungry"){ say(pick(LINES.petHungry)); return; }
   state.pettedAt = Date.now(); addScore("love"); bump("pets"); scheduleSave(); renderMeters(); renderRewards(); sfx.happy(); say(pick(LINES.pet));
@@ -1838,7 +1982,7 @@ function renderDexView(){
   row("怎么解锁", isUnlocked(k) ? (u ? "已解锁" : "一开始就有") : unlockHint(k));
   const n = state.dex[k] || 0;
   row("养大过", n ? n + " 只" : "还没有");
-  const FCLUE = {cool:"听说和「专心」有关……", cute:"听说和「陪伴」有关……", wild:"听说和「拖延」有关……"};
+  const FCLUE = {cool:"听说和「头脑与力气」有关……", cute:"听说和「创造与人缘」有关……", wild:"听说和「半途而废」有关……"};
   row("进化形态", v.formHidden ? "还没见过这种形态。" + FCLUE[v.form] : FORMS[v.form].name + "（" + FORMS[v.form].look + "）：" + FORMS[v.form].how);
   row("已收集形态", FORM_ORDER.filter(f => got[f]).map(f => FORMS[f].name).join("、") || "还没有");
 }
@@ -1853,6 +1997,62 @@ function updatePreviews(t){
     if (r.bottom < 0 || r.top > innerHeight) return;
     renderPreview(d.cv, d.sp, d.stage, "idle", d.sim, t, d.locked, d.shiny);
   });
+}
+
+/* ================= 培育：等级 · 经验 · 属性（只能靠专注获得） ================= */
+// 文件夹贴上属性标签：在这个文件夹里的事上专注，小龙就长这项属性
+const ATTRS = {
+  wis:{name:"智慧", hint:"工作、学习", col:"#41a6f6"},
+  str:{name:"体力", hint:"运动、家务", col:"#ef7d57"},
+  ins:{name:"灵感", hint:"画画、创作", col:"#b36bff"},
+  cha:{name:"魅力", hint:"社交、生活", col:"#ff7eb6"}
+};
+const ATTR_ORDER = ["wis", "str", "ins", "cha"];
+function expNeed(lv){ return 60 + 20 * (lv - 1); }
+function rpg(){
+  const r = state.pet.rpg = state.pet.rpg || {lv:1, exp:0, wis:0, str:0, ins:0, cha:0};
+  ATTR_ORDER.forEach(k => { r[k] = Math.max(0, Number(r[k]) || 0); });
+  r.lv = Math.max(1, Number(r.lv) || 1); r.exp = Math.max(0, Number(r.exp) || 0);
+  return r;
+}
+// 一次专注结束：算经验（带质量加成），加到等级和文件夹的属性上
+function trainFromFocus(min, task, noPause){
+  const r = rpg(), bonus = [];
+  let mult = 1;
+  if (noPause){ mult += .1; bonus.push("没暂停 +10%"); }
+  if (min >= 45){ mult += .2; bonus.push("长专注 +20%"); }
+  if (task && isToday(task)){ mult += .1; bonus.push("今天的事 +10%"); }
+  const gain = Math.round(min * mult);
+  r.exp += gain;
+  const fd = task ? folderOf(task) : null, attr = fd && fd.attr;
+  if (attr && ATTRS[attr]) r[attr] += gain;
+  let ups = 0;
+  while (r.exp >= expNeed(r.lv) && r.lv < 50){ r.exp -= expNeed(r.lv); r.lv++; ups++; }
+  logRewards([], ["经验 +" + gain + (bonus.length ? "（" + bonus.join("，") + "）" : "") + (attr ? "　" + ATTRS[attr].name + " +" + gain : "")]);
+  if (ups){
+    state.coins = (state.coins || 0) + 3 * ups;
+    lvFxUntil = Date.now() + 2500;
+    setTimeout(() => { sfx.up(); say("升级了！现在是 Lv." + r.lv + "。（龙鳞币 +" + 3 * ups + "）"); }, 1200);
+    logRewards([], ["升到 Lv." + r.lv + "，龙鳞币 +" + 3 * ups]);
+  }
+  renderRpg();
+  return {gain, attr};
+}
+let lvFxUntil = 0;
+function renderRpg(){
+  const r = rpg(), need = expNeed(r.lv);
+  $("lvBadge").textContent = "Lv." + r.lv;
+  $("expBar").style.width = Math.min(100, r.exp / need * 100) + "%";
+  $("expWord").textContent = r.exp + " / " + need;
+  const box = $("attrList"); box.textContent = "";
+  const top = Math.max(60, ...ATTR_ORDER.map(k => r[k]));
+  ATTR_ORDER.forEach(k => {
+    const a = ATTRS[k], bar = h("span", {class:"abar"}, [h("i")]);
+    bar.firstChild.style.width = (r[k] / top * 100) + "%"; bar.firstChild.style.background = a.col;
+    box.appendChild(h("div", {class:"arow"}, [h("span", {class:"aname", text:a.name}), bar, h("span", {class:"aval", text:String(r[k])})]));
+  });
+  const tagged = state.folders.filter(f => f.attr).length;
+  $("attrHint").textContent = tagged ? "专注哪个文件夹里的事，就长哪项属性。长成成龙时，属性会决定它的进化方向。" : "提示：在待办页给文件夹点「⋯ → 属性」贴上标签，专注那些事就能练对应的属性。";
 }
 
 /* ================= 进化 ================= */
@@ -1945,39 +2145,43 @@ function grantPlay(){
   logRewards([], ["解锁 5 分钟玩耍时间"]);
   renderPlay();
 }
-function lockedSay(){ say("要先做完一件事，才能解锁 5 分钟玩耍时间哦。做一步、坚持完沙漏或番茄钟都行。"); sfx.angry(); }
+function lockedSay(){ say("要先完整坚持完一个番茄（15 分钟以上），休息时间才能玩哦。"); sfx.angry(); }
 function renderPlay(){
   const on = canPlay();
-  $("playWord").textContent = on ? "玩耍时间还剩 " + playLeftText() : "玩耍时间：锁着（做完一件事解锁 5 分钟）";
+  $("playWord").textContent = on ? "玩耍时间还剩 " + playLeftText() : "玩耍时间：锁着（完成一个番茄后的休息时间才能玩）";
   $("playWord").classList.toggle("on", on);
   ["bPet", "bPlay"].forEach(id => $(id).classList.toggle("locked", !on));
   const eb = $("exploreBtn"); if (eb){ eb.classList.toggle("locked", !on); eb.textContent = on ? "带龙去探险（" + playLeftText() + "）" : "带龙去探险（锁着）"; }
-  const pw = $("playWord2"); if (pw) pw.textContent = on ? "还剩 " + playLeftText() : "锁着：做完一步、沙漏或番茄钟就解锁 5 分钟";
+  const pw = $("playWord2"); if (pw) pw.textContent = on ? "还剩 " + playLeftText() : "锁着：完成一个番茄，休息时间就能玩";
 }
 
-/* ================= 奖励系统 ================= */
+/* ================= 奖励系统（收紧版） =================
+   规则：只有「完整坚持完一次专注」才喂食；中途放弃没有奖励，小龙还会失望。
+   勾掉步骤本身不喂食，但专注过的事做完才会出宝物。 */
 function todayKey(){ const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-function daily(){ if (state.daily.date !== todayKey()) state.daily = {date:todayKey(), steps:0, chest:false}; return state.daily; }
-const DAILY_GOAL = 3, COMBO_WIN = 10 * MIN;
-function comboNow(){ return Date.now() - (state.combo.last || 0) < COMBO_WIN ? state.combo.n : 0; }
-// 做完一步：基础 + 连击 + 龙种特长
-function stepRewards(task, wasStale){
-  const items = [{n:STEP_FOOD, why:"做完一步"}], sp = state.pet.species, now = Date.now(), hr = new Date().getHours(), d = daily();
-  state.combo = {n:(now - (state.combo.last || 0) < COMBO_WIN ? state.combo.n : 0) + 1, last:now};
-  const c = state.combo.n;
-  if (c >= 3){ items.push({n:1, why:"连击 ×" + c}); addScore("focus"); }
-  if (sp === "flame" && c >= 2) items.push({n:1, why:"急性子·连击"});
-  if (sp === "shadow" && (hr >= 20 || hr < 2)) items.push({n:1, why:"夜猫子"});
-  if (sp === "tide" && hr < 12 && d.steps === 0) items.push({n:2, why:"早潮"});
-  if (sp === "bone" && wasStale) items.push({n:3, why:"复活旧任务"});
-  if (sp === "star" && Math.random() < .2) items.push({n:2, why:"幸运星"});
-  d.steps++;
+function daily(){ if (state.daily.date !== todayKey()) state.daily = {date:todayKey(), steps:0, chest:false, pomos:0}; return state.daily; }
+const DAILY_GOAL = 3, CHAIN_WIN = 15 * MIN, MIN_POMO = 15;
+// 一次专注结束时的奖励：每专注 5 分钟喂 1 口 + 龙种特长
+function focusRewards(min, task, wasStale){
+  const sp = state.pet.species, hr = new Date().getHours(), d = daily(), now = Date.now();
+  const items = [{n:Math.floor(min / 5), why:"专注 " + min + " 分钟"}];
+  const real = min >= MIN_POMO;
+  if (sp === "cloud" && !real) items.push({n:1, why:"佛系：热身也多 1 口"});
+  if (real){
+    if (sp === "shadow" && (hr >= 20 || hr < 2)) items.push({n:1, why:"夜猫子"});
+    if (sp === "flame" && now - (state.lastFocusEnd || 0) < CHAIN_WIN + min * MIN) items.push({n:2, why:"急性子·接力"});
+    if (sp === "frost") items.push({n:2, why:"专注"});
+    if (sp === "tide" && hr < 12 && !(d.pomos > 0)) items.push({n:2, why:"早潮"});
+    if (sp === "bone" && wasStale) items.push({n:3, why:"复活旧任务"});
+    if (sp === "star" && Math.random() < .2) items.push({n:2, why:"幸运星"});
+  }
   return items;
 }
-// 做完整件事：宝物 + 龙种特长
+// 做完整件事：只有专注过的事才出宝物
 function taskRewards(task){
   const sp = state.pet.species, age = (Date.now() - task.created) / DAY, n = task.steps.length;
   const items = [], prizes = [];
+  if ((task.focusMin || 0) < MIN_POMO) return {items, prizes, noPrize:true};
   let boost = n >= 5 ? 1 : 0, minR = 1;
   if (n >= 5){ items.push({n:0, why:"大任务：宝物更稀有"}); addScore("focus", 2); }
   if (sp === "storm" && age < 1){ items.push({n:3, why:"闪电完成"}); boost++; }
@@ -1994,97 +2198,163 @@ function logRewards(items, extra){
   state.log = state.log.slice(0, 20);
   renderRewards();
 }
-function rewardLine(items){
-  const bonus = items.filter(i => i.why !== "做完一步");
-  return bonus.length ? bonus.map(i => (i.n ? "+" + i.n + " " : "") + i.why).join("　") + "！" : null;
-}
 function checkDailyChest(){
   const d = daily();
-  if (d.steps >= DAILY_GOAL && !d.chest){
+  if ((d.pomos || 0) >= DAILY_GOAL && !d.chest){
     d.chest = true;
-    const tr = rollTreasure(1); giveTreasure(tr);
+    const tr = rollTreasure(1); giveTreasure(tr); state.coins = (state.coins || 0) + 5;
     setTimeout(() => { sfx.prize(); say("今日小目标达成！宝箱里有：" + tr.name + "（" + RARITY[tr.r] + "）"); renderShelf(); checkUnlocks(); }, 4200);
     logRewards([], ["今日宝箱：" + tr.name]);
   }
 }
 function renderRewards(){
-  const d = daily(), c = comboNow(), tr = TRAITS[state.pet.species];
-  pips($("dailyPips"), Math.min(DAILY_GOAL, d.steps), DAILY_GOAL);
-  $("dailyWord").textContent = d.chest ? "宝箱已领" : d.steps + "/" + DAILY_GOAL + " 步";
-  $("comboWord").textContent = c >= 2 ? "连击 ×" + c + "（10 分钟内再做一步能接上）" : "10 分钟内连着做完两步就开始连击";
+  const d = daily(), tr = TRAITS[state.pet.species];
+  pips($("dailyPips"), Math.min(DAILY_GOAL, d.pomos || 0), DAILY_GOAL);
+  $("dailyWord").textContent = d.chest ? "宝箱已领" : (d.pomos || 0) + "/" + DAILY_GOAL + " 个番茄";
   const sc = state.pet.score, st4 = stageOf(state.pet.food) === 4;
-  $("evoWord").textContent = st4 ? "已经进化成「" + FORMS[state.pet.form || "normal"].name + "」" :
-    "认真 " + (sc.focus || 0) + " · 宠爱 " + (sc.love || 0) + " · 暴躁 " + (sc.rage || 0) + "　→ 长成成龙时揭晓";
-  $("pomoWord").textContent = (d.pomos || 0) ? "🍅".repeat(Math.min(8, d.pomos)) + "（" + d.pomos + " 个）" : "还没有。在专注台完成一个 " + state.focusSet.focus + " 分钟的番茄就算一个";
+  $("evoWord").textContent = st4 ? "已经进化成「" + FORMS[state.pet.form || "normal"].name + "」" : "看属性决定，长成成龙时揭晓" + ((sc.rage || 0) ? "（放弃和生气会让它变暴躁）" : "");
+  $("pomoWord").textContent = (d.pomos || 0) ? "🍅".repeat(Math.min(8, d.pomos)) + "（" + d.pomos + " 个）" + (d.gaveUp ? "　放弃 " + d.gaveUp + " 次" : "") : "还没有。专注 " + MIN_POMO + " 分钟以上算一个" + (d.gaveUp ? "　放弃 " + d.gaveUp + " 次" : "");
   renderPlay();
   $("perkTag").textContent = tr.tag;
   $("perkText").textContent = tr.perk;
   const ul = $("rewardLog"); ul.textContent = "";
-  if (!state.log.length) ul.appendChild(h("li", {class:"muted", text:"还没有奖励。做完一步试试。"}));
+  if (!state.log.length) ul.appendChild(h("li", {class:"muted", text:"还没有奖励。完整坚持完一次专注试试。"}));
   state.log.slice(0, 6).forEach(l => ul.appendChild(h("li", null, [h("span", {class:"lt", text:l.t}), l.text])));
 }
 
-/* ================= 任务 ================= */
-let confirmDel = null;
+/* ================= 待办：文件夹 → 任务 → 步骤（都可以折叠） ================= */
 const findTask = id => state.tasks.find(t => t.id === id);
+const findFolder = id => state.folders.find(f => f.id === id);
 function touch(t){ t.touched = Date.now(); }
+let menuOpen = null, confirmDel = null, renaming = null;
+function folderOf(t){ return findFolder(t.folderId) || state.folders[0]; }
+function renderFolderSelect(){
+  const sel = $("addFolder"), cur = sel.value;
+  sel.textContent = "";
+  state.folders.forEach(f => sel.appendChild(h("option", {value:f.id, text:f.name})));
+  sel.value = findFolder(cur) ? cur : findFolder(state.lastFolder) ? state.lastFolder : state.folders[0].id;
+}
+function inlineEdit(value, onDone, label){
+  const inp = h("input", {class:"field inline-edit", maxlength:"40", "aria-label":label});
+  inp.value = value;
+  let fired = false;
+  const done = ok => { if (fired) return; fired = true; renaming = null; const v = inp.value.trim(); if (ok && v) onDone(v); renderTasks(); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); done(true); } if (e.key === "Escape") done(false); });
+  inp.addEventListener("blur", () => done(true));
+  setTimeout(() => { inp.focus(); inp.select(); }, 0);
+  return inp;
+}
 function renderTasks(){
-  const box = $("tasks"); box.textContent = "";
-  const active = state.tasks.filter(t => !t.done);
-  if (!active.length){
-    box.appendChild(h("div", {class:"empty"}, [h("p", {text:"罐子空空的。"}), h("p", {text:"在上面写一件你在拖的事，哪怕很小也行，比如「洗那个杯子」。"})]));
-  }
-  active.forEach(t => {
-    const left = t.steps.filter(s => !s.done).length, lv = staleLevel(t), d = daysIdle(t);
-    const staleText = lv === 3 ? "放了 " + daysText(d) + " · 小龙生气了" : lv === 2 ? "放了 " + daysText(d) + " · 小龙不高兴" : lv === 1 ? "放了 " + daysText(d) : null;
-    const planBtn = h("button", {class:"x plan-btn" + (isToday(t) ? " on" : ""), type:"button", text:isToday(t) ? "★ 今天做" : "☆ 排进今天", onclick:() => { t.today = isToday(t) ? null : todayKey(); scheduleSave(); renderTasks(); renderFocus(); }});
-    const estRow = h("div", {class:"est-row"}, [
-      h("span", {text:"番茄：已用 " + (t.pomos || 0) + " 个 · 预计"}),
-      h("button", {class:"x", type:"button", "aria-label":"预计少一个番茄", text:"−", onclick:() => { t.est = Math.max(0, (t.est || 0) - 1); scheduleSave(); renderTasks(); renderPlan(); }}),
-      h("b", {text:String(t.est || 0)}),
-      h("button", {class:"x", type:"button", "aria-label":"预计多一个番茄", text:"+", onclick:() => { t.est = Math.min(12, (t.est || 0) + 1); scheduleSave(); renderTasks(); renderPlan(); }}),
-      h("span", {text:"个"}),
-      planBtn
-    ]);
-    const head = h("div", {class:"task-head"}, [
-      h("h3", {text:t.title}),
-      staleText ? h("span", {class:"stale s" + lv, text:staleText}) : null,
-      h("span", {class:"pill", text:(t.steps.length - left) + "/" + t.steps.length + " 口"})
-    ]);
-    if (confirmDel === t.id){
-      head.appendChild(h("div", {class:"confirm"}, ["拿出罐子？",
-        h("button", {class:"btn sm soft", type:"button", text:"拿出来", onclick:() => { state.tasks = state.tasks.filter(x => x !== t); confirmDel = null; scheduleSave(); renderTasks(); }}),
-        h("button", {class:"x", type:"button", text:"留着", onclick:() => { confirmDel = null; renderTasks(); }})]));
-    } else head.appendChild(h("button", {class:"x", type:"button", text:"删除", "aria-label":"删除这件事", onclick:() => { confirmDel = t.id; renderTasks(); }}));
-    const list = h("ol", {class:"steps"});
-    t.steps.forEach(s => {
-      const acts = h("div", {class:"acts"});
-      if (s.done) acts.appendChild(h("span", {class:"fed", text:"已喂给小龙"}));
-      else {
-        const at = timerFor(s.id);
-        if (at) acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:(at.mode === "pomo" ? "番茄钟" : "沙漏") + "进行中", onclick:() => { if (!timer) runTimer(); $("overlay").hidden = false; }}));
-        else {
-          acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:"沙漏5分钟", onclick:() => openTimer(t.id, s.id, "start")}));
-          const fo = state.focus && state.focus.stepId === s.id;
-          acts.appendChild(h("button", {class:"btn sm soft", type:"button", text:fo ? "番茄进行中" : "番茄钟", onclick:() => focusOnStep(t.id, s.id)}));
-        }
-        acts.appendChild(h("button", {class:"btn sm", type:"button", text:"做完了，喂龙", onclick:e => completeStep(t.id, s.id, e.currentTarget)}));
-        acts.appendChild(h("button", {class:"x", type:"button", text:"×", "aria-label":"删掉这一步", onclick:() => { t.steps = t.steps.filter(x => x !== s); scheduleSave(); renderTasks(); }}));
-      }
-      list.appendChild(h("li", {class:"step" + (s.done ? " done" : "")}, [snackImg(), h("span", {class:"txt", text:s.text}), acts]));
-    });
-    const inpId = "step-" + t.id;
-    const inp = h("input", {class:"field", id:inpId, maxlength:"60", placeholder:"再拆一小步：5 分钟能做完的", "aria-label":"新的一小步"});
-    const form = h("form", {class:"add-step", onsubmit:e => {
-      e.preventDefault(); const v = inp.value.trim(); if (!v){ inp.focus(); return; }
-      t.steps.push({id:uid(), text:v, done:false}); touch(t); scheduleSave(); renderTasks(); renderMeters();
-      const again = $(inpId); if (again) again.focus();
-    }}, [inp, h("button", {class:"btn sm soft", type:"submit", text:"加一步"})]);
-    const card = h("article", {class:"task box" + (lv === 3 ? " angry" : lv === 2 ? " grumpy" : "")}, [head, estRow, list, form]);
-    if (!left) card.appendChild(h("p", {class:"tip", text:"步骤都做完了吗？再加一步，或者等小龙送你礼物。"}));
-    box.appendChild(card);
-  });
+  const box = $("tree"); box.textContent = "";
+  renderFolderSelect();
+  state.folders.forEach(f => box.appendChild(renderFolder(f)));
   renderDone();
+  if (typeof renderMinibar === "function") renderMinibar();
+}
+function renderFolder(f){
+  const tasks = state.tasks.filter(t => !t.done && folderOf(t) === f);
+  const stale = tasks.reduce((m, t) => Math.max(m, staleLevel(t)), 0);
+  const wrap = h("div", {class:"fd" + (f.open ? " open" : "")});
+  const name = renaming === "f" + f.id ? inlineEdit(f.name, v => { f.name = v; scheduleSave(); }, "文件夹名字")
+    : h("span", {class:"fd-name", text:f.name});
+  const row = h("div", {class:"fd-row"}, [
+    h("button", {class:"tw", type:"button", "aria-expanded":String(!!f.open), "aria-label":(f.open ? "折叠" : "展开") + "文件夹 " + f.name, text:f.open ? "▾" : "▸", onclick:() => { f.open = !f.open; scheduleSave(); renderTasks(); }}),
+    h("span", {class:"fd-icon", "aria-hidden":"true"}),
+    f.attr && ATTRS[f.attr] ? h("span", {class:"atag", style:"background:" + ATTRS[f.attr].col, text:ATTRS[f.attr].name}) : null,
+    name,
+    h("span", {class:"meta", text:tasks.length + " 件"}),
+    stale >= 2 ? h("span", {class:"sdot s" + stale, title:"里面有放太久的事"}) : null,
+    h("button", {class:"x more", type:"button", "aria-label":"文件夹操作", text:"⋯", onclick:() => { menuOpen = menuOpen === "f" + f.id ? null : "f" + f.id; confirmDel = null; renderTasks(); }})
+  ]);
+  wrap.appendChild(row);
+  if (menuOpen === "f" + f.id){
+    const m = h("div", {class:"menu"});
+    const at = h("span", {class:"attr-pick"}, ["属性："]);
+    [[null, "无"]].concat(ATTR_ORDER.map(k => [k, ATTRS[k].name])).forEach(([k, label]) => at.appendChild(h("button", {type:"button", class:"chip" + ((f.attr || null) === k ? " on" : ""), text:label, onclick:() => { f.attr = k; scheduleSave(); renderTasks(); renderRpg(); say(k ? "在「" + f.name + "」里专注，会练小龙的" + ATTRS[k].name + "。" : "「" + f.name + "」不练属性，只加经验。"); }})));
+    m.appendChild(at);
+    m.appendChild(h("button", {class:"btn sm soft", type:"button", text:"改名", onclick:() => { renaming = "f" + f.id; menuOpen = null; renderTasks(); }}));
+    if (state.folders.length > 1){
+      if (confirmDel === "f" + f.id) m.append(h("span", {class:"warn", text:tasks.length ? "里面的 " + tasks.length + " 件事会移到「" + state.folders.find(x => x !== f).name + "」" : "删掉这个空文件夹？"}),
+        h("button", {class:"btn sm", type:"button", text:"确定删除", onclick:() => { const to = state.folders.find(x => x !== f); state.tasks.forEach(t => { if (folderOf(t) === f) t.folderId = to.id; }); state.folders = state.folders.filter(x => x !== f); menuOpen = confirmDel = null; scheduleSave(); renderTasks(); }}),
+        h("button", {class:"x", type:"button", text:"算了", onclick:() => { confirmDel = null; renderTasks(); }}));
+      else m.appendChild(h("button", {class:"btn sm soft", type:"button", text:"删除文件夹", onclick:() => { confirmDel = "f" + f.id; renderTasks(); }}));
+    }
+    wrap.appendChild(m);
+  }
+  if (f.open){
+    const kids = h("div", {class:"fd-kids"});
+    if (!tasks.length) kids.appendChild(h("p", {class:"tip empty-line", text:"这里还没有事情。"}));
+    tasks.forEach(t => kids.appendChild(renderTask(t)));
+    const inp = h("input", {class:"field", maxlength:"60", placeholder:"在「" + f.name + "」里加一件事", "aria-label":"在文件夹 " + f.name + " 里新增任务"});
+    kids.appendChild(h("form", {class:"add-line", onsubmit:e => { e.preventDefault(); addTask(inp.value, f.id); }}, [inp, h("button", {class:"btn sm soft", type:"submit", text:"+ 任务"})]));
+    wrap.appendChild(kids);
+  }
+  return wrap;
+}
+function renderTask(t){
+  const left = t.steps.filter(s => !s.done).length, lv = staleLevel(t), d = daysIdle(t);
+  const focusing = state.focus && state.focus.phase === "focus" && state.focus.taskId === t.id;
+  const wrap = h("div", {class:"tk" + (t.open ? " open" : "") + (lv >= 2 ? " stale" + lv : "") + (focusing ? " focusing" : "")});
+  const title = renaming === "t" + t.id ? inlineEdit(t.title, v => { t.title = v; scheduleSave(); }, "任务名字")
+    : h("span", {class:"tk-title", text:t.title});
+  const meta = (t.steps.length - left) + "/" + t.steps.length + " 步" + (t.focusMin ? " · " + t.focusMin + " 分" : "");
+  wrap.appendChild(h("div", {class:"tk-row"}, [
+    h("button", {class:"tw", type:"button", "aria-expanded":String(!!t.open), "aria-label":(t.open ? "折叠" : "展开") + "任务 " + t.title, text:t.open ? "▾" : "▸", onclick:() => { t.open = !t.open; scheduleSave(); renderTasks(); }}),
+    h("button", {class:"x star-btn" + (isToday(t) ? " on" : ""), type:"button", "aria-label":isToday(t) ? "移出今天" : "排进今天", title:isToday(t) ? "移出今天" : "排进今天", text:isToday(t) ? "★" : "☆", onclick:() => { t.today = isToday(t) ? null : todayKey(); scheduleSave(); renderTasks(); renderPlan(); say(isToday(t) ? "「" + t.title + "」排进今天了，去「今天」页点开始吧。" : "移出今天了。"); }}),
+    title,
+    h("span", {class:"meta", text:meta}),
+    lv >= 1 ? h("span", {class:"sdot s" + lv, title:"放了 " + daysText(d)}) : null,
+    h("button", {class:"x more", type:"button", "aria-label":"任务操作", text:"⋯", onclick:() => { menuOpen = menuOpen === "t" + t.id ? null : "t" + t.id; confirmDel = null; renderTasks(); }})
+  ]));
+  if (menuOpen === "t" + t.id){
+    const m = h("div", {class:"menu"});
+    if (state.folders.length > 1){
+      const sel = h("select", {class:"mini-sel", "aria-label":"移到文件夹"});
+      state.folders.forEach(f => { const o = h("option", {value:f.id, text:"移到：" + f.name}); if (folderOf(t) === f) o.selected = true; sel.appendChild(o); });
+      sel.addEventListener("change", () => { t.folderId = sel.value; const f = findFolder(sel.value); if (f) f.open = true; menuOpen = null; scheduleSave(); renderTasks(); });
+      m.appendChild(sel);
+    }
+    m.appendChild(h("button", {class:"btn sm soft", type:"button", text:"改名", onclick:() => { renaming = "t" + t.id; menuOpen = null; renderTasks(); }}));
+    if (confirmDel === "t" + t.id) m.append(h("span", {class:"warn", text:"删掉这件事？"}),
+      h("button", {class:"btn sm", type:"button", text:"删除", onclick:() => { state.tasks = state.tasks.filter(x => x !== t); menuOpen = confirmDel = null; scheduleSave(); renderTasks(); renderFocus(); }}),
+      h("button", {class:"x", type:"button", text:"留着", onclick:() => { confirmDel = null; renderTasks(); }}));
+    else m.appendChild(h("button", {class:"btn sm soft", type:"button", text:"删除", onclick:() => { confirmDel = "t" + t.id; renderTasks(); }}));
+    if (lv >= 1) m.appendChild(h("span", {class:"warn", text:"已经放了 " + daysText(d) + (lv >= 3 ? "，小龙生气了" : lv >= 2 ? "，小龙不高兴" : "")}));
+    wrap.appendChild(m);
+  }
+  if (t.open){
+    const kids = h("div", {class:"tk-kids"});
+    t.steps.filter(s => !s.done).forEach(s => kids.appendChild(renderStep(t, s)));
+    const done = t.steps.filter(s => s.done);
+    if (done.length) kids.appendChild(h("p", {class:"tip done-steps", text:"已完成：" + done.map(s => s.text).join("、")}));
+    const inp = h("input", {class:"field", maxlength:"60", placeholder:"再拆一小步", "aria-label":"给 " + t.title + " 加一步"});
+    kids.appendChild(h("form", {class:"add-line", onsubmit:e => {
+      e.preventDefault(); const v = inp.value.trim(); if (!v){ inp.focus(); return; }
+      t.steps.push({id:uid(), text:v, done:false}); touch(t); scheduleSave(); renderTasks(); renderMeters(); renderFocus();
+    }}, [inp, h("button", {class:"btn sm soft", type:"submit", text:"+ 步骤"})]));
+    wrap.appendChild(kids);
+  }
+  return wrap;
+}
+function renderStep(t, s){
+  const fo = state.focus && state.focus.phase === "focus" && state.focus.stepId === s.id;
+  return h("div", {class:"st" + (fo ? " focusing" : "")}, [
+    h("button", {class:"ck", type:"button", "aria-label":"勾掉：" + s.text, title:"做完了就勾掉", onclick:e => completeStep(t.id, s.id, e.currentTarget)}),
+    h("span", {class:"st-txt", text:s.text}),
+    s.focusMin ? h("span", {class:"meta", text:s.focusMin + " 分"}) : null,
+    h("button", {class:"btn sm" + (fo ? "" : " soft"), type:"button", text:fo ? "专注中" : "▶ 专注", onclick:() => focusOnStep(t.id, s.id)}),
+    h("button", {class:"x", type:"button", "aria-label":"删掉这一步", text:"×", onclick:() => { t.steps = t.steps.filter(x => x !== s); scheduleSave(); renderTasks(); renderFocus(); }})
+  ]);
+}
+function addTask(text, folderId){
+  const v = String(text || "").trim(); if (!v) return false;
+  const now = Date.now(), f = findFolder(folderId) || state.folders[0];
+  const t = {id:uid(), title:v, created:now, touched:now, done:null, prize:null, folderId:f.id, open:true, steps:[{id:uid(), text:"只要打开它／开个头就行", done:false}]};
+  f.open = true;
+  state.tasks.unshift(t);
+  scheduleSave(); renderTasks(); renderFocus(); say(pick(LINES.addTask));
+  guideDone("task");
+  return true;
 }
 function renderDone(){
   const wrap = $("doneWrap"); wrap.textContent = "";
@@ -2093,154 +2363,56 @@ function renderDone(){
   const ul = h("ul");
   done.slice(0, 50).forEach(t => {
     const p = TREASURES.find(x => x.id === t.prize);
-    ul.appendChild(h("li", null, [h("span", {text:t.title}), p ? "（换到了：" + p.name + "）" : ""]));
+    ul.appendChild(h("li", null, [h("span", {text:t.title}), "（专注 " + (t.focusMin || 0) + " 分钟" + (p ? "，换到：" + p.name : "") + "）"]));
   });
   wrap.appendChild(h("details", {class:"done-list box"}, [h("summary", {text:"已经做完的事（" + done.length + " 件）"}), ul]));
 }
-function completeStep(taskId, stepId, fromEl){
+// 勾掉一步：本身不喂食。一件事全部勾完时，如果专注过才有宝物
+function completeStep(taskId, stepId){
   const t = findTask(taskId); if (!t) return;
   const s = t.steps.find(x => x.id === stepId); if (!s || s.done) return;
-  const wasStale = staleLevel(t) >= 2;
+  const idleDays = daysIdle(t);
   s.done = true; touch(t);
   state.stats.steps = (state.stats.steps || 0) + 1;
-  const idleDays = daysIdle(t);
-  dayRec().s++;
-  const items = stepRewards(t, wasStale);
-
+  dayRec().s++; daily().steps++;
+  if (state.focusTarget && state.focusTarget.stepId === s.id) state.focusTarget = null;
   const allDone = t.steps.every(x => x.done);
-  let prizes = [];
   if (allDone){
     t.done = Date.now(); state.stats.tasksDone = (state.stats.tasksDone || 0) + 1;
     checkAch("taskDone", {task:t, idleDays});
-    const r = taskRewards(t); items.push(...r.items); prizes = r.prizes;
-    prizes.forEach(giveTreasure); t.prize = prizes[0].id;
-    setTimeout(() => { sfx.prize(); say(pick(LINES.taskDone) + " 找到了：" + prizes.map(p => p.name + "（" + RARITY[p.r] + "）").join("、") + "！"); renderShelf(); checkUnlocks(); }, 2600);
-  }
-  const total = items.reduce((a, i) => a + i.n, 0);
-  logRewards(items, prizes.map(p => "宝物：" + p.name));
-  grantPlay();
-  feed(total, fromEl, rewardLine(items));
-  checkDailyChest(); checkPlanDone();
+    const r = taskRewards(t);
+    if (r.noPrize){ say("「" + t.title + "」做完了！不过它没有专注记录（至少 " + MIN_POMO + " 分钟），这次没有宝物。"); }
+    else {
+      r.prizes.forEach(giveTreasure); t.prize = r.prizes[0].id;
+      const food = r.items.reduce((a, i) => a + i.n, 0);
+      logRewards(r.items, r.prizes.map(p => "宝物：" + p.name));
+      if (food) feed(food, null, null);
+      setTimeout(() => { sfx.prize(); say(pick(LINES.taskDone) + " 找到了：" + r.prizes.map(p => p.name + "（" + RARITY[p.r] + "）").join("、") + "！"); renderShelf(); checkUnlocks(); }, 1600);
+    }
+    checkPlanDone();
+  } else say(s.focusMin ? "这一步做完了！" : "勾掉了。下次先点「▶ 专注」再做，坚持完才能喂我哦。");
+  sfx.beep();
   scheduleSave(); renderTasks(); renderFocus(); renderStats();
 }
 $("addForm").addEventListener("submit", e => {
   e.preventDefault();
-  const v = $("addInput").value.trim(); if (!v){ $("addInput").focus(); return; }
-  const now = Date.now();
-  const t = {id:uid(), title:v, created:now, touched:now, done:null, prize:null, steps:[{id:uid(), text:"只要打开它／开个头就行", done:false}]};
-  state.tasks.unshift(t); $("addInput").value = "";
-  scheduleSave(); renderTasks(); say(pick(LINES.addTask));
-  guideDone("task");
-  const ni = $("step-" + t.id); if (ni) ni.focus();
+  if (!addTask($("addInput").value, $("addFolder").value)){ $("addInput").focus(); return; }
+  $("addInput").value = "";
 });
-$("quickForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  const v = $("quickInput").value.trim(), btn = e.submitter || this.querySelector("button"), now = Date.now();
-  if (!v){ $("quickInput").focus(); say("先写下你刚做完了什么，才能喂这一口。"); return; }
-  if (v) state.tasks.unshift({id:uid(), title:v, created:now, touched:now, done:now, prize:null, steps:[{id:uid(), text:v, done:true}]});
-  $("quickInput").value = "";
-  const items = [{n:QUICK_FOOD, why:"随手小事"}];
-  if (state.pet.species === "cloud") items.push({n:1, why:"佛系"});
-  logRewards(items); grantPlay();
-  feed(items.reduce((a, i) => a + i.n, 0), btn, items.length > 1 ? "佛系加成，随手小事算 2 口！" : pick(LINES.quick)); scheduleSave(); renderDone();
+$("newFolderBtn").addEventListener("click", () => {
+  const f = {id:uid(), name:"新文件夹", open:true};
+  state.folders.push(f); renaming = "f" + f.id; scheduleSave(); renderTasks();
 });
-
-/* ================= 沙漏 / 番茄钟 ================= */
-let timer = null;
-const gctx = $("glass").getContext("2d");
-function drawGlass(p, running){
-  const g = gctx; g.clearRect(0, 0, 20, 28);
-  rect(g, 1, 0, 18, 2, "#ef7d57"); rect(g, 1, 26, 18, 2, "#ef7d57");
-  rect(g, 1, 0, 18, 1, OUT); rect(g, 1, 27, 18, 1, OUT);
-  const topRows = Math.round(11 * (1 - p)), botRows = Math.round(11 * p);
-  for (let y = 2; y <= 25; y++){
-    const yy = y <= 13 ? y - 2 : 25 - y, w = Math.max(1, Math.round(8 - yy * .62));
-    rect(g, 10 - w - 1, y, 1, 1, "#94b0c2"); rect(g, 10 + w, y, 1, 1, "#94b0c2");
-    rect(g, 10 - w, y, w * 2, 1, "#1a1c2c");
-    if ((y <= 13 && y > 13 - topRows) || (y >= 14 && y > 25 - botRows)) rect(g, 10 - w, y, w * 2, 1, "#ffcd75");
-  }
-  if (running && p < 1) for (let y = 14; y <= 25 - botRows; y++) if ((y + tickN) % 2) rect(g, 9, y, 2, 1, "#ffcd75");
-}
-// 两种计时：「5 分钟沙漏」帮你开个头；「番茄钟」专注 15/25/45 分钟，结束后是 5 分钟休息 = 玩耍时间
-// 计时存在存档里，刷新页面或切走也不会丢
-function openTimer(taskId, stepId, mode){
-  const t = findTask(taskId), s = t && t.steps.find(x => x.id === stepId); if (!s) return;
-  if (timer) closeTimer(true);
-  touch(t);
-  const dur = mode === "pomo" ? state.pomoMin * MIN : TIMER_MS;
-  state.activeTimer = {taskId, stepId, mode:mode || "start", ends:Date.now() + dur, dur};
+$("foldAllBtn").addEventListener("click", () => {
+  const anyOpen = state.folders.some(f => f.open);
+  state.folders.forEach(f => { f.open = !anyOpen; });
+  if (anyOpen) state.tasks.forEach(t => { t.open = false; });
   scheduleSave(); renderTasks();
-  runTimer();
-  say(mode === "pomo" ? "番茄钟开始！" + state.pomoMin + " 分钟里只做这一件事，我在旁边陪你。" : pick(LINES.timerStart)); sfx.beep();
-}
-function runTimer(){
-  const a = state.activeTimer; if (!a) return;
-  const t = findTask(a.taskId), s = t && t.steps.find(x => x.id === a.stepId);
-  timer = {taskId:a.taskId, stepId:a.stepId, mode:a.mode, ends:a.ends, dur:a.dur, rewarded:false, iv:null};
-  $("timerTitle").textContent = a.mode === "pomo" ? "番茄钟 · 专注 " + Math.round(a.dur / MIN) + " 分钟" : "五分钟沙漏";
-  $("timerWhat").textContent = s ? "正在做：" + s.text : "";
-  $("timerMsg").textContent = a.mode === "pomo" ? "专心做这一件事。中途停下也没关系，只是这个番茄不算数。" : "想停就停，开始过就算赢。";
-  $("overlay").hidden = false;
-  timerButtons("running");
-  timer.iv = setInterval(tickTimer, 250); tickTimer();
-}
-function timerButtons(mode){
-  const row = $("timerRow"); row.textContent = "";
-  const pomo = timer && timer.mode === "pomo";
-  if (mode === "running"){
-    row.appendChild(h("button", {class:"btn", type:"button", text:"提前做完了！", onclick:timerComplete}));
-    row.appendChild(h("button", {class:"btn soft", type:"button", text:"先停一下", onclick:() => { closeTimer(); say(pick(LINES.stop)); }}));
-    row.appendChild(h("button", {class:"btn soft", type:"button", text:"先收起来", title:"计时会在后台继续", onclick:() => { $("overlay").hidden = true; say("计时还在继续，做完再点一下那一步的计时按钮就能回来。"); }}));
-  } else {
-    row.appendChild(h("button", {class:"btn", type:"button", text:"这一步做完了，喂龙", onclick:timerComplete}));
-    if (pomo) row.appendChild(h("button", {class:"btn soft", type:"button", text:"再来一个番茄", onclick:() => { const tk = timer.taskId, st = timer.stepId; closeTimer(true); openTimer(tk, st, "pomo"); }}));
-    else row.appendChild(h("button", {class:"btn soft", type:"button", text:"再来5分钟", onclick:() => { const tk = timer.taskId, st = timer.stepId; closeTimer(true); openTimer(tk, st, "start"); }}));
-    row.appendChild(h("button", {class:"btn soft", type:"button", text:pomo ? "去休息 / 找龙玩" : "先停在这里", onclick:() => { closeTimer(true); say(pomo ? "休息时间！5 分钟里可以摸我、玩游戏、去探险。" : pick(LINES.stop)); }}));
-  }
-  const first = row.querySelector("button"); if (first) first.focus();
-}
-function tickTimer(){
-  if (!timer) return;
-  const left = Math.max(0, timer.ends - Date.now()), p = 1 - left / timer.dur, sec = Math.ceil(left / 1000);
-  $("clock").textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
-  drawGlass(p, left > 0);
-  if (left <= 0 && !timer.rewarded){
-    timer.rewarded = true; clearInterval(timer.iv);
-    state.activeTimer = null;
-    state.stats.timers = (state.stats.timers || 0) + 1;
-    const frost = state.pet.species === "frost";
-    let items;
-    if (timer.mode === "pomo"){
-      addScore("focus", 2); state.stats.pomos = (state.stats.pomos || 0) + 1;
-      const d = daily(); d.pomos = (d.pomos || 0) + 1;
-      items = [{n:3, why:"完成一个番茄钟"}];
-      if (frost) items.push({n:2, why:"专注"});
-      $("timerMsg").textContent = "番茄完成！专心了 " + Math.round(timer.dur / MIN) + " 分钟，小龙吃到 " + items.reduce((a, i) => a + i.n, 0) + " 口。接下来 5 分钟是休息时间，可以找龙玩。";
-    } else {
-      addScore("focus");
-      items = [{n:TIMER_FOOD, why:"沙漏坚持满 5 分钟"}];
-      if (frost) items.push({n:2, why:"专注"});
-      $("timerMsg").textContent = "五分钟到！你坚持下来了，小龙已经吃到小饼干，还解锁了 5 分钟玩耍时间。";
-    }
-    logRewards(items); grantPlay();
-    feed(items.reduce((a, i) => a + i.n, 0), null, frost ? "专注加成！" : timer.mode === "pomo" ? "番茄完成！辛苦了，休息一下吧。" : pick(LINES.timerDone));
-    scheduleSave(); renderRewards(); timerButtons("ended");
-    $("overlay").hidden = false;
-    if (soundOn) [784, 988, 1175].forEach((f, i) => tone(f, i * .12, .15, "triangle", .08));
-  }
-}
-function timerComplete(){ if (!timer) return; const tk = timer.taskId, st = timer.stepId; closeTimer(true); completeStep(tk, st, null); }
-function closeTimer(keepQuiet){
-  if (timer) clearInterval(timer.iv);
-  timer = null; state.activeTimer = null; scheduleSave();
-  $("overlay").hidden = true;
-}
-// 某一步正在计时的话，点它的计时按钮就回到计时画面
-function timerFor(stepId){ return state.activeTimer && state.activeTimer.stepId === stepId ? state.activeTimer : null; }
+});
+let timer = null;   // 旧的沙漏弹窗已经去掉，留着这个变量给别处判断用
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (timer && !$("overlay").hidden){ $("overlay").hidden = true; }
-  else if (!$("pickerOverlay").hidden && !pickerForced) $("pickerOverlay").hidden = true;
+  if (!$("pickerOverlay").hidden && !pickerForced) $("pickerOverlay").hidden = true;
   else if (!$("dexOverlay").hidden){ $("dexOverlay").hidden = true; dexView = null; }
 });
 
@@ -2334,15 +2506,17 @@ const GUIDE = [
    text:"欢迎！这是你的电子宠物掌机。先挑一颗龙蛋吧，每颗蛋孵出来的龙性格和奖励都不一样。"},
   {id:"task", sel:"#addForm", wait:true,
    text:"写下一件你一直在拖的事，再点「放进零食罐」。很小的事也可以，比如「回那条消息」。"},
-  {id:"step", sel:".task", text:"放进来的事会自动拆好第一步「只要打开它」。门槛低到不可能失败。做完就点「做完了，喂龙」，龙就能吃到 2 口。也可以在下面再拆几小步。"},
-  {id:"timer", sel:".task .acts", text:"不想动的时候点「沙漏5分钟」，先开个头；想认真做就点「番茄钟」，会跳到上面的专注台开始计时。"},
-  {id:"focus", sel:"#focusPanel", text:"这是专注台：专注 25 分钟 → 休息 5 分钟，每 4 个番茄有一次长休息。可以暂停，刷新页面也不会丢。时长和到点通知在「计时设置」里改。"},
-  {id:"plan", sel:".plan", text:"今日计划：在事情上点「☆ 排进今天」，再估一下要几个番茄。今天排的事全部做完，会有计划宝箱。"},
-  {id:"play", sel:"#playWord", text:"重要规则：龙只能靠做事来喂。摸摸、小游戏、探险也都锁着，只有做完一件事（一步、一个沙漏或一个番茄钟）才会解锁 5 分钟玩耍时间。"},
-  {id:"reward", sel:".rewards", text:"这是奖励板：一天做完 3 步能开今日宝箱，10 分钟内连着做会连击，还会记下今天完成了几个番茄。"},
+  {id:"step", sel:".tk", text:"事情会放进文件夹，每件事下面是步骤，不用的时候点 ▸ 就能折叠。点 ☆ 把它排进今天；点「⋯」可以改名、移到别的文件夹。"},
+  {id:"timer", sel:".st", text:"做某一步之前，先点它的「▶ 专注」；做完了点左边的方框勾掉。注意：勾掉步骤本身不喂食，只有坚持完专注才喂。"},
+  {id:"focus", sel:"#focusPanel", text:"这是「今天」页：上面是计时器，选好时长（5 分钟热身、15/25/45 分钟番茄）。每次只能暂停 1 次、最多 2 分钟。专注结束会问你「这一步做完了吗」，点一下就勾掉。"},
+  {id:"plan", sel:".plan", text:"下面是今天要做的事。每天第一次打开会问你今天做什么；每张卡片显示下一步，点「▶ 开始」就开始专注。全部做完有计划宝箱。"},
+  {id:"attr", sel:"#attrPanel", text:"这是小龙的等级和属性。专注 1 分钟得 1 点经验；没暂停、45 分钟长专注、做今天选的事都有加成。给文件夹贴上属性（智慧、体力、灵感、魅力），专注那些事就练对应的属性。"},
+  {id:"play", sel:"#playWord", text:"重要规则：小龙只能靠专注来喂，每坚持 5 分钟喂 1 口。中途放弃不但没有奖励，小龙还会失望。摸摸、小游戏、探险只能在番茄后的休息时间里玩。"},
+  {id:"reward", sel:".rewards", text:"这是奖励板：一天完成 3 个番茄能开今日宝箱，还会记下你今天放弃过几次。"},
   {id:"buttons", sel:".dbtns", text:"掌机按钮：摸摸它、看看状态、玩猜方向、关灯睡觉。孵化以后在玩耍时间里还能「带龙去探险」。"},
   {id:"angry", sel:"#t-tasks", text:"注意：一件事放太久没动，小龙会不高兴、再生气。动一下那件事（做一步、拆一步、开沙漏都算）它就消气了。"},
-  {id:"dex", sel:"#t-stats", text:"下面有你的专注记录，还有图鉴和一些问号……它们会怎么揭开，就留给你慢慢发现吧。开始第一个番茄吧！"}
+  {id:"shop", sel:"#t-shop", text:"专注还能赚龙鳞币，在「收藏」页的龙谷商店买背景和摆件，装饰小龙的屏幕；用不上的宝物也能卖给商人。"},
+  {id:"dex", sel:"#t-stats", text:"「记录」页有你的专注记录，还有图鉴和一些问号……它们会怎么揭开，就留给你慢慢发现吧。开始第一个番茄吧！"}
 ];
 let guideAt = -1;
 function startGuide(from){
@@ -2351,7 +2525,7 @@ function startGuide(from){
 }
 function showGuide(){
   document.querySelectorAll(".coach-on").forEach(e => e.classList.remove("coach-on"));
-  if (guideAt < 0 || guideAt >= GUIDE.length){ $("coach").hidden = true; guideAt = -1; state.guideDone = true; scheduleSave(); return; }
+  if (guideAt < 0 || guideAt >= GUIDE.length){ const first = !state.guideDone; $("coach").hidden = true; guideAt = -1; state.guideDone = true; scheduleSave(); if (first) maybeAskDay(); return; }
   const g = GUIDE[guideAt];
   if (GUIDE_TAB[g.id]) setTab(GUIDE_TAB[g.id], true);
   const el = document.querySelector(g.sel);
@@ -2384,6 +2558,7 @@ let exRun = null, exIv = null;
 
 function openExplore(){
   const st = stageOf(state.pet.food);
+  if (emotion().k === "sulk"){ say("……你刚刚放弃了，我不想出门。"); return; }
   if (!canPlay()) return lockedSay();
   if (st === 0){ say("蛋还不能去探险，先孵出来吧。"); return; }
   game = null;
@@ -2525,17 +2700,21 @@ function activeSteps(){
 }
 function focusOnStep(taskId, stepId){
   state.focusTarget = {taskId, stepId};
-  scheduleSave(); renderFocus();
+  scheduleSave(); renderFocus(); renderTasks();
   setTab("focus");
-  if (!state.focus) startFocus("focus");
 }
+// 专注时长：5 分钟只算「热身」（喂 1 口、没有休息时间），15 分钟以上才算一个番茄
+const LENS = [5, 15, 25, 45];
+const PAUSE_MAX = 2 * MIN;
 function startFocus(phase){
-  const fs = state.focusSet, min = phase === "focus" ? fs.focus : phase === "short" ? fs.short : fs.long;
+  const fs = state.focusSet, min = phase === "focus" ? (state.focusLen || fs.focus) : phase === "short" ? fs.short : fs.long;
   const tg = phase === "focus" ? state.focusTarget : null;
-  state.focus = {phase, dur:min * MIN, ends:Date.now() + min * MIN, paused:false, remain:0, taskId:tg && tg.taskId, stepId:tg && tg.stepId};
+  if (phase === "focus" && (state.sulkUntil || 0) > Date.now()) state.sulkUntil = 0;   // 重新开始专注，小龙就原谅你
+  state.focus = {phase, dur:min * MIN, ends:Date.now() + min * MIN, paused:false, remain:0, pauses:1, taskId:tg && tg.taskId, stepId:tg && tg.stepId};
+  state.pendingBreak = null;
   if (phase === "focus"){
-    const t = tg && findTask(tg.taskId); if (t){ touch(t); renderTasks(); }
-    say("番茄开始！" + min + " 分钟里只做一件事，我在旁边陪你。");
+    const t = tg && findTask(tg.taskId); if (t){ touch(t); state.focus.stale = staleLevel(t) >= 2; renderTasks(); }
+    say(min < MIN_POMO ? "热身 " + min + " 分钟！先动起来再说。" : "番茄开始！" + min + " 分钟里只做一件事。中途放弃的话，我会很失望的。");
   } else {
     state.playUntil = Math.max(state.playUntil || 0, state.focus.ends);
     logRewards([], [(phase === "long" ? "长休息 " : "休息 ") + min + " 分钟 = 玩耍时间"]);
@@ -2543,12 +2722,34 @@ function startFocus(phase){
   }
   scheduleSave(); renderFocus(); renderPlay(); sfx.beep();
 }
-function pauseFocus(){ const f = state.focus; if (!f || f.paused) return; f.paused = true; f.remain = Math.max(0, f.ends - Date.now()); scheduleSave(); renderFocus(); }
+// 每次专注只能暂停 1 次，最多 2 分钟，到时间自动继续
+function pauseFocus(){
+  const f = state.focus; if (!f || f.paused) return;
+  if (f.phase === "focus" && !f.pauses){ say("这个番茄已经暂停过一次了，坚持一下！"); return; }
+  if (f.phase === "focus") f.pauses--;
+  f.paused = true; f.pausedAt = Date.now(); f.remain = Math.max(0, f.ends - Date.now()); scheduleSave(); renderFocus();
+  if (f.phase === "focus") say("暂停最多 2 分钟，到时间会自动继续。");
+}
 function resumeFocus(){ const f = state.focus; if (!f || !f.paused) return; f.paused = false; f.ends = Date.now() + f.remain; scheduleSave(); renderFocus(); }
+let giveUpConfirm = false;
 function stopFocus(){
   const f = state.focus; if (!f) return;
-  state.focus = null; scheduleSave(); renderFocus(); document.title = "小龙零食罐";
-  say(f.phase === "focus" ? "这个番茄先放下了。没关系，准备好了再来。" : "休息结束得早，好样的。");
+  if (f.phase === "focus" && !giveUpConfirm){ giveUpConfirm = true; renderFocus(); return; }
+  giveUpConfirm = false;
+  state.focus = null; document.title = "小龙零食罐";
+  if (f.phase === "focus"){
+    // 中途放弃：没有任何奖励，这一轮番茄重新数，小龙失望 20 分钟（这段时间不能摸、不能玩）
+    const spent = Math.floor((f.dur - (f.paused ? f.remain : Math.max(0, f.ends - Date.now()))) / MIN);
+    state.sulkUntil = Date.now() + 20 * MIN;
+    state.setCount = (state.setCount || 0) - ((state.setCount || 0) % 4);
+    state.stats.gaveUp = (state.stats.gaveUp || 0) + 1;
+    const d = daily(); d.gaveUp = (d.gaveUp || 0) + 1; dayRec().g = (dayRec().g || 0) + 1;
+    addScore("rage", 1);
+    logRewards([], ["放弃了一个番茄（已经专注 " + spent + " 分钟，不算数）"]);
+    say("……你放弃了。说好的呢？我有点失望。（20 分钟内不想理你，重新开始专注我就原谅你）");
+    sfx.angry();
+  } else say("休息结束得早，好样的。");
+  scheduleSave(); renderFocus(); renderTasks(); renderRewards(); renderMeters();
 }
 function notifyMe(text){
   if (!state.focusSet.notify || !("Notification" in window) || Notification.permission !== "granted") return;
@@ -2557,54 +2758,71 @@ function notifyMe(text){
 function chime(up){ (up ? [784, 988, 1175, 1568] : [1175, 988, 784]).forEach((f, i) => tone(f, i * .14, .18, "triangle", .09)); }
 function finishFocus(){
   const f = state.focus; if (!f) return;
-  state.focus = null;
+  state.focus = null; giveUpConfirm = false;
   if (f.phase === "focus"){
-    const min = Math.round(f.dur / MIN), t = f.taskId && findTask(f.taskId), frost = state.pet.species === "frost";
-    addScore("focus", 2);
-    state.stats.timers = (state.stats.timers || 0) + 1; state.stats.pomos = (state.stats.pomos || 0) + 1;
-    const d = daily(); d.pomos = (d.pomos || 0) + 1;
-    const rec = dayRec(); rec.p++; rec.m += min;
-    if (t){ t.pomos = (t.pomos || 0) + 1; }
-    state.setCount = (state.setCount || 0) + 1;
-    const items = [{n:3, why:"完成一个番茄钟"}];
-    if (frost) items.push({n:2, why:"专注"});
+    const min = Math.round(f.dur / MIN), t = f.taskId && findTask(f.taskId), s = t && t.steps.find(x => x.id === f.stepId);
+    const real = min >= MIN_POMO;
+    state.stats.timers = (state.stats.timers || 0) + 1;
+    const rec = dayRec(); rec.m += min;
+    if (t){ t.focusMin = (t.focusMin || 0) + min; }
+    if (s){ s.focusMin = (s.focusMin || 0) + min; }
+    trainFromFocus(min, t, f.pauses === 1);
+    const items = focusRewards(min, t, !!f.stale);
+    if (real){
+      addScore("focus", 2); state.stats.pomos = (state.stats.pomos || 0) + 1;
+      const d = daily(); d.pomos = (d.pomos || 0) + 1; rec.p++;
+      if (t) t.pomos = (t.pomos || 0) + 1;
+      state.setCount = (state.setCount || 0) + 1;
+    } else addScore("focus");
+    state.lastFocusEnd = Date.now();
     logRewards(items);
-    feed(items.reduce((a, i) => a + i.n, 0), null, "番茄完成！专心了 " + min + " 分钟。" + (t ? "「" + t.title + "」用掉 " + t.pomos + " 个番茄了。" : ""));
-    checkAch("pomo", {hour:new Date().getHours()});
-    chime(true); notifyMe("番茄完成！休息一下吧。");
-    const next = state.setCount % 4 === 0 ? "long" : "short";
-    if (state.focusSet.autoBreak) startFocus(next);
-    else { state.pendingBreak = next; say("番茄完成！点「开始休息」就能玩一会儿。"); }
+    state.coins = (state.coins || 0) + Math.floor(min / 5); logRewards([], ["龙鳞币 +" + Math.floor(min / 5)]);
+    if (s && !s.done) state.askDone = {taskId:t.id, stepId:s.id};
+    feed(items.reduce((a, i) => a + i.n, 0), null, (real ? "番茄完成！" : "热身完成！") + "专心了 " + min + " 分钟。");
+    if (real){
+      checkAch("pomo", {hour:new Date().getHours(), min}); checkDailyChest();
+      chime(true); notifyMe("番茄完成！休息一下吧。");
+      const next = state.setCount % 4 === 0 ? "long" : "short";
+      if (state.focusSet.autoBreak) startFocus(next);
+      else { state.pendingBreak = next; say("番茄完成！点「开始休息」就能玩一会儿。"); }
+    } else { chime(true); notifyMe("热身完成！"); say("热身完成！状态来了的话，接着开一个 " + MIN_POMO + " 分钟以上的番茄吧（番茄结束才有休息时间）。"); }
   } else {
     chime(false); notifyMe("休息结束，准备下一个番茄吧。");
     say("休息结束。准备好了就开始下一个番茄吧。");
   }
-  scheduleSave(); renderFocus(); renderTasks(); renderRewards(); renderStats();
+  scheduleSave(); renderFocus(); renderTasks(); renderRewards(); renderStats(); renderShop(); renderAsk(); renderRpg();
 }
 function focusTick(){
   const f = state.focus;
   if (!f){ if (document.title !== "小龙零食罐") document.title = "小龙零食罐"; return; }
+  if (f.paused && Date.now() - (f.pausedAt || 0) > PAUSE_MAX){ resumeFocus(); say("暂停时间到，继续！"); }
   const left = f.paused ? f.remain : Math.max(0, f.ends - Date.now());
   const sec = Math.ceil(left / 1000), txt = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
   $("fClock").textContent = txt;
   $("fBar").style.width = (100 - left / f.dur * 100) + "%";
+  if (f.paused){ const pl = Math.max(0, Math.ceil((PAUSE_MAX - (Date.now() - f.pausedAt)) / 1000)); $("fPhase").textContent = "已暂停 · " + pl + " 秒后自动继续"; }
   document.title = (f.paused ? "⏸ " : "") + txt + " " + (f.phase === "focus" ? "专注中" : "休息中") + " · 小龙";
   if (!f.paused && left <= 0) finishFocus();
 }
 function renderFocus(){
   const f = state.focus, fs = state.focusSet, panel = $("focusPanel");
+  const len = state.focusLen || fs.focus;
   panel.dataset.phase = f ? f.phase : "idle";
   const n = (state.setCount || 0) % 4;
   $("fCycle").textContent = "本轮 " + "●".repeat(n) + "○".repeat(4 - n);
   const names = {focus:"专注中", short:"短休息（玩耍时间）", long:"长休息（玩耍时间）"};
   if (f){
     const t = f.taskId && findTask(f.taskId), s = t && t.steps.find(x => x.id === f.stepId);
-    $("fPhase").textContent = (f.paused ? "已暂停 · " : "") + names[f.phase] + (s ? "：" + s.text : f.phase === "focus" ? "（没指定事情）" : "");
+    if (!f.paused) $("fPhase").textContent = names[f.phase] + (s ? "：" + s.text : f.phase === "focus" ? "（没指定事情）" : "");
   } else {
-    $("fClock").textContent = String(fs.focus).padStart(2, "0") + ":00";
+    $("fClock").textContent = String(len).padStart(2, "0") + ":00";
     $("fBar").style.width = "0%";
-    $("fPhase").textContent = state.pendingBreak ? "番茄完成！该休息了" : "准备好了就开始一个番茄";
+    const tg = state.focusTarget, t = tg && findTask(tg.taskId), s = t && t.steps.find(x => x.id === tg.stepId);
+    $("fPhase").textContent = state.pendingBreak ? "番茄完成！该休息了" : s ? "准备专注：" + t.title + " → " + s.text : "准备好了就开始";
   }
+  // 时长按钮
+  const lb = $("fLen"); lb.textContent = "";
+  LENS.forEach(m => lb.appendChild(h("button", {type:"button", "aria-pressed":String(len === m), disabled:!!f, text:m === 5 ? "5 热身" : m + " 分", onclick:() => { state.focusLen = m; scheduleSave(); renderFocus(); }})));
   // 专注目标下拉
   const sel = $("fTarget"), cur = state.focusTarget;
   sel.textContent = "";
@@ -2615,12 +2833,15 @@ function renderFocus(){
   const b = $("fBtns"); b.textContent = "";
   const B = (text, fn, cls) => b.appendChild(h("button", {class:"btn" + (cls ? " " + cls : ""), type:"button", text, onclick:fn}));
   if (!f){
-    if (state.pendingBreak){ B("开始休息", () => { const p = state.pendingBreak; state.pendingBreak = null; startFocus(p); }); B("跳过休息，继续专注", () => { state.pendingBreak = null; startFocus("focus"); }, "soft"); }
-    else { B("开始专注 " + fs.focus + " 分钟", () => startFocus("focus")); B("只休息一下", () => startFocus("short"), "soft"); }
+    if (state.pendingBreak){ B("开始休息", () => startFocus(state.pendingBreak)); B("跳过休息，继续专注", () => startFocus("focus"), "soft"); }
+    else B(len < MIN_POMO ? "开始热身 " + len + " 分钟" : "开始专注 " + len + " 分钟", () => startFocus("focus"));
+  } else if (giveUpConfirm && f.phase === "focus"){
+    b.appendChild(h("span", {class:"warn", text:"现在放弃：这个番茄不算数、没有奖励，小龙会失望 20 分钟。"}));
+    B("还是放弃", stopFocus, "soft"); B("我继续！", () => { giveUpConfirm = false; renderFocus(); });
   } else {
-    if (f.paused) B("继续", resumeFocus); else B("暂停", pauseFocus, "soft");
-    B(f.phase === "focus" ? "放弃这个番茄" : "结束休息", stopFocus, "soft");
-    if (f.phase === "focus" && f.stepId){ const tk = f.taskId, st = f.stepId; B("这一步做完了", () => { completeStep(tk, st, null); renderFocus(); }, "soft"); }
+    if (f.paused) B("继续", resumeFocus);
+    else if (f.phase !== "focus" || f.pauses) B(f.phase === "focus" ? "暂停（剩 1 次）" : "暂停", pauseFocus, "soft");
+    B(f.phase === "focus" ? "放弃" : "结束休息", stopFocus, "soft");
   }
   renderPlan();
 }
@@ -2629,7 +2850,7 @@ $("fTarget").addEventListener("change", function(){
 });
 ["fFocusMin", "fShortMin", "fLongMin"].forEach(id => $(id).addEventListener("change", function(){
   const k = {fFocusMin:"focus", fShortMin:"short", fLongMin:"long"}[id];
-  state.focusSet[k] = Number(this.value); scheduleSave(); renderFocus(); renderRewards();
+  state.focusSet[k] = Number(this.value); if (k === "focus") state.focusLen = Number(this.value); scheduleSave(); renderFocus(); renderRewards();
 }));
 $("fAuto").addEventListener("change", function(){ state.focusSet.autoBreak = this.checked; scheduleSave(); });
 $("fNotify").addEventListener("change", function(){
@@ -2645,35 +2866,15 @@ function renderFocusSettings(){
 
 /* ---------- 今日计划 ---------- */
 function isToday(t){ return t.today === todayKey(); }
-function renderPlan(){
-  const list = $("planList"); list.textContent = "";
-  const planned = state.tasks.filter(t => isToday(t));
-  if (!planned.length){
-    list.appendChild(h("p", {class:"tip", text:"还没有排今天的计划。在下面的事情上点「☆ 排进今天」，再估一下要几个番茄。"}));
-    $("planSum").textContent = "";
-    return;
-  }
-  let est = 0, used = 0, done = 0;
-  planned.forEach(t => {
-    est += t.est || 0; used += t.pomos || 0; if (t.done) done++;
-    const row = h("div", {class:"plan-row" + (t.done ? " done" : "")}, [
-      h("span", {class:"plan-check", text:t.done ? "✔" : "□"}),
-      h("span", {class:"plan-title", text:t.title}),
-      h("span", {class:"plan-pomo", text:"🍅 " + (t.pomos || 0) + " / " + (t.est || "?")})
-    ]);
-    list.appendChild(row);
-  });
-  $("planSum").textContent = "今天计划 " + planned.length + " 件，做完 " + done + " 件；预计 " + est + " 个番茄，已经用了 " + used + " 个。";
-}
 function checkPlanDone(){
   const planned = state.tasks.filter(t => isToday(t)), d = daily();
-  if (planned.length >= 2 && planned.every(t => t.done) && !d.planBonus){
+  if (planned.length >= 1 && planned.every(t => t.done) && !d.planBonus){
     d.planBonus = true;
     const tr = rollTreasure(1); giveTreasure(tr);
-    logRewards([{n:3, why:"今日计划全部完成"}], ["计划宝箱：" + tr.name]);
+    logRewards([{n:3, why:"今日计划全部完成"}], ["计划宝箱：" + tr.name, "龙鳞币 +5"]); state.coins = (state.coins || 0) + 5;
     setTimeout(() => { sfx.prize(); say("今天的计划全部完成！计划宝箱里有：" + tr.name + "（" + RARITY[tr.r] + "）"); renderShelf(); }, 5200);
     state.pet.food += 3;
-    checkAch("plan");
+    if (planned.length >= 2) checkAch("plan");
   }
 }
 
@@ -2708,7 +2909,7 @@ const ACH = [
   {id:"set4",   name:"一整轮",       desc:"连着完成 4 个番茄，迎来长休息。"},
   {id:"farm",   name:"番茄农场",     desc:"一天完成 8 个番茄。"},
   {id:"plan",   name:"计划通",       desc:"今天排的计划（至少 2 件）全部做完。"},
-  {id:"exact",  name:"神算子",       desc:"一件事实际用的番茄数和预计的一模一样（至少 2 个）。"},
+  {id:"exact",  name:"长跑选手",     desc:"一口气完成一次 45 分钟的专注。"},
   {id:"week",   name:"七个专注日",   desc:"累计有 7 天专注过（不用连续）。"},
   {id:"old",    name:"唤醒旧事",     desc:"做完一件放了 7 天以上的事。"},
   {id:"hatch",  name:"破壳",         desc:"孵出第一只龙。"},
@@ -2719,8 +2920,8 @@ function giveAch(id){
   if (state.ach[id]) return;
   state.ach[id] = Date.now();
   const a = ACH.find(x => x.id === id);
-  state.pet.food += 3;
-  logRewards([{n:3, why:"隐藏徽章「" + a.name + "」"}]);
+  state.pet.food += 3; state.coins = (state.coins || 0) + 5;
+  logRewards([{n:3, why:"隐藏徽章「" + a.name + "」"}], ["龙鳞币 +5"]);
   setTimeout(() => { sfx.prize(); say("解锁隐藏徽章：「" + a.name + "」！" + a.desc); }, 1800);
   scheduleSave(); renderAch();
 }
@@ -2728,6 +2929,7 @@ function checkAch(ev, info){
   const d = daily(), pomos = state.stats.pomos || 0;
   if (ev === "pomo"){
     giveAch("first");
+    if (info.min >= 45) giveAch("exact");
     if (info.hour < 8 && info.hour >= 4) giveAch("early");
     if (info.hour >= 23 || info.hour < 4) giveAch("night");
     if ((state.setCount || 0) % 4 === 0) giveAch("set4");
@@ -2738,7 +2940,7 @@ function checkAch(ev, info){
   if (ev === "plan") giveAch("plan");
   if (ev === "taskDone"){
     const t = info.task;
-    if ((t.est || 0) >= 2 && t.est === (t.pomos || 0)) giveAch("exact");
+
     if (info.idleDays >= 7) giveAch("old");
   }
   if (ev === "hatch") giveAch("hatch");
@@ -2787,12 +2989,203 @@ function renderMinibar(){
   const n = state.tasks.filter(t => !t.done).length;
   $("cntTodo").textContent = n ? String(n) : "";
 }
-const GUIDE_TAB = {egg:"dragon", task:"todo", step:"todo", timer:"todo", focus:"focus", plan:"focus", play:"dragon", reward:"dragon", buttons:"dragon", angry:"todo", dex:"record"};
+const GUIDE_TAB = {attr:"dragon", egg:"dragon", task:"todo", step:"todo", timer:"todo", focus:"focus", plan:"focus", play:"dragon", reward:"dragon", buttons:"dragon", angry:"todo", shop:"dex", dex:"record"};
+
+/* ================= 今天：选今天做什么 → 一键开始 → 做完了吗 ================= */
+function nextStep(t){ return t.steps.find(s => !s.done); }
+function todayTasks(){ return state.tasks.filter(t => isToday(t)); }
+function renderPlan(){
+  const box = $("todayCards"); box.textContent = "";
+  const planned = todayTasks(), active = planned.filter(t => !t.done), done = planned.filter(t => t.done);
+  if (!planned.length){
+    box.appendChild(h("div", {class:"today-empty"}, [
+      h("p", {text:"还没选今天要做什么。"}),
+      h("button", {class:"btn", type:"button", text:"挑几件今天做的事", onclick:openDayPick})
+    ]));
+    return;
+  }
+  const f = state.focus;
+  active.forEach(t => {
+    const s = nextStep(t), running = f && f.phase === "focus" && f.taskId === t.id;
+    const card = h("div", {class:"tcard" + (running ? " running" : "")}, [
+      h("div", {class:"tc-top"}, [
+        h("b", {class:"tc-title", text:t.title}),
+        folderOf(t).attr && ATTRS[folderOf(t).attr] ? h("span", {class:"atag", style:"background:" + ATTRS[folderOf(t).attr].col, text:ATTRS[folderOf(t).attr].name}) : null,
+        h("span", {class:"meta", text:(t.steps.length - t.steps.filter(x => !x.done).length) + "/" + t.steps.length + " 步 · 专注 " + (t.focusMin || 0) + " 分"})
+      ]),
+      h("div", {class:"tc-next", text:s ? "下一步：" + s.text : "步骤都做完了"}),
+      h("div", {class:"tc-btns"}, [
+        s && !f ? h("button", {class:"btn", type:"button", text:"▶ 开始", onclick:() => { state.focusTarget = {taskId:t.id, stepId:s.id}; startFocus("focus"); }}) : null,
+        running ? h("span", {class:"warn", text:"正在专注这件事"}) : null,
+        h("button", {class:"x", type:"button", text:"移出今天", onclick:() => { t.today = null; scheduleSave(); renderPlan(); renderTasks(); }})
+      ])
+    ]);
+    box.appendChild(card);
+  });
+  if (done.length) box.appendChild(h("p", {class:"tip", text:"今天已经做完：" + done.map(t => t.title).join("、")}));
+  if (!active.length) box.appendChild(h("div", {class:"today-empty"}, [h("p", {text:"今天的计划全部完成了！"}), h("button", {class:"btn soft", type:"button", text:"再挑一件", onclick:openDayPick})]));
+  else box.appendChild(h("button", {class:"x add-today", type:"button", text:"+ 再挑一件", onclick:openDayPick}));
+}
+// 每天第一次打开：今天做什么？
+function openDayPick(){
+  const list = $("dayList"); list.textContent = "";
+  const cands = state.tasks.filter(t => !t.done);
+  $("dayEmpty").hidden = cands.length > 0;
+  cands.forEach(t => {
+    const id = "dp-" + t.id;
+    const cb = h("input", {type:"checkbox", id});
+    cb.checked = isToday(t);
+    list.appendChild(h("label", {class:"dp-row", for:id}, [cb, h("span", {class:"dp-title", text:t.title}), h("span", {class:"meta", text:folderOf(t).name})]));
+  });
+  $("dayOverlay").hidden = false;
+  state.dayAsked = todayKey(); scheduleSave();
+}
+$("dayOk").addEventListener("click", () => {
+  state.tasks.filter(t => !t.done).forEach(t => { const cb = $("dp-" + t.id); if (cb) t.today = cb.checked ? todayKey() : (isToday(t) ? null : t.today); });
+  $("dayOverlay").hidden = true; scheduleSave(); renderPlan(); renderTasks(); setTab("focus");
+  const n = todayTasks().filter(t => !t.done).length;
+  say(n ? "好，今天就做这 " + n + " 件。点卡片上的「▶ 开始」吧。" : "今天先不排计划也行。");
+});
+$("daySkip").addEventListener("click", () => { $("dayOverlay").hidden = true; });
+$("dayGoTodo").addEventListener("click", () => { $("dayOverlay").hidden = true; setTab("todo"); });
+function maybeAskDay(){
+  if (!state.guideDone || state.needEgg || state.dayAsked === todayKey()) return;
+  if (!state.tasks.some(t => !t.done)) return;
+  if (todayTasks().some(t => !t.done)){ state.dayAsked = todayKey(); return; }
+  setTimeout(openDayPick, 600);
+}
+// 专注结束：问一句「这一步做完了吗？」
+function renderAsk(){
+  const a = state.askDone, box = $("askDone");
+  if (!a){ box.hidden = true; return; }
+  const t = findTask(a.taskId), s = t && t.steps.find(x => x.id === a.stepId);
+  if (!s || s.done){ state.askDone = null; box.hidden = true; return; }
+  box.hidden = false;
+  $("askText").textContent = "「" + s.text + "」做完了吗？";
+}
+$("askYes").addEventListener("click", () => { const a = state.askDone; state.askDone = null; renderAsk(); if (a) completeStep(a.taskId, a.stepId); });
+$("askNo").addEventListener("click", () => { state.askDone = null; scheduleSave(); renderAsk(); say("没关系，下一个番茄接着做。"); });
+
+/* ================= 龙鳞币 · 商店 · 装饰小窝 ================= */
+// 专注每 5 分钟得 1 枚龙鳞币；宝物可以卖给龙谷商人换币；币可以买小窝的背景和摆件
+const SELL = {1:3, 2:8, 3:20};
+// 摆件：像素图（字母对应颜色），价格
+const DECOR_COL = {r:10, w:16, y:15, o:14, g:20, b:12, k:11, p:21, c:22, n:13, s:19, d:17};
+const DECORS = [
+  {id:"flower", name:"小花", price:6,  rows:["..p..", ".pyp.", "..p..", "..g..", ".gg.."]},
+  {id:"mush",   name:"红蘑菇", price:8,  rows:[".rrr.", "rwrwr", "rrrrr", ".ww..", ".ww.."]},
+  {id:"flag",   name:"小旗子", price:10, rows:["kyy..", "kyyy.", "kyy..", "k....", "k....", "k...."]},
+  {id:"tree",   name:"小树", price:16, rows:["..g..", ".ggg.", "ggggg", ".ggg.", "..n..", "..n.."]},
+  {id:"lantern",name:"纸灯笼", price:18, rows:["..k..", ".ooo.", "oyoyo", ".ooo.", "..k.."]},
+  {id:"snow",   name:"雪人", price:20, rows:[".www.", ".wkw.", ".www.", "wwoww", "wwwww", ".www."]},
+  {id:"fire",   name:"篝火", price:26, rows:["..o..", ".oyo.", "oyyyo", "nnnnn"], anim:true},
+  {id:"crystal",name:"水晶簇", price:32, rows:["..c..", ".cc.c", ".ccwc", "ccccc"]},
+  {id:"tent",   name:"小帐篷", price:38, rows:["...d...", "..ddd..", ".ddkdd.", "ddkkkdd"]},
+  {id:"chest",  name:"宝箱", price:45, rows:[".nnnn.", "nyyyyn", "nnyynn", "nnnnnn"]}
+];
+const BGS = [
+  {id:"meadow", name:"原野",   price:0,  bg:"#e7ebd9", off:"rgba(40,50,30,.06)"},
+  {id:"dusk",   name:"黄昏",   price:24, bg:"#f3d9b8", off:"rgba(120,60,20,.07)", dots:[[5, 3, 14], [30, 2, 15]]},
+  {id:"sea",    name:"海边",   price:30, bg:"#d7eef2", off:"rgba(20,60,80,.07)", ground:12},
+  {id:"snowbg", name:"雪原",   price:30, bg:"#eef3f8", off:"rgba(40,60,90,.06)", snow:true},
+  {id:"sakura", name:"樱花林", price:40, bg:"#f8e6ee", off:"rgba(120,40,70,.06)", petals:true},
+  {id:"night",  name:"星空",   price:50, bg:"#3a4470", off:"rgba(255,255,255,.05)", stars:true}
+];
+function decorState(){ state.decor = state.decor || {bg:"meadow", owned:{meadow:true}, left:null, right:null}; return state.decor; }
+function addCoins(n, why){ if (!n) return; state.coins = (state.coins || 0) + n; logRewards([], ["龙鳞币 +" + n + "（" + why + "）"]); renderShop(); }
+function decorIcon(d, t){
+  const rows = d.anim && t % 4 < 2 ? d.rows.map((r, i) => i === 0 ? r.replace("o", ".") : r) : d.rows;
+  return rows;
+}
+function drawDecor(bm, x, d, t){
+  const rows = decorIcon(d, t), y0 = 27 - rows.length;
+  rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const c = r[i]; if (c !== ".") bset(bm, x + i, y0 + j, DECOR_COL[c]); } });
+}
+// 在屏幕点阵上画背景细节和摆件（龙画在它们前面）
+function drawRoom(bm, t){
+  const ds = decorState(), bg = BGS.find(b => b.id === ds.bg) || BGS[0];
+  if (bg.stars) [[3, 3], [11, 6], [20, 2], [27, 5], [36, 3], [33, 9]].forEach((p, i) => { if ((i + Math.floor(t / 6)) % 4) bset(bm, p[0], p[1], 16); });
+  if (bg.snow) for (let i = 0; i < 6; i++) bset(bm, (i * 7 + Math.floor(t / 3)) % 40, (i * 5 + Math.floor(t / 2)) % 26, 16);
+  if (bg.petals) for (let i = 0; i < 5; i++) bset(bm, (i * 9 + 40 - Math.floor(t / 4) % 40) % 40, (i * 6 + Math.floor(t / 3)) % 26, 21);
+  if (bg.dots) bg.dots.forEach(p => { bset(bm, p[0], p[1], p[2]); bset(bm, p[0] + 1, p[1], p[2]); });
+  if (bg.ground) for (let x = 0; x < 40; x++) bset(bm, x, 27, (x + Math.floor(t / 4)) % 6 < 3 ? 12 : 16);
+  const L = DECORS.find(d => d.id === ds.left), R = DECORS.find(d => d.id === ds.right);
+  if (L) drawDecor(bm, 1, L, t);
+  if (R) drawDecor(bm, 39 - R.rows[0].length, R, t);
+}
+function roomColors(){ const bg = BGS.find(b => b.id === decorState().bg) || BGS[0]; return {bg:bg.bg, off:bg.off}; }
+function iconCanvas(rows, bgc){
+  const w = Math.max(...rows.map(r => r.length)), hh = rows.length, sc = 6;
+  const c = h("canvas", {width:String((w + 2) * sc), height:String((hh + 2) * sc), class:"pix"});
+  const g = c.getContext("2d"); g.fillStyle = bgc || "#e7ebd9"; g.fillRect(0, 0, c.width, c.height);
+  rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const ch = r[i]; if (ch === ".") continue; g.fillStyle = ICON_COL[DECOR_COL[ch]]; g.fillRect((i + 1) * sc, (j + 1) * sc, sc, sc); } });
+  return c;
+}
+let sellConfirm = null;
+function renderShop(){
+  const ds = decorState();
+  $("coinWord").textContent = (state.coins || 0) + " 枚";
+  const mc = $("miniCoins"); if (mc) mc.textContent = "龙鳞币 " + (state.coins || 0);
+  const bgBox = $("shopBg"); bgBox.textContent = "";
+  BGS.forEach(b => {
+    const own = ds.owned[b.id], using = ds.bg === b.id;
+    const sw = h("span", {class:"swatch"}); sw.style.background = b.bg;
+    bgBox.appendChild(h("div", {class:"shop-item" + (using ? " using" : "")}, [sw, h("b", {text:b.name}),
+      using ? h("span", {class:"meta", text:"使用中"}) :
+      own ? h("button", {class:"btn sm soft", type:"button", text:"使用", onclick:() => { ds.bg = b.id; scheduleSave(); renderShop(); }}) :
+      h("button", {class:"btn sm", type:"button", text:b.price + " 币", disabled:(state.coins || 0) < b.price, onclick:() => buy(b)})]));
+  });
+  const dBox = $("shopDecor"); dBox.textContent = "";
+  DECORS.forEach(d => {
+    const own = ds.owned[d.id], at = ds.left === d.id ? "左边" : ds.right === d.id ? "右边" : null;
+    const btns = !own ? [h("button", {class:"btn sm", type:"button", text:d.price + " 币", disabled:(state.coins || 0) < d.price, onclick:() => buy(d)})]
+      : at ? [h("span", {class:"meta", text:"摆在" + at}), h("button", {class:"x", type:"button", text:"收起", onclick:() => { if (ds.left === d.id) ds.left = null; if (ds.right === d.id) ds.right = null; scheduleSave(); renderShop(); }})]
+      : [h("button", {class:"btn sm soft", type:"button", text:"放左边", onclick:() => { if (ds.right === d.id) ds.right = null; ds.left = d.id; scheduleSave(); renderShop(); }}),
+         h("button", {class:"btn sm soft", type:"button", text:"放右边", onclick:() => { if (ds.left === d.id) ds.left = null; ds.right = d.id; scheduleSave(); renderShop(); }})];
+    dBox.appendChild(h("div", {class:"shop-item" + (at ? " using" : "")}, [iconCanvas(d.rows), h("b", {text:d.name})].concat(btns)));
+  });
+  // 卖宝物
+  const sBox = $("shopSell"); sBox.textContent = "";
+  const have = TREASURES.filter(t => (state.treasures[t.id] || 0) > 0);
+  if (!have.length) sBox.appendChild(h("p", {class:"tip", text:"还没有宝物可以卖。做完专注过的事、开宝箱、去探险都能拿到宝物。"}));
+  have.forEach(t => {
+    const n = state.treasures[t.id], price = SELL[t.r];
+    const last = n === 1;
+    const kids = [h("img", {src:treasureIcon(t), class:"pix sell-ic", alt:""}), h("b", {text:t.name + " ×" + n})];
+    if (sellConfirm === t.id) kids.push(h("span", {class:"warn", text:last ? "最后一个，卖掉图鉴上会变回问号" : ""}),
+      h("button", {class:"btn sm", type:"button", text:"确定卖 " + price + " 币", onclick:() => { state.treasures[t.id]--; sellConfirm = null; addCoins(price, "卖掉" + t.name); sfx.beep(); scheduleSave(); renderShelf(); renderShop(); }}),
+      h("button", {class:"x", type:"button", text:"不卖", onclick:() => { sellConfirm = null; renderShop(); }}));
+    else kids.push(h("button", {class:"btn sm soft", type:"button", text:"卖 " + price + " 币", onclick:() => { sellConfirm = t.id; renderShop(); }}));
+    sBox.appendChild(h("div", {class:"shop-item"}, kids));
+  });
+}
+function buy(item){
+  const ds = decorState();
+  if ((state.coins || 0) < item.price || ds.owned[item.id]) return;
+  state.coins -= item.price; ds.owned[item.id] = true;
+  if (BGS.indexOf(item) >= 0) ds.bg = item.id;
+  else if (!ds.left) ds.left = item.id; else if (!ds.right) ds.right = item.id;
+  sfx.prize(); say("买下了「" + item.name + "」！已经放进小窝了，去小龙那页看看吧。");
+  logRewards([], ["买了 " + item.name + "（-" + item.price + " 币）"]);
+  scheduleSave(); renderShop();
+}
+
+// 便捷：在「今天」页按空格 = 开始 / 暂停 / 继续
+document.addEventListener("keydown", e => {
+  if (e.key !== " " || curTab !== "focus") return;
+  const tg = e.target, tn = tg && tg.tagName;
+  if (tn === "INPUT" || tn === "TEXTAREA" || tn === "SELECT" || tn === "BUTTON" || !$("dayOverlay").hidden || !$("exOverlay").hidden) return;
+  e.preventDefault();
+  const f = state.focus;
+  if (!f){ if (state.pendingBreak) startFocus(state.pendingBreak); else startFocus("focus"); }
+  else if (f.paused) resumeFocus(); else pauseFocus();
+});
+$("addFolder").addEventListener("change", function(){ state.lastFolder = this.value; scheduleSave(); });
 
 /* ================= 启动 ================= */
 function renderAll(){
   $("temperSel").value = state.temper; renderFocusSettings();
-  renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn(); renderFocus(); renderStats();
+  renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn(); renderFocus(); renderStats(); renderShop(); renderAsk(); renderRpg();
 }
 renderAll();
 let savedTab = "focus"; try { savedTab = localStorage.getItem(TAB_KEY) || (state.tasks.length ? "focus" : "todo"); } catch(e){}
@@ -2811,7 +3204,8 @@ checkUnlocks();
 })();
 setInterval(() => { renderMeters(); renderTasks(); }, 10 * MIN);
 if (!state.guideDone) setTimeout(() => startGuide(), 700);
-if (state.activeTimer){ if (findTask(state.activeTimer.taskId)) runTimer(); else { state.activeTimer = null; scheduleSave(); } }
+else maybeAskDay();
+
 })();
 </script>
 </body>
