@@ -2370,7 +2370,7 @@ function openPicker(forced){
 function chooseEgg(k){
   if (pickerForced) state.pet = newPet(k, SPECIES[k].nick);
   else state.pet.species = k;
-  $("pickerOverlay").hidden = true; scheduleSave(); renderPet(); renderDex();
+  $("pickerOverlay").hidden = true; scheduleSave(); renderAll();
   say("这是一颗" + SPECIES[k].name + "的蛋。专注 " + EGG_MIN + " 分钟就会孵化。");
   if (state.needEgg){ state.needEgg = false; scheduleSave(); guideDone("egg"); }
 }
@@ -4672,6 +4672,10 @@ function setTab(tab, noScroll){
   try { localStorage.setItem(TAB_KEY, tab); } catch(e){}
   if (!noScroll) window.scrollTo({top:0});
   renderMinibar();
+  if (tab === "adv") renderAdv();
+  else if (tab === "dex"){ renderShop(); renderDex(); renderShelf(); }
+  else if (tab === "record"){ renderStats(); renderTogether(); renderAch(); }
+  else if (tab === "focus") renderFocus();
 }
 document.querySelectorAll("#tabbar button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
 $("minibar").addEventListener("click", () => setTab("dragon"));
