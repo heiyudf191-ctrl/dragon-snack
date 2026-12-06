@@ -108,10 +108,13 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
 .coach{position:fixed;z-index:60;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
   max-width:560px;margin:0 auto;padding:12px 14px;border-color:var(--accent)}
 .coach-top{display:flex;justify-content:space-between;color:var(--accent);font-size:14px}
-.coach p{margin:6px 0 8px;font-size:15px;line-height:1.6}
+.coach p{margin:6px 0 8px;font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:2px}
+.coach-title{font-weight:400;font-size:18px;color:var(--accent)}
 .coach-row{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .coach-wait{flex:1;font-size:12px;color:var(--muted)}
-.coach-on{outline:4px dashed var(--accent)!important;outline-offset:4px;position:relative;z-index:5}
+.coach-on{outline:4px dashed var(--accent)!important;outline-offset:4px;position:relative;z-index:5;animation:coachPulse 1.2s steps(2) infinite}
+@keyframes coachPulse{50%{outline-color:#fff6d0}}
+@media (max-width:840px){ .coach{bottom:calc(env(safe-area-inset-bottom,0px) + 80px)} }
 .ex-hud{font-size:16px;min-height:1.5em;color:var(--accent);font-variant-numeric:tabular-nums}
 .ex-info{margin:0;font-size:13px;color:var(--muted)}
 .ex-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
@@ -161,7 +164,7 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
 .main > [data-page].on{display:block}
 .main > .focus.on{display:flex}
 .tabbar{display:flex;gap:6px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20;background:var(--bg);padding:6px;border:4px solid var(--line);box-shadow:4px 4px 0 var(--line)}
-.tabbar button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--line);background:var(--panel-2);color:var(--ink);padding:6px 4px;font-size:15px;position:relative;-webkit-tap-highlight-color:transparent}
+.tabbar button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--line);background:var(--panel-2);color:var(--ink);padding:6px 4px;font-size:15px;position:relative;-webkit-tap-highlight-color:transparent}
 .tabbar button i{font-style:normal;font-size:12px;width:20px;height:20px;line-height:16px;text-align:center;border:2px solid var(--line);background:var(--panel)}
 .tabbar button[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
 .tabbar button[aria-current="page"] i{background:var(--accent-ink);color:var(--accent)}
@@ -295,6 +298,7 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
 .rules td,.rules th{border:2px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
 .rules th{background:var(--panel-2);font-weight:400;color:var(--accent)}
 .rules .wrap{overflow-x:auto}
+.dev-led{display:flex;align-items:center;gap:8px}
 .dev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .dname{font-size:22px;line-height:1.1;display:flex;align-items:center;gap:6px;min-width:0;color:#fff;text-shadow:2px 2px 0 var(--line)}
 .dname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -413,7 +417,231 @@ details.done-list summary{cursor:pointer}
 .egg-card span{font-size:12px;color:var(--muted)}
 .picker .row{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
 
-@media (prefers-reduced-motion:reduce){ .bar i{transition:none} }
+
+/* ---------- 冒险页 ---------- */
+.f-exp{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);min-height:1.4em;text-align:center}
+.f-exp .x{color:var(--accent)}
+.adv-now{padding:10px 14px;margin-top:12px;display:flex;flex-direction:column;gap:2px;border-color:var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.adv-now .adv-head{font-weight:400;color:var(--accent)}
+.adv-now .tip{margin:0}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0 6px}
+.map-card{--mc:var(--accent);border:3px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 26%,var(--panel)) 0,var(--panel) 70%);padding:10px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:3px 3px 0 var(--line);position:relative}
+.map-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--mc)}
+.map-card.on{border-color:var(--accent);box-shadow:3px 3px 0 var(--line),0 0 0 2px var(--accent)}
+.map-card.locked{filter:grayscale(.85);opacity:.7}
+.map-card p{margin:0;font-size:12px;color:var(--muted)}
+.map-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.map-top b{font-weight:400;font-size:17px}
+.map-top .atag{background:var(--mc);color:var(--accent-ink)}
+.map-card .meta{font-size:12px;color:var(--ink);opacity:.8}
+.tiers{display:flex;flex-wrap:wrap;gap:5px}
+.tiers .chip:disabled{opacity:.5;cursor:not-allowed}
+.loot{display:flex;flex-wrap:wrap;gap:5px}
+.mat-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;border:2px solid var(--line);background:var(--bg);padding:1px 6px 1px 2px;line-height:1.4}
+.mat-chip canvas{border:none!important;height:18px;width:auto}
+.mat-chip.rare{border-color:#ffcd75;color:#ffcd75}
+.mat-chip.short{color:#ff8f8f;border-color:#b13e53}
+.mat-chip.big{font-size:14px;padding:3px 8px 3px 3px}
+.mat-chip b{font-weight:400;color:var(--accent)}
+.mat-bag{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.adv-last{padding:10px 14px;margin:8px 0 14px;display:flex;flex-direction:column;gap:6px}
+.adv-last > b{font-weight:400;color:var(--accent)}
+.adv-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.adv-lines li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.adv-lines i{font-style:normal;width:1.2em;text-align:center}
+.adv-lines li.ok i{color:var(--lime)}
+.adv-lines li.no{color:var(--muted)}
+.adv-lines li.no i{color:#ff8f8f}
+.adv-lines em{font-style:normal;color:var(--accent);font-size:13px}
+.skills{display:flex;flex-direction:column;gap:8px;margin:8px 0 14px}
+.skill-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch}
+.skill-row .lvtag{align-self:center;font-size:13px;color:var(--muted);min-width:3.2em}
+.skill-row.pending .lvtag{color:var(--accent)}
+.skill{border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 10px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:3px 3px 0 var(--line)}
+.skill b{font-weight:400}
+.skill span{font-size:12px;color:var(--muted)}
+.skill:disabled{cursor:default}
+.skill-row.pending .skill{border-color:var(--accent);animation:skillPulse 1.2s steps(2) infinite}
+.skill.on{background:var(--plum);border-color:var(--accent)}
+.skill.on b{color:var(--accent)}
+.skill.off{opacity:.4}
+@keyframes skillPulse{50%{box-shadow:3px 3px 0 var(--line),0 0 0 3px rgba(255,205,117,.45)}}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.slot{border:3px dashed #566c86;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-height:118px;justify-content:center}
+.slot.full{border-style:solid;border-color:var(--line);background:var(--panel);box-shadow:3px 3px 0 var(--line)}
+.slot i{font-style:normal;color:#566c86;font-size:22px}
+.slot b{font-weight:400;font-size:14px}
+.slot canvas{height:40px;width:auto;border:2px solid var(--line)}
+.slot .meta{font-size:11px;color:var(--muted)}
+.cost{display:flex;flex-wrap:wrap;gap:4px}
+.shop-item .meta{font-size:12px;color:var(--muted)}
+.ar-box h2{font-size:22px}
+@media (max-width:480px){
+  .skill-row{grid-template-columns:1fr 1fr}
+  .skill-row .lvtag{grid-column:1 / -1}
+  .slots{gap:6px}
+}
+
+/* ---------- 美术细节：掌机外壳的光泽、屏幕玻璃、面板质感 ---------- */
+.device{background:
+  radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.16),transparent 55%),
+  linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.18)),var(--shell);position:relative}
+.device::after{content:"";position:absolute;left:50%;bottom:8px;width:54px;height:6px;transform:translateX(-50%);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 4px,transparent 4px 8px);border-radius:3px;opacity:.7}
+.dev-top .led{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:#3b4a3b;flex:none}
+.dev-top .led.on{background:#7dff8a;box-shadow:0 0 8px #7dff8a}
+.dev-top .led.focus{background:#ffb347;box-shadow:0 0 8px #ffb347;animation:ledBlink 1.6s steps(2) infinite}
+@keyframes ledBlink{50%{opacity:.45}}
+.screen{background:linear-gradient(180deg,#1c2119,#10140e);box-shadow:inset 0 0 0 3px #262c22,inset 0 6px 14px rgba(0,0,0,.6)}
+.screen::after{content:"";position:absolute;inset:10px;border-radius:4px;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.06) 22%,transparent 23%,transparent 100%)}
+.talk{background:linear-gradient(180deg,#b6c4ac,var(--lcd-bg));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.12)}
+.box{background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.06))}
+.sec-title{text-shadow:3px 3px 0 var(--line)}
+.sec-title::before{content:"";width:10px;height:10px;background:var(--accent);border:2px solid var(--line);box-shadow:2px 2px 0 var(--line);align-self:center;flex:none}
+
+/* ---------- 龙谷商店：商人场景 ---------- */
+.shop-stage{margin:10px 0 4px;padding:8px;display:flex;flex-direction:column;gap:8px;background:#2a1d18}
+.shop-stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid var(--line);cursor:pointer}
+.shop-talk{position:relative;background:#f6ead0;color:#3d2a22;border:3px solid var(--line);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);padding:14px 12px 8px;min-height:3.6em;font-size:15px;line-height:1.5;margin-top:6px}
+.shop-talk .who{position:absolute;top:-12px;left:10px;font-weight:400;font-size:13px;background:#3aa89a;color:#fff;border:3px solid var(--line);padding:0 8px;line-height:1.4;text-shadow:1px 1px 0 var(--line)}
+.btn.poor{opacity:.55;filter:grayscale(.4)}
+
+/* ---------- 专注目标 · 成长清单 · 成长日记 ---------- */
+.goal-pick{display:flex;flex-direction:column;gap:6px}
+.goal-lab{font-size:13px;color:var(--muted);text-align:center}
+.goal-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.goal-btn{border:3px solid var(--line);background:var(--panel-2);color:var(--ink);padding:6px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:3px 3px 0 var(--line)}
+.goal-btn b{font-weight:400;font-size:16px}
+.goal-btn span{font-size:11px;color:var(--muted);text-align:center}
+.goal-btn.on{background:var(--accent);color:var(--accent-ink)}
+.goal-btn.on span{color:var(--accent-ink);opacity:.8}
+.goal-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.goal-sub .x{color:var(--accent)}
+.sat-chip{border:2px solid var(--line);background:var(--bg);padding:0 6px;color:var(--lime)}
+.sat-chip.low{color:#ff8f8f;border-color:#b13e53}
+.goal-hint{font-size:12px;color:var(--accent);text-align:center}
+.goal-now{text-align:center;font-size:14px;color:var(--accent)}
+.grow-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:12px;color:#fff;text-shadow:1px 1px 0 var(--line)}
+.grow-list li{display:flex;gap:6px;opacity:.85}
+.grow-list li i{font-style:normal;width:1em}
+.grow-list li.ok{opacity:1;color:var(--lime)}
+.diary-box{margin:0}
+.diary-box > div{border:3px dashed var(--accent);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.diary-box label{font-size:13px;color:var(--accent)}
+.diary-row{display:flex;gap:8px;align-items:center}
+.diary-row input{flex:1;min-width:0}
+.together{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px;margin-top:10px}
+.tg-col{display:flex;flex-direction:column;gap:4px}
+.tg-col > b{font-weight:400;color:var(--accent);font-size:16px}
+.tg-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:2px dotted #3b4766;padding-bottom:2px}
+.tg-row span{color:var(--muted)}
+.tg-row em{font-style:normal}
+.diary-list{list-style:none;margin:8px 0 14px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.diary-list .lt{color:var(--muted);margin-right:8px;font-size:12px}
+.diary-list em{font-style:normal;color:var(--muted);font-size:12px}
+.diary-list .muted{color:var(--muted)}
+.grow-recap{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.grow-recap .note{color:var(--accent)}
+.grow-recap .muted{color:var(--muted);font-size:13px}
+@media (max-width:480px){ .goal-btn span{font-size:10px} .together{grid-template-columns:1fr} }
+
+/* ---------- 小心愿 · 明信片 · 故事 ---------- */
+.wish-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:3px solid var(--line);background:linear-gradient(90deg,#3b2a55,var(--panel-2));padding:6px 10px;font-size:13px;box-shadow:3px 3px 0 var(--line)}
+.wish-bar .wl{color:#ff9fd0}
+.wish-bar .wt{flex:1;min-width:10em}
+.wish-bar b{font-weight:400;color:var(--accent)}
+.wish-bar.done{background:linear-gradient(90deg,#24553a,var(--panel-2))}
+.wish-bar.done b{color:var(--lime)}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 14px}
+.card{border:3px solid var(--line);background:#f6ead0;color:#3d2a22;padding:6px 6px 8px;display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;box-shadow:3px 3px 0 var(--line);transform:rotate(-1deg)}
+.card:nth-child(2n){transform:rotate(1deg)}
+.card canvas{width:100%;height:auto;border:2px solid var(--line)}
+.card b{font-weight:400;font-size:14px}
+.card span{font-size:11px;color:#8a6a55}
+.card.locked{background:var(--panel);color:var(--muted);align-items:center;justify-content:center;min-height:120px;transform:none}
+.card.locked i{font-style:normal;font-size:28px;color:#566c86}
+.card.locked span{color:#566c86}
+.adv-story{padding:10px 14px;margin:8px 0 14px;display:flex;flex-direction:column;gap:6px}
+.adv-story > b{font-weight:400;color:var(--accent)}
+.adv-story p{margin:0;font-size:14px}
+.adv-story p.tip{font-size:12px}
+.cd-art canvas{width:100%;height:auto;border:4px solid var(--line);border-radius:4px}
+
+/* ---------- 讨伐 · 装备品质 · 战斗回放 ---------- */
+.goal-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.goal-btn.lock{opacity:.45}
+.boss-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.cs{border:3px solid var(--line);background:var(--panel);padding:6px 8px;display:flex;flex-direction:column;align-items:center;box-shadow:3px 3px 0 var(--line)}
+.cs b{font-weight:400;font-size:20px;color:var(--accent)}
+.cs span{font-size:13px}
+.cs em{font-style:normal;font-size:10px;color:var(--muted);text-align:center}
+.boss-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:8px 0}
+.boss-card{display:flex;gap:10px;border:3px solid var(--line);background:linear-gradient(160deg,#3a2033,var(--panel) 70%);padding:8px;box-shadow:3px 3px 0 var(--line)}
+.boss-card.on{border-color:#ff6b6b;box-shadow:3px 3px 0 var(--line),0 0 0 2px #ff6b6b}
+.boss-card.locked{opacity:.6;background:var(--panel)}
+.boss-card canvas{width:96px;height:72px;border:2px solid var(--line);flex:none}
+.bc-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.bc-body b{font-weight:400;font-size:16px;color:#ff9b9b}
+.bc-body .meta{font-size:11px;color:var(--muted)}
+.bc-body .drop{color:var(--accent)}
+.bc-body .btn{align-self:flex-start}
+.hpbar{display:block;height:10px;border:2px solid var(--line);background:rgba(0,0,0,.4);flex:1;min-width:0}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#e8455a,#ff8a3d);transition:width .25s steps(6)}
+.hpbar.me i{background:linear-gradient(90deg,#38b764,#a7f070)}
+#bossLast{margin:4px 0 14px}
+.shop-item.gear .gname{font-weight:400}
+.shop-item{min-width:0;max-width:100%}
+.shop-item .meta,.shop-item b,.bc-body .meta{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.rtag{font-size:11px;color:#1a1c2c;border:2px solid var(--line);padding:0 6px}
+.gbtns{display:flex;flex-wrap:wrap;gap:6px}
+.shop-item.gear.r5{box-shadow:3px 3px 0 var(--line),0 0 10px rgba(255,179,71,.35)}
+.shop-item.gear.r4{box-shadow:3px 3px 0 var(--line),0 0 8px rgba(194,125,255,.3)}
+.slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bt-box{width:min(640px,100%)}
+.bt-hp{display:flex;align-items:center;gap:8px;font-size:13px}
+.bt-hp .who{width:3em;color:var(--muted)}
+.bt-hp .n{min-width:6.5em;text-align:right;font-variant-numeric:tabular-nums}
+.bt-hp .hpbar{height:14px}
+.bt-result{margin:0;color:var(--accent);min-height:1.4em}
+.bt-log{list-style:none;margin:0;padding:6px 10px;max-height:160px;overflow:auto;border:3px solid var(--line);background:rgba(0,0,0,.25);font-size:13px;display:flex;flex-direction:column;gap:2px}
+.bt-log li.me{color:var(--ink)}
+.bt-log li.boss{color:#ff9b9b}
+.bt-log li.crit,.bt-log li.breath{color:var(--accent)}
+.bt-log li.special{color:#ff6b6b}
+@media (max-width:480px){ .goal-row{grid-template-columns:repeat(2,minmax(0,1fr))} .boss-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .slots{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* ---------- 宝箱揭晓 · 钱袋 ---------- */
+.chest-ov{z-index:45}
+.ch-box{width:min(320px,100%);align-items:center;text-align:center}
+.ch-box canvas{width:192px;height:168px;border:none!important;image-rendering:pixelated;background:radial-gradient(#29366f,#1a1c2c 70%)}
+.ch-name{font-weight:400;font-size:22px;text-shadow:2px 2px 0 var(--line);min-height:1.3em}
+.ch-tag{font-size:13px;color:var(--muted);min-height:1.2em}
+.wallet{position:fixed;right:14px;bottom:14px;z-index:35;display:flex;align-items:center;gap:6px;border:3px solid var(--line);background:#2a1d18;color:#ffcd75;padding:3px 10px 3px 6px;box-shadow:3px 3px 0 var(--line);font-size:15px;pointer-events:none}
+.wallet i{display:block;width:22px;height:22px;image-rendering:pixelated;background:
+  linear-gradient(#0b0c16,#0b0c16) 7px 1px/8px 3px no-repeat,
+  linear-gradient(#c98a4b,#c98a4b) 8px 2px/6px 2px no-repeat,
+  radial-gradient(circle at 50% 62%,#a8642f 0 8px,#0b0c16 8px 10px,transparent 10px)}
+.wallet b{font-weight:400;font-variant-numeric:tabular-nums;min-width:1.5em;text-align:right}
+.wallet.bump{animation:walletBump .25s steps(3)}
+@keyframes walletBump{50%{transform:translateY(-4px) scale(1.08)}}
+.flycoin{position:fixed;z-index:70;width:18px;height:18px;image-rendering:pixelated;pointer-events:none}
+@media (max-width:840px){ .wallet{bottom:calc(env(safe-area-inset-bottom,0px) + 74px);right:10px} }
+
+/* ---------- 属性 · 套装 ---------- */
+.boss-elem{padding:8px 12px;margin:0 0 8px;display:flex;flex-direction:column;gap:3px}
+.el-row{display:flex;gap:8px;align-items:baseline;font-size:13px;flex-wrap:wrap}
+.el-row .lab{color:var(--muted);min-width:4.5em}
+.el-row b{font-weight:400}
+.el-row em{font-style:normal;font-size:11px;color:var(--muted)}
+.el-row.on b,.el-row.on .lab{color:var(--lime)}
+.meta.mu{white-space:normal}
+.meta.mu.good{color:#a7f070}
+.meta.mu.bad{color:#ff8f8f}
+.settag{font-size:11px;border:2px dashed #566c86;padding:1px 6px;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
+.settag.on{border-style:solid;border-color:var(--lime);color:var(--lime)}
+.egg-card .egg-el{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){ .bar i{transition:none} .dev-top .led.focus,.skill-row.pending .skill{animation:none} }
 /* 手机：按钮更好按，字号不让浏览器自动放大，点击没有蓝色闪光 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -439,7 +667,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
     <div class="device" id="device" data-sp="shadow">
       <div class="dev-top">
         <div class="dname" id="dname"></div>
-        <span class="plate" id="plate"></span>
+        <span class="dev-led"><span class="led" id="led" title="专注时亮橙灯，玩耍时间亮绿灯"></span><span class="plate" id="plate"></span></span>
       </div>
       <div class="screen" id="screen" title="点屏幕摸摸它">
         <canvas id="lcd" width="400" height="280" aria-label="电子宠物屏幕" role="img"></canvas>
@@ -463,6 +691,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       </div>
       <div class="stage-row"><span id="stageName"></span><span id="growLabel"></span></div>
       <div class="bar"><i id="growBar"></i></div>
+      <ul class="grow-list" id="growList"></ul>
       <div class="dev-actions" id="devActions"></div>
     </div>
 
@@ -504,6 +733,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <button type="button" data-tab="dragon" class="only-phone"><i>龙</i>小龙</button>
       <button type="button" data-tab="focus"><i>今</i>今天<b class="dot" id="dotFocus" hidden></b></button>
       <button type="button" data-tab="todo"><i>单</i>待办<b class="cnt" id="cntTodo"></b></button>
+      <button type="button" data-tab="adv"><i>冒</i>冒险<b class="dot" id="dotAdv" hidden></b></button>
       <button type="button" data-tab="dex"><i>店</i>收藏</button>
       <button type="button" data-tab="record"><i>录</i>记录</button>
     </nav>
@@ -519,13 +749,20 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="f-clock" id="fClock">25:00</div>
       <div class="f-bar"><i id="fBar"></i></div>
       <div class="f-phase" id="fPhase"></div>
+      <div class="f-exp" id="fExp"></div>
       <div class="tabs f-len" id="fLen" aria-label="专注时长"></div>
+      <div class="wish-bar" id="wishBar" hidden></div>
+      <div class="goal-pick" id="goalPick"></div>
       <select id="fTarget" hidden aria-hidden="true"></select>
       <div class="f-btns" id="fBtns"></div>
       <div class="ask-done" id="askDone" hidden>
         <b id="askText"></b>
         <div class="f-btns"><button class="btn" type="button" id="askYes">做完了，勾掉</button><button class="btn soft" type="button" id="askNo">还没，下次继续</button></div>
       </div>
+      <form class="diary-box" id="diaryForm"><div id="diaryBox" hidden>
+        <label for="diaryInput" id="diaryLab"></label>
+        <div class="diary-row"><input class="field" id="diaryInput" maxlength="60" placeholder="比如：画完了三张分镜草图"><button class="btn sm" type="submit">记下</button><button class="x" type="button" id="diarySkip">不写了</button></div>
+      </div></form>
       <details class="f-set">
         <summary>计时设置</summary>
         <div class="f-set-body">
@@ -561,7 +798,19 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <summary>奖励怎么拿？</summary>
       <div class="wrap"><table>
         <tr><th>做了什么</th><th>拿到什么</th></tr>
-        <tr><td>完整坚持完一次专注</td><td>每专注 5 分钟喂 1 口（5 分钟热身 = 1 口，25 分钟番茄 = 5 口）</td></tr>
+        <tr><td>开始专注前</td><td>给小龙选一个目标：<b>觅食</b>（得成长值、补饱食）、<b>修炼</b>（经验 ×1.5，练一项属性）、<b>远征</b>（带回素材）。还是蛋时只能孵蛋</td></tr>
+        <tr><td>觅食</td><td>每专注 5 分钟 +1 成长值，饱食 +（分钟÷8）。每天前 3 次全额，之后吃撑了减半</td></tr>
+        <tr><td>修炼 / 远征</td><td>各消耗 2 格饱食；饱食不够 2 格时效果减半。饱食每 8 小时自然掉 1 格</td></tr>
+        <tr><td>长大</td><td>成长值够了还要过关卡：做完一整件事、远征成功、到达某个等级和属性、做完一件 5 步以上的大事……小龙页会列出还差什么</td></tr>
+        <tr><td>讨伐（小龙阶段以后）</td><td>每专注 5 分钟打一回合 Boss，消耗 3 格饱食。Boss 血量会保留，放弃会让它回血。打败后拿装备、龙魂石和素材，下一个 Boss 才会出现</td></tr>
+        <tr><td>属性克制</td><td>每种龙、每个 Boss、每张地图都有属性：🔥火 → 🌿木 → 🪨土 → ⚡雷 → 💧水 → 🔥火，🌙暗 ↔ ✨光。克制对方伤害 ×1.5，被克 ×0.7；远征时你的龙克制地图，成功率 +10%</td></tr>
+        <tr><td>武器属性 · 共鸣</td><td>出手看武器的属性，挨打看龙种的属性。武器和龙种同属性时「共鸣」，攻击 +15%。换一把克制 Boss 的武器再去打</td></tr>
+        <tr><td>套装</td><td>同一套装备凑齐 2 件、3 件有额外效果，比如森林套 3 件每回合回血、王者套 3 件不怕控制</td></tr>
+        <tr><td>Boss 狂暴</td><td>Boss 掉到一半血以下会狂暴，攻击 +30%</td></tr>
+        <tr><td>装备</td><td>分普通 / 精良 / 稀有 / 史诗 / 传说五种品质，有攻击、防御、生命、暴击。用龙鳞币和龙魂石可以强化到 +5</td></tr>
+        <tr><td>每天的小心愿</td><td>小龙每天会提一个心愿（比如觅食 2 次、去某张地图），实现了龙鳞币 +8、饱食 +2</td></tr>
+        <tr><td>远征成功</td><td>有机会带回明信片；偶尔会遇到跨好几天的小故事</td></tr>
+        <tr><td>专注结束时写一句「做了什么」</td><td>记进成长日记，经验 +10%。小龙长大时会翻出来给你看</td></tr>
         <tr><td>专注 15 分钟以上</td><td>算一个番茄，之后的休息时间就是<b>玩耍时间</b>（每 4 个番茄一次长休息）</td></tr>
         <tr><td>只有玩耍时间里</td><td>才能摸龙、玩猜方向、去探险</td></tr>
         <tr><td>今天完成 3 个番茄</td><td>今日宝箱（偏稀有）</td></tr>
@@ -571,7 +820,9 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         <tr><td>每专注 5 分钟</td><td>1 枚龙鳞币，可以在商店买背景和摆件；宝物也能卖钱</td></tr>
         <tr><td>每专注 1 分钟</td><td>1 点经验（没暂停 +10%，45 分钟 +20%，今天选的事 +10%）。升级送 3 枚龙鳞币</td></tr>
         <tr><td>在贴了属性的文件夹里专注</td><td>小龙长对应属性（智慧 / 体力 / 灵感 / 魅力），成龙时属性决定进化方向</td></tr>
-        <tr><td>中途放弃一个番茄</td><td>没有任何奖励，这一轮番茄重新数，小龙失望 20 分钟（不能摸、不能玩）。重新开始专注它就原谅你</td></tr>
+        <tr><td>选了远征，专注 15 分钟以上</td><td>小龙出发去<b>远征</b>：每 5 分钟一次冒险，成功带回素材。素材 + 龙鳞币能在工坊打造装备</td></tr>
+        <tr><td>每升 5 级</td><td>在「冒险」页从两个技能里挑一个</td></tr>
+        <tr><td>中途放弃一个番茄</td><td>没有任何奖励（觅食没吃到、修炼白练、远征迷路），这一轮番茄重新数，小龙失望 20 分钟（不能摸、不能玩）。重新开始专注它就原谅你</td></tr>
         <tr><td>暂停</td><td>每次专注只能暂停 1 次，最多 2 分钟，到时间自动继续</td></tr>
         <tr><td>拆一步 / 开始专注 / 勾掉一步</td><td>都算「动过它」，小龙会消气</td></tr>
         <tr><td>每种龙</td><td>还有自己的特长奖励，在图鉴里点开龙种就能看到</td></tr>
@@ -579,15 +830,54 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       </table></div>
     </details>
 
+    <section aria-labelledby="t-adv" data-page="adv">
+      <h2 class="sec-title" id="t-adv">远征 <small id="advPower"></small></h2>
+      <p class="tip">专注 15 分钟以上，小龙就会出发去远征：每专注 5 分钟发生一次冒险，属性越高越容易成功。成功能带回素材，素材可以打造装备，装备让下一次远征更顺利。中途放弃的话，它会迷路，空手回来。</p>
+      <div class="adv-now box" id="advNow"></div>
+      <h3 class="sub-title">⚔ 讨伐 <small id="bossPower"></small></h3>
+      <p class="tip">在「今天」页选「讨伐」目标去专注：每专注 5 分钟打一回合。Boss 的血量会一直记着，可以分几次慢慢打；中途放弃，Boss 会趁机回 10% 的血。第一次打败 Boss 必掉一件稀有以上的装备，还有龙魂石（强化装备用）。</p>
+      <div class="boss-stats" id="bossStats"></div>
+      <div class="boss-elem box" id="bossElem"></div>
+      <div class="boss-list" id="bossList"></div>
+      <div id="bossLast"></div>
+      <div class="maps" id="advMaps"></div>
+      <h3 class="sub-title">上次远征</h3>
+      <div class="adv-last box" id="advLast"></div>
+      <h3 class="sub-title">进行中的故事</h3>
+      <div class="adv-story box" id="advStory"></div>
+      <h3 class="sub-title">明信片相册 <small id="albumCount"></small></h3>
+      <p class="tip">远征成功时，小龙有机会从路上带回一张明信片。每张地图 3 张，还有一张藏在故事的结尾。点开能看大图。</p>
+      <div class="album" id="advAlbum"></div>
+      <h3 class="sub-title">技能 <small>每 5 级二选一，选了就不能改</small></h3>
+      <div class="skills" id="advSkills"></div>
+      <h3 class="sub-title">素材袋</h3>
+      <div class="mat-bag" id="advMats"></div>
+      <h3 class="sub-title">装备 <small>装备只加远征时的实力，不影响进化</small></h3>
+      <div class="slots" id="advSlots"></div>
+      <h3 class="sub-title">龙谷工坊 <small>素材 + 龙鳞币打造，打造好自动装上</small></h3>
+      <div class="shop-grid" id="advGear"></div>
+    </section>
+
     <section aria-labelledby="t-shop" data-page="dex">
       <h2 class="sec-title" id="t-shop">龙谷商店 <small>龙鳞币：<b id="coinWord"></b></small></h2>
-      <p class="tip">每专注 5 分钟得 1 枚龙鳞币，开宝箱、拿徽章也有。买来的背景和摆件会出现在小龙的屏幕里。</p>
+      <div class="shop-stage box">
+        <canvas id="shopLcd" width="640" height="400" aria-label="龙谷商店：龙人商人阿鳞站在柜台后面，点他可以聊天"></canvas>
+        <div class="shop-talk" aria-live="polite"><b class="who">阿鳞</b><span id="shopTalk"></span></div>
+      </div>
+      <p class="tip">每专注 5 分钟得 1 枚龙鳞币，开宝箱、拿徽章也有。买来的背景和摆件会出现在小龙的屏幕里。点一下阿鳞可以跟他聊天。</p>
       <h3 class="sub-title">小窝背景</h3>
       <div class="shop-grid" id="shopBg"></div>
       <h3 class="sub-title">摆件 <small>屏幕左右两边各能摆一个</small></h3>
       <div class="shop-grid" id="shopDecor"></div>
       <h3 class="sub-title">卖宝物给商人 <small>普通 3 · 稀有 8 · 传说 20 币</small></h3>
       <div class="shop-grid" id="shopSell"></div>
+    </section>
+
+    <section aria-labelledby="t-together" data-page="record">
+      <h2 class="sec-title" id="t-together">你和小龙</h2>
+      <div class="together box" id="together"></div>
+      <h3 class="sub-title">成长日记 <small>专注结束时写的一句话，小龙都记着</small></h3>
+      <ul class="diary-list box" id="diaryList"></ul>
     </section>
 
     <section aria-labelledby="t-stats" data-page="record">
@@ -635,6 +925,56 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <button class="btn ex-jump" type="button" id="exJump" hidden>跳！</button>
       <button class="btn soft" type="button" id="exClose">回家</button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="advOverlay" hidden>
+  <div class="dxbox box ar-box" role="dialog" aria-modal="true" aria-labelledby="arTitle">
+    <h2 id="arTitle">远征回来了！</h2>
+    <ul class="adv-lines" id="arLines"></ul>
+    <p class="ex-info" id="arSum"></p>
+    <div class="ex-row"><button class="btn soft" type="button" id="arGo">去冒险页看看</button><button class="btn" type="button" id="arClose">好的</button></div>
+  </div>
+</div>
+
+<div class="overlay chest-ov" id="chestOverlay" hidden>
+  <div class="dxbox box ch-box" role="dialog" aria-modal="true" aria-labelledby="chTitle">
+    <h2 id="chTitle">打开宝箱！</h2>
+    <canvas id="chLcd" width="192" height="168" aria-hidden="true"></canvas>
+    <b class="ch-name" id="chName"></b>
+    <span class="ch-tag" id="chTag"></span>
+    <div class="ex-row" style="justify-content:center"><button class="btn" type="button" id="chOk" hidden>收下</button></div>
+  </div>
+</div>
+
+<div class="wallet" id="wallet" title="龙鳞币钱袋"><i></i><b id="walletN">0</b></div>
+
+<div class="overlay" id="battleOverlay" hidden>
+  <div class="dxbox box bt-box" role="dialog" aria-modal="true" aria-labelledby="btTitle">
+    <h2 id="btTitle">讨伐</h2>
+    <div class="bt-hp"><span class="who">小龙</span><span class="hpbar me"><i id="btMy"></i></span><span class="n" id="btMyN"></span></div>
+    <div class="bt-hp"><span class="who">Boss</span><span class="hpbar"><i id="btBoss"></i></span><span class="n" id="btBossN"></span></div>
+    <canvas id="btLcd" width="640" height="320" aria-label="战斗画面"></canvas>
+    <p class="bt-result" id="btResult"></p>
+    <ul class="bt-log" id="btLog"></ul>
+    <div class="ex-row"><button class="btn soft" type="button" id="btSkip">跳过动画</button><button class="btn" type="button" id="btClose">好的</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="cardOverlay" hidden>
+  <div class="dxbox box" role="dialog" aria-modal="true" aria-labelledby="cdTitle">
+    <h2 id="cdTitle"></h2>
+    <div class="cd-art" id="cdArt"></div>
+    <p class="ex-info" id="cdDesc"></p>
+    <div class="ex-row"><button class="btn" type="button" id="cdClose">收好</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="growOverlay" hidden>
+  <div class="dxbox box" role="dialog" aria-modal="true" aria-labelledby="grTitle">
+    <h2 id="grTitle">长大了！</h2>
+    <ul class="grow-recap" id="grLines"></ul>
+    <div class="ex-row"><button class="btn" type="button" id="grClose">一起继续</button></div>
   </div>
 </div>
 
@@ -809,8 +1149,23 @@ function h(tag, attrs, kids){
 /* ================= 彩色点阵屏幕（电子宠物） ================= */
 // 点阵每格存一个颜色编号：0 空，1 描边，2 主色，3 暗色，4 点缀色，5 亮色；10 以上是通用图标颜色
 function BM(w, hh){ return {w, h:hh, d:new Uint8Array(w * hh)}; }
-function bset(bm, x, y, v){ x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < bm.w && y < bm.h) bm.d[y * bm.w + x] = v === undefined ? 1 : v; }
-function bget(bm, x, y){ return (x >= 0 && y >= 0 && x < bm.w && y < bm.h) ? bm.d[y * bm.w + x] : 0; }
+// 2 倍精度点阵：w/h 还是原来的格子数（画法不用改），实际存的是 W×H = 2 倍的细格子
+function BM2(w, hh){ return {w, h:hh, k:2, W:w * 2, H:hh * 2, d:new Uint8Array(w * 2 * hh * 2)}; }
+function bset(bm, x, y, v){
+  x = Math.round(x); y = Math.round(y); v = v === undefined ? 1 : v;
+  if (x < 0 || y < 0 || x >= bm.w || y >= bm.h) return;
+  if (!bm.k){ bm.d[y * bm.w + x] = v; return; }
+  const k = bm.k; for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) bm.d[(y * k + j) * bm.W + x * k + i] = v;
+}
+// 直接写细格子（只给 2 倍精度的点阵用）
+function bsetN(bm, X, Y, v){ X = Math.round(X); Y = Math.round(Y); if (X >= 0 && Y >= 0 && X < bm.W && Y < bm.H) bm.d[Y * bm.W + X] = v; }
+function bget(bm, x, y){
+  x = Math.round(x); y = Math.round(y);
+  if (x < 0 || y < 0 || x >= bm.w || y >= bm.h) return 0;
+  if (!bm.k) return bm.d[y * bm.w + x];
+  const k = bm.k; for (let j = 0; j < k; j++) for (let i = 0; i < k; i++){ const v = bm.d[(y * k + j) * bm.W + x * k + i]; if (v) return v; }
+  return 0;
+}
 function inPoly(px, py, pts){
   let ins = false;
   for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){
@@ -821,15 +1176,36 @@ function inPoly(px, py, pts){
 }
 function bpoly(bm, pts, v){
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  if (bm.k){
+    const k = bm.k;
+    for (let Y = Math.floor(Math.min(...ys) * k); Y <= Math.ceil(Math.max(...ys) * k) + k; Y++)
+      for (let X = Math.floor(Math.min(...xs) * k); X <= Math.ceil(Math.max(...xs) * k) + k; X++)
+        if (inPoly((X + .5) / k, (Y + .5) / k, pts)) bsetN(bm, X, Y, v);
+    return;
+  }
   for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++)
     for (let x = Math.floor(Math.min(...xs)); x <= Math.ceil(Math.max(...xs)); x++)
       if (inPoly(x + .5, y + .5, pts)) bset(bm, x, y, v);
 }
 function bline(bm, x0, y0, x1, y1, v){
+  if (bm.k){
+    const k = bm.k, n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1) * k * 2;
+    for (let i = 0; i <= n; i++){ const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; bsetN(bm, (x + .5) * k - .5, (y + .5) * k - .5, v); }
+    return;
+  }
   const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
   for (let i = 0; i <= n; i++) bset(bm, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, v);
 }
 function bell(bm, cx, cy, rx, ry, v){
+  if (bm.k){
+    const k = bm.k;
+    for (let Y = Math.floor((cy - ry - 1) * k); Y <= Math.ceil((cy + ry + 1) * k); Y++)
+      for (let X = Math.floor((cx - rx - 1) * k); X <= Math.ceil((cx + rx + 1) * k); X++){
+        const dx = ((X + .5) / k - cx) / rx, dy = ((Y + .5) / k - cy) / ry;
+        if (dx*dx + dy*dy <= 1) bsetN(bm, X, Y, v);
+      }
+    return;
+  }
   for (let y = Math.floor(cy - ry - 1); y <= Math.ceil(cy + ry); y++)
     for (let x = Math.floor(cx - rx - 1); x <= Math.ceil(cx + rx); x++){
       const dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry;
@@ -838,16 +1214,17 @@ function bell(bm, cx, cy, rx, ry, v){
 }
 // 给所有色块描一圈深色边
 function outline(bm){
-  const add = [];
-  for (let y = 0; y < bm.h; y++) for (let x = 0; x < bm.w; x++){
-    if (bget(bm, x, y)) continue;
-    const n = [bget(bm, x - 1, y), bget(bm, x + 1, y), bget(bm, x, y - 1), bget(bm, x, y + 1)];
-    if (n.some(c => c > 1 && c < 10)) add.push(y * bm.w + x);
+  const add = [], W = bm.W || bm.w, H = bm.H || bm.h, d = bm.d;
+  const g = (x, y) => (x >= 0 && y >= 0 && x < W && y < H) ? d[y * W + x] : 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    if (d[y * W + x]) continue;
+    const n = [g(x - 1, y), g(x + 1, y), g(x, y - 1), g(x, y + 1)];
+    if (n.some(c => c > 1 && c < 10)) add.push(y * W + x);
   }
-  add.forEach(i => { bm.d[i] = 1; });
+  add.forEach(i => { d[i] = 1; });
 }
 function bicon(bm, x, y, rows, v){ rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === "X") bset(bm, x + i, y + j, v || 11); }); }
-const ICON_COL = {10:"#e8455a", 11:"#2b2f2a", 12:"#4a8ad6", 13:"#c98a4b", 14:"#ff7a2a", 15:"#ffd23f", 16:"#ffffff", 17:"#d2304a", 18:"#6e1b28", 19:"#9aa092", 20:"#4fae5c", 21:"#ff7eb6", 22:"#5ff0ff"};
+const ICON_COL = {10:"#e8455a", 11:"#2b2f2a", 12:"#4a8ad6", 13:"#c98a4b", 14:"#ff7a2a", 15:"#ffd23f", 16:"#ffffff", 17:"#d2304a", 18:"#6e1b28", 19:"#9aa092", 20:"#4fae5c", 21:"#ff7eb6", 22:"#5ff0ff", 23:"#9b5de5", 24:"#f4a83a", 25:"#2d6a4f", 26:"#bfe9ff"};
 const ICON = {
   heart:[".X.X.","XXXXX","XXXXX",".XXX.","..X.."],
   vein:[".X.X.","XX.XX",".....","XX.XX",".X.X."],
@@ -1081,14 +1458,16 @@ function drawSpecies(bm, sp, stage, pose){
   const t = pose.t || 0;
   if (stage === 1) return drawBaby(bm, sp, pose);
   if (sp === "bone" && t % 37 === 0) return {mx:3, my:12};   // 骨灵龙：偶尔一闪不见
-  const s = stage === 2 ? .7 : stage === 3 ? .85 : 1;
+  // 有的龙（长脖子、进化后变高的）会超出 26×24 的画面：先量一下，再自动缩小一点 / 挪进来
+  const fit = pose.noFit ? {s:pose.fitS || 1, dx:pose.mdx || 0, dy:pose.mdy || 0} : spriteFit(sp, stage, stage === 4 ? pose.form || null : null);
+  const s = (stage === 2 ? .7 : stage === 3 ? .85 : 1) * fit.s;
   const b = pose.bob ? 1 : 0, up = pose.wing ? 1 : 0;
   const ox = (26 - 26 * s) / 2, oy = 23 - 23 * s;
   // 进化形态改变体型：威武形更高挺拔，萌系形矮矮胖胖，暴走形压低身子向前扑
   const G = stage === 4 && pose.form ? FORM_GEO[pose.form] : FORM_GEO.normal;
   const warp = (x, y) => [x * G.sx + G.shear * (23 - y) + G.dx, 23 - (23 - y) * G.sy];
-  const T = (x, y) => { const w = warp(x, y + b); return [ox + w[0] * s, oy + w[1] * s]; };
-  const TG = (x, y) => { const w = warp(x, y); return [ox + w[0] * s, oy + w[1] * s]; };
+  const T = (x, y) => { const w = warp(x, y + b); return [ox + w[0] * s + fit.dx, oy + w[1] * s + fit.dy]; };
+  const TG = (x, y) => { const w = warp(x, y); return [ox + w[0] * s + fit.dx, oy + w[1] * s + fit.dy]; };
   const H = {t, up, pose,
     P:(pts, c) => bpoly(bm, pts.map(p => T(p[0], p[1])), c),
     PF:(pts, c) => bpoly(bm, pts.map(p => TG(p[0], p[1])), c),
@@ -1104,8 +1483,8 @@ function drawSpecies(bm, sp, stage, pose){
   if (info.post) info.post();
   if (stage === 4 && pose.form && pose.form !== "normal") applyForm(bm, T, info, pose.form, t);
   drawFace(bm, T, info, pose);
-  const m = T(info.mouth[0], info.mouth[1]);
-  return {mx:Math.round(m[0]), my:Math.round(m[1])};
+  const m = T(info.mouth[0], info.mouth[1]), e = T(info.eye[0], info.eye[1]);
+  return {mx:Math.round(m[0]), my:Math.round(m[1]), ex:Math.round(e[0]), ey:Math.round(e[1])};
 }
 const FORM_GEO = {
   normal:{sx:1,    sy:1,    shear:0,    dx:0},
@@ -1116,7 +1495,7 @@ const FORM_GEO = {
 // 每一列最上面那个点（用来沿着背脊加冠刺 / 乱刺）
 function colTops(bm){
   const tops = [];
-  for (let x = 0; x < bm.w; x++){ tops[x] = -1; for (let y = 0; y < bm.h; y++) if (bm.d[y * bm.w + x]){ tops[x] = y; break; } }
+  for (let x = 0; x < bm.w; x++){ tops[x] = -1; for (let y = 0; y < bm.h; y++) if (bget(bm, x, y)){ tops[x] = y; break; } }
   return tops;
 }
 // 形态装饰：轮廓改造 + 头顶装饰
@@ -1133,11 +1512,11 @@ function applyForm(bm, T, info, form, t){
   }
   if (form === "cute"){
     // 把轮廓的尖角磨圆，再加一对小心形翅膀
-    const kill = [];
-    for (let y = 1; y < bm.h - 1; y++) for (let x = 1; x < bm.w - 1; x++){
-      if (bm.d[y * bm.w + x] !== 1) continue;
-      const n = (bm.d[(y - 1) * bm.w + x] ? 1 : 0) + (bm.d[(y + 1) * bm.w + x] ? 1 : 0) + (bm.d[y * bm.w + x - 1] ? 1 : 0) + (bm.d[y * bm.w + x + 1] ? 1 : 0);
-      if (n <= 1) kill.push(y * bm.w + x);
+    const kill = [], NW = bm.W || bm.w, NH = bm.H || bm.h;
+    for (let y = 1; y < NH - 1; y++) for (let x = 1; x < NW - 1; x++){
+      if (bm.d[y * NW + x] !== 1) continue;
+      const n = (bm.d[(y - 1) * NW + x] ? 1 : 0) + (bm.d[(y + 1) * NW + x] ? 1 : 0) + (bm.d[y * NW + x - 1] ? 1 : 0) + (bm.d[y * NW + x + 1] ? 1 : 0);
+      if (n <= 1) kill.push(y * NW + x);
     }
     kill.forEach(i => { bm.d[i] = 0; });
     const wx = Math.min(bm.w - 7, hx + 9), wy = Math.max(1, tops[Math.min(bm.w - 1, wx + 2)] - 4);
@@ -1151,8 +1530,9 @@ function applyForm(bm, T, info, form, t){
       const hgt = 1 + ((x * 7) % 3);
       bline(bm, x, y - 1, x + (x % 4 === 0 ? 1 : 0), y - hgt, 1);
     }
-    for (let y = 0; y < bm.h; y++) for (let x = 0; x < bm.w; x++){
-      if (bm.d[y * bm.w + x] === 3 && (x * 5 + y * 11) % 9 === 0) bm.d[y * bm.w + x] = 0;
+    const NW = bm.W || bm.w, NH = bm.H || bm.h, K = bm.k || 1;
+    for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++){
+      if (bm.d[y * NW + x] === 3 && ((x / K | 0) * 5 + (y / K | 0) * 11) % 9 === 0) bm.d[y * NW + x] = 0;
     }
   }
   applyFormHead(bm, T, info, form, t);
@@ -1176,7 +1556,7 @@ function applyFormHead(bm, T, info, form, t){
     info.eyeC = 17;
     bline(bm, ex - 1, ey - 2, ex + 2, ey + 2, 17);
     for (let y = 1; y < bm.h; y++) for (let x = 0; x < bm.w; x++){
-      if (bm.d[y * bm.w + x] === 1 && !bm.d[(y - 1) * bm.w + x] && (x * 7 + y * 3 + t) % 11 === 0) bset(bm, x, y - 1 - (t % 2), (x + t) % 2 ? 14 : 15);
+      if (bget(bm, x, y) === 1 && !bget(bm, x, y - 1) && (x * 7 + y * 3 + t) % 11 === 0) bset(bm, x, y - 1 - (t % 2), (x + t) % 2 ? 14 : 15);
     }
   }
 }
@@ -1188,10 +1568,29 @@ function drawFace(bm, T, info, pose){
   else if (eye === "angry"){ bset(bm, ex, ey, 17); bset(bm, ex, ey + 1, 1); bset(bm, ex - 1, ey - 1, 1); bset(bm, ex + 1, ey - 1, 1); }
   else if (info.cuteEye){ bset(bm, ex, ey, 16); bset(bm, ex + 1, ey, 1); bset(bm, ex, ey + 1, 1); bset(bm, ex + 1, ey + 1, 1); bset(bm, ex - 1, ey + 1, 1); bset(bm, ex, ey + 2, 1); bset(bm, ex + 1, ey + 2, 21); }
   else if (info.bigEye){ bset(bm, ex, ey, ec); bset(bm, ex + 1, ey, 1); bset(bm, ex, ey + 1, 1); bset(bm, ex + 1, ey + 1, 1); }
-  else { bset(bm, ex, ey, ec); bset(bm, ex, ey + 1, 1); }
+  else { bset(bm, ex, ey, ec); bset(bm, ex, ey + 1, 1); if (bm.k) bsetN(bm, ex * bm.k, ey * bm.k, 16); }   // 2 倍精度时，眼睛多一个小高光
   const m0 = T(info.mouth[0], info.mouth[1]), m1 = T(info.mouth[0] + info.mlen, info.mouth[1]);
   if (pose.mouth === "open"){ bline(bm, m0[0], m0[1], m1[0], m1[1], 18); bline(bm, m0[0], m0[1] + 1, m1[0], m1[1] + 1, 18); }
   else bline(bm, m0[0], m0[1], m1[0], m1[1], 1);
+}
+// 量出这条龙实际画出来有多大，算出让它刚好放进 26×24 画面的缩放和平移（每种组合只算一次）
+const FIT_CACHE = {};
+function spriteMeasure(sp, stage, form, fs){
+  const big = BM(26 + 36, 24 + 26), MX = 18, MY = 13;
+  drawSpecies(big, sp, stage, {wing:1, eye:"normal", mouth:"open", t:1, form, noFit:true, fitS:fs, mdx:MX, mdy:MY});
+  let l = 99, r = -99, tp = 99, bt = -99;
+  for (let y = 0; y < big.h; y++) for (let x = 0; x < big.w; x++) if (big.d[y * big.w + x]){ l = Math.min(l, x); r = Math.max(r, x); tp = Math.min(tp, y); bt = Math.max(bt, y); }
+  return {l:l - MX, r:r - MX, t:tp - MY, b:bt - MY};
+}
+function spriteFit(sp, stage, form){
+  const key = sp + "|" + stage + "|" + (form || "");
+  if (FIT_CACHE[key]) return FIT_CACHE[key];
+  let fs = 1, bb = spriteMeasure(sp, stage, form, 1);
+  const w = bb.r - bb.l + 1, hh = bb.b - bb.t + 1;
+  if (w > 26 || hh > 24){ fs = Math.min(26 / w, 24 / hh) * .98; bb = spriteMeasure(sp, stage, form, fs); }
+  const dx = bb.l < 0 ? -bb.l : bb.r > 25 ? 25 - bb.r : 0;
+  const dy = bb.b > 23 ? 23 - bb.b : bb.t < 0 ? Math.min(-bb.t, 23 - bb.b) : 0;
+  return (FIT_CACHE[key] = {s:fs, dx, dy, raw:bb});
 }
 // 幼龙：大家都是圆滚滚的小团子，只有颜色和头上的小记号不一样
 function drawBaby(bm, sp, pose){
@@ -1221,7 +1620,7 @@ function drawBaby(bm, sp, pose){
   else { bset(bm, ex, ey, 1); bset(bm, ex, ey + 1, 1); }
   if (pose.mouth === "open"){ bset(bm, 6, 18 + b, 18); bset(bm, 7, 18 + b, 18); bset(bm, 6, 19 + b, 18); bset(bm, 7, 19 + b, 18); }
   else { bset(bm, 6, 18 + b, 1); bset(bm, 7, 18 + b, 1); }
-  return {mx:6, my:18 + b};
+  return {mx:6, my:18 + b, ex, ey};
 }
 // 龙蛋：浅色蛋壳 + 每种不同的花纹
 function drawEggBM(bm, sp, food, wob){
@@ -1250,18 +1649,70 @@ function drawEggBM(bm, sp, food, wob){
 
 /* ---------- 把点阵画到屏幕上（彩色液晶格子） ---------- */
 const LCD_W = 40, LCD_H = 28, CELL = 10;
+// 液晶屏：底色有上亮下暗的渐变，亮着的格子会在屏幕上投一点影子，每个格子带一点高光和暗面，看起来像一颗颗小珠子
 function paintLCD(canvas, bm, dim, pal, room){
-  const g = canvas.getContext("2d"), CELL = canvas.width / bm.w;
-  g.fillStyle = room ? room.bg : "#e7ebd9"; g.fillRect(0, 0, canvas.width, canvas.height);
-  const off = room ? room.off : "rgba(40,50,30,.06)";
-  for (let y = 0; y < bm.h; y++) for (let x = 0; x < bm.w; x++){
-    const c = bm.d[y * bm.w + x];
-    g.fillStyle = !c ? off : c >= 10 ? ICON_COL[c] : pal[c - 1];
-    g.fillRect(x * CELL + 1, y * CELL + 1, CELL - 1.6, CELL - 1.6);
+  const g = canvas.getContext("2d"), CELL = canvas.width / bm.w, W = canvas.width, H = canvas.height;
+  const base = room ? room.bg : "#e7ebd9";
+  const grad = g.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, shade(base, .1)); grad.addColorStop(.7, base); grad.addColorStop(1, shade(base, -.08));
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  // 小窝的远景：两层起伏的小山 + 地面（画在格子后面，淡淡的，不抢龙的风头）
+  if (room && room.land){
+    const hill = (amp, per, ph, top, col) => {
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+      for (let x = 0; x <= W; x += CELL) g.lineTo(x, top - amp * (.6 * Math.sin(x / per + ph) + .4 * Math.sin(x / (per * .43) + ph * 2)));
+      g.lineTo(W, H); g.closePath(); g.fill();
+    };
+    hill(CELL * 1.6, W / 5, 1.3, H * .66, room.land + "55");
+    hill(CELL * 1.1, W / 3.4, 4.1, H * .8, room.land + "88");
+    g.fillStyle = room.land + "cc"; g.fillRect(0, H - CELL * 1.5, W, CELL * 1.5);
   }
-  if (dim){ g.fillStyle = "rgba(18,22,60,.42)"; g.fillRect(0, 0, canvas.width, canvas.height); }
+  const off = room ? room.off : "rgba(40,50,30,.06)";
+  const colOf = c => c >= 10 ? ICON_COL[c] : pal[c - 1];
+  // 画一层格子：pick 决定这一层画哪些格子
+  const layer = (d, w, hh, C, pick) => {
+    const s = C - Math.max(.8, C * .16), sh = Math.max(.8, C * .28);
+    g.fillStyle = "rgba(20,24,18,.16)";
+    for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++){ if (pick(d, y * w + x)) g.fillRect(x * C + .5 + sh, y * C + .5 + sh, s, s); }
+    for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++){
+      const c = pick(d, y * w + x); if (!c) continue;
+      const px = x * C + .5, py = y * C + .5;
+      g.fillStyle = colOf(c); g.fillRect(px, py, s, s);
+      if (C >= 4){ g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(px, py, s, Math.max(.6, s * .22)); g.fillStyle = "rgba(0,0,0,.16)"; g.fillRect(px, py + s * .78, s, s * .22); }
+    }
+  };
+  const s0 = CELL - 1.6, hasHi = bm.hi && bm.base;
+  g.fillStyle = off;
+  for (let y = 0; y < bm.h; y++) for (let x = 0; x < bm.w; x++) if (!bm.d[y * bm.w + x]) g.fillRect(x * CELL + 1, y * CELL + 1, s0, s0);
+  if (hasHi){
+    layer(bm.base, bm.w, bm.h, CELL, (d, i) => d[i]);                                   // 龙后面的东西（背景、摆件）
+    layer(bm.hi.d, bm.hi.w, bm.hi.h, CELL * bm.w / bm.hi.w, (d, i) => d[i]);           // 2 倍精度的龙
+    layer(bm.d, bm.w, bm.h, CELL, (d, i) => d[i] && d[i] !== bm.base[i] ? d[i] : 0);   // 龙前面的东西（吐息、爱心……）
+    bm.hi.d.fill(0); bm.base = null;
+  } else layer(bm.d, bm.w, bm.h, CELL, (d, i) => d[i]);
+  if (dim){ g.fillStyle = "rgba(18,22,60,.42)"; g.fillRect(0, 0, W, H); }
+  const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .72);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.16)");
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+// 把 #rrggbb 调亮（正数）或调暗（负数）
+function shade(hex, k){
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+  const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k))));
+  return "#" + [n >> 16, n >> 8 & 255, n & 255].map(c => f(c).toString(16).padStart(2, "0")).join("");
 }
 function blit(dst, src, dx, dy, flip){
+  if (src.k){
+    const k = src.k;
+    if (!dst.hi || dst.hi.w !== dst.w * k) dst.hi = BM(dst.w * k, dst.h * k);
+    if (!dst.base) dst.base = dst.d.slice();
+    for (let Y = 0; Y < src.H; Y++) for (let X = 0; X < src.W; X++){
+      const v = src.d[Y * src.W + X]; if (!v) continue;
+      const tx = dx * k + (flip ? src.W - 1 - X : X), ty = dy * k + Y;
+      if (tx >= 0 && ty >= 0 && tx < dst.hi.w && ty < dst.hi.h) dst.hi.d[ty * dst.hi.w + tx] = v;
+    }
+    return;
+  }
   for (let y = 0; y < src.h; y++) for (let x = 0; x < src.w; x++){
     const v = src.d[y * src.w + x];
     if (v) bset(dst, dx + (flip ? src.w - 1 - x : x), dy + y, v);
@@ -1269,7 +1720,7 @@ function blit(dst, src, dx, dy, flip){
 }
 function previewCanvas(sp, stage, locked, shiny){
   const c = h("canvas", {width:"240", height:"170"});
-  const lcd = BM(LCD_W, LCD_H), spr = BM(26, 24);
+  const lcd = BM(LCD_W, LCD_H), spr = stage === 0 ? BM(26, 24) : BM2(26, 24);
   if (stage === 0) drawEggBM(spr, sp, 0, 0); else drawSpecies(spr, sp, stage, {wing:1, eye:"normal", t:1});
   blit(lcd, spr, 7, 2, false);
   const big = h("canvas", {width:"400", height:"280"});
@@ -1365,6 +1816,7 @@ function clean(s){
     s.pet.food = Math.max(0, Number(s.food) || 0);
   }
   s.pet.food = Math.max(0, Number(s.pet.food) || 0);
+  if (s.pet.stage == null){ let i = 0; STAGES.forEach((x, k) => { if (s.pet.food >= x.min) i = k; }); s.pet.stage = i; if (i > 0) s.pet.eggMin = 20; }   // 这里不能用 EGG_MIN：读存档时它还没定义
   if (!SPECIES[s.pet.species]) s.pet.species = "shadow";
   s.pet.name = String(s.pet.name || "小影").slice(0, 12);
   s.pet.lastFed = Number(s.pet.lastFed) || Date.now();
@@ -1412,7 +1864,7 @@ function clean(s){
   return s;
 }
 // 存档版本号：改了这个数字，所有设备下次打开都会从头开始（新蛋、空待办、重新引导）
-const DATA_EPOCH = 3;
+const DATA_EPOCH = 4;
 function loadLocal(){
   try {
     const raw = localStorage.getItem(SAVE_KEY); if (!raw) return null;
@@ -1493,15 +1945,12 @@ function emotion(){
   if (now < (state.sulkUntil || 0)) return {k:"sulk"};
   if (w && w.days >= T.a && !tr.noAngry) return {k:"angry", task:w.task, days:w.days};
   if (w && w.days >= T.g) return {k:"grumpy", task:w.task, days:w.days};
-  if (now - state.pet.lastFed > 48 * HOUR) return {k:"hungry"};
+  if (petStage() > 0 && sat() === 0) return {k:"hungry"};
   const petWin = state.pet.species === "plume" ? 60 * MIN : 30 * MIN;
-  if (now - state.pet.lastFed < 2 * HOUR || now - (state.pettedAt || 0) < petWin) return {k:"happy"};
+  if (now - (state.lastFocusEnd || 0) < 2 * HOUR || now - (state.pettedAt || 0) < petWin) return {k:"happy"};
   return {k:"calm"};
 }
-function fullness(){
-  const hrs = (Date.now() - state.pet.lastFed) / HOUR;
-  return hrs < 6 ? 4 : hrs < 12 ? 3 : hrs < 24 ? 2 : hrs < 48 ? 1 : 0;
-}
+function fullness(){ return Math.ceil(sat() / (SAT_MAX / 4)); }
 function staleLevel(t){
   const T = temperFor(), d = daysIdle(t);
   return d >= T.a ? 3 : d >= T.g ? 2 : d >= 1 ? 1 : 0;
@@ -1527,7 +1976,7 @@ function checkUnlocks(){
 /* ================= 小游戏：猜方向 ================= */
 let game = null;
 function startGame(){
-  const st = stageOf(state.pet.food), emo = emotion();
+  const st = petStage(), emo = emotion();
   if (!canPlay()) return lockedSay();
   sfx.beep();
   if (st === 0){ say("蛋还不能玩，先孵出来吧。"); return; }
@@ -1626,7 +2075,7 @@ function drawQuirk(L, sp, sim, t, sx, sy, dir){
 }
 // 通用：在一块屏幕上画某个龙种（图鉴预览、详情页都用它）
 function renderPreview(canvas, sp, stage, mood, sim, t, locked, shiny, form){
-  const L = BM(LCD_W, LCD_H), S = BM(26, 24);
+  const L = BM(LCD_W, LCD_H), S = stage === 0 ? BM(26, 24) : BM2(26, 24);
   if (stage === 0){
     drawEggBM(S, sp, 0, mood === "eat" ? (t % 2 ? 1 : -1) : (t % 24 === 0 ? 1 : t % 24 === 1 ? -1 : 0));
     blit(L, S, 8, 3, false);
@@ -1664,16 +2113,16 @@ function renderPreview(canvas, sp, stage, mood, sim, t, locked, shiny, form){
 let act = "idle", actUntil = 0, lastActive = Date.now(), tickN = 0, petX = 8, face = -1, showStats = 0, lastEmo = null, nagAt = 0, fireSfx = false;
 const petSim = newSim();
 function sleepAfterMs(){ const sp = state.pet.species; if (sp === "shadow") return isNight() ? 90e3 : 30e3; return ((TRAITS[sp] || {}).sleepAfter || 45) * 1000; }
-const lcd = BM(LCD_W, LCD_H), spr = BM(26, 24);
+const lcd = BM(LCD_W, LCD_H), spr = BM2(26, 24);
 function say(text){ $("talk").textContent = text; }
 function activity(){
   lastActive = Date.now();
-  if (act === "sleep" && !state.lightsOff){ act = "idle"; if (stageOf(state.pet.food) > 0) say(pick(LINES.wake)); }
+  if (act === "sleep" && !state.lightsOff){ act = "idle"; if (petStage() > 0) say(pick(LINES.wake)); }
 }
 ["pointerdown", "keydown", "pointermove", "scroll", "wheel"].forEach(ev => window.addEventListener(ev, activity, {passive:true}));
 
 function frame(){
-  const now = Date.now(), st = stageOf(state.pet.food), sp = state.pet.species, emo = emotion();
+  const now = Date.now(), st = petStage(), sp = state.pet.species, emo = emotion();
   if ((act === "eat" || act === "pet") && now > actUntil) act = "idle";
   const SA = sleepAfterMs();
   if (act === "idle" && (state.lightsOff || (now - lastActive > SA && !timer && !(state.focus && state.focus.phase === "focus")))) act = "sleep";
@@ -1697,7 +2146,7 @@ function frame(){
   if (game){
     // 小游戏画面：龙站在中间，猜的时候左右乱看，揭晓时看向一边
     const f = game.phase === "pick" ? (Math.floor(t / 2) % 2 ? 1 : -1) : game.face;
-    drawSpecies(spr, state.pet.species, st, {eye:game.phase === "show" ? (game.ok ? "happy" : "angry") : "normal", mouth:"closed", wing:game.phase === "show" && game.ok ? t % 2 : 0, t, form});
+    dressUp(spr, drawSpecies(spr, state.pet.species, st, {eye:game.phase === "show" ? (game.ok ? "happy" : "angry") : "normal", mouth:"closed", wing:game.phase === "show" && game.ok ? t % 2 : 0, t, form}), t);
     blit(lcd, spr, 7, 3, f === 1);
     if (game.phase === "show") bicon(lcd, 18, 0, game.ok ? ICON.heart : ICON.cross, game.ok ? 10 : 17);
     for (let i = 0; i < 5; i++){ bset(lcd, 14 + i * 3, 27, 11); if (i < game.round) bset(lcd, 14 + i * 3, 26, 15); }
@@ -1705,6 +2154,7 @@ function frame(){
     return;
   }
 
+  if (st > 0 && state.focus && state.focus.phase === "focus" && state.focus.goal && act !== "eat"){ drawFocusScene(t, st, sp, form, pal); $("screen").classList.toggle("dark", !!state.lightsOff); return; }
   drawRoom(lcd, t);
   // 走动：按龙种自己的方式动；生气时原地跺脚，不高兴时背对着你
   if (st > 0 && act === "idle"){
@@ -1716,7 +2166,7 @@ function frame(){
   let sx = petX + 3, sy = 12;
 
   if (st === 0){
-    drawEggBM(spr, sp, state.pet.food, act === "eat" ? (t % 2 ? 1 : -1) : (t % 24 === 0 ? 1 : t % 24 === 1 ? -1 : 0));
+    drawEggBM(spr, sp, Math.floor((state.pet.eggMin || 0) / 5), act === "eat" ? (t % 2 ? 1 : -1) : (t % 24 === 0 ? 1 : t % 24 === 1 ? -1 : 0));
     blit(lcd, spr, 8, 3, false);
   } else {
     let pose;
@@ -1733,7 +2183,7 @@ function frame(){
     const hidden = sp === "bone" && petSim.vanish > 1 && act === "idle";
     if (!hidden){
       pose.form = form;
-      const mouth = drawSpecies(spr, sp, st, pose);
+      const mouth = drawSpecies(spr, sp, st, pose); dressUp(spr, mouth, t);
       blit(lcd, spr, petX, 3 - lift, flip);
       sx = flip ? petX + spr.w - 1 - mouth.mx : petX + mouth.mx; sy = 3 - lift + mouth.my;
     }
@@ -1794,7 +2244,7 @@ setInterval(() => {
 
 /* 三个按钮 */
 function petIt(){
-  const st = stageOf(state.pet.food), emo = emotion();
+  const st = petStage(), emo = emotion();
   if (emo.k === "sulk" && st > 0){ say("（扭过头去）……说好坚持的。重新开始专注我就原谅你。"); sfx.angry(); return; }
   if (!canPlay()) return lockedSay();
   sfx.beep();
@@ -1811,8 +2261,8 @@ $("screen").addEventListener("click", () => { if (!game) petIt(); });
 $("bPlay").addEventListener("click", () => { if (game){ game = null; say("不玩了？下次再来。"); return; } startGame(); });
 $("bLook").addEventListener("click", () => {
   game = null; sfx.beep(); showStats = Date.now() + 3500;
-  const emo = emotion(), st = stageOf(state.pet.food);
-  if (st === 0){ say("还是一颗蛋。再喂 " + (STAGES[1].min - state.pet.food) + " 口就孵化了。"); return; }
+  const emo = emotion(), st = petStage();
+  if (st === 0){ say("还是一颗蛋。再专注 " + Math.max(0, EGG_MIN - (state.pet.eggMin || 0)) + " 分钟就孵化了。"); return; }
   const parts = ["心情：" + EMO[emo.k].word, "饱食：" + "■".repeat(fullness()) + "□".repeat(4 - fullness())];
   if (emo.task) parts.push("让它不爽的事：「" + emo.task.title + "」（放了 " + daysText(emo.days) + "）");
   say(parts.join("　"));
@@ -1849,23 +2299,23 @@ function renderName(){
 }
 function pips(el, n, total){ el.textContent = ""; for (let i = 0; i < total; i++) el.appendChild(h("b", {class:i < n ? "on" : ""})); }
 function renderMeters(){
-  const st = stageOf(state.pet.food), emo = emotion();
+  const st = petStage(), emo = emotion();
   pips($("moodPips"), st === 0 ? 4 : EMO[emo.k].pips, 4);
   $("moodWord").textContent = st === 0 ? "——" : EMO[emo.k].word;
   pips($("fullPips"), fullness(), 4);
-  $("fullWord").textContent = ["空空", "有点饿", "还行", "饱", "很饱"][fullness()];
+  $("fullWord").textContent = petStage() === 0 ? "——" : sat() + "/" + SAT_MAX;
 }
 function renderPet(){
-  const p = state.pet, st = stageOf(p.food);
+  const p = state.pet, st = petStage();
   $("device").setAttribute("data-sp", p.species);
   $("device").classList.toggle("shiny", !!p.shiny && st > 0);
-  $("plate").textContent = SPECIES[p.species].name + (st === 4 && p.form ? "·" + FORMS[p.form].name : "") + (p.shiny && st > 0 ? " · 异色" : "");
-  $("stageName").textContent = STAGES[st].name + " · 共吃了 " + p.food + " 口";
-  const next = STAGES[st + 1];
+  $("plate").textContent = (ELEM[SP_ELEM[p.species]] || {}).icon + SPECIES[p.species].name + (st === 4 && p.form ? "·" + FORMS[p.form].name : "") + (p.shiny && st > 0 ? " · 异色" : "");
+  $("stageName").textContent = STAGES[st].name + (st > 0 ? " · 成长值 " + p.food : "");
+  const next = STAGES[st + 1], reqs = growReqs(), gl = $("growList"); gl.textContent = "";
   if (next){
-    const span = next.min - STAGES[st].min, got = p.food - STAGES[st].min;
-    $("growLabel").textContent = (st === 0 ? "孵化" : "长成" + next.name) + "还差 " + (next.min - p.food) + " 口";
-    $("growBar").style.width = Math.max(4, got / span * 100) + "%";
+    $("growLabel").textContent = (st === 0 ? "孵化" : "长成" + next.name) + "：" + reqs.filter(x => x.ok).length + "/" + reqs.length;
+    $("growBar").style.width = Math.max(4, reqs.filter(x => x.ok).length / reqs.length * 100) + "%";
+    reqs.forEach(x => gl.appendChild(h("li", {class:x.ok ? "ok" : ""}, [h("i", {text:x.ok ? "✓" : "□"}), x.text])));
   } else { $("growLabel").textContent = "已经是成龙了"; $("growBar").style.width = "100%"; }
   $("lightLabel").textContent = state.lightsOff ? "开灯" : "关灯";
   const acts = $("devActions"); acts.textContent = "";
@@ -1887,7 +2337,7 @@ function sendToValley(){
   const p = state.pet;
   state.dex[p.species] = (state.dex[p.species] || 0) + 1;
   if (p.shiny) state.shinyDex[p.species] = (state.shinyDex[p.species] || 0) + 1;
-  state.history.unshift({name:p.name, species:p.species, born:p.born, left:Date.now(), shiny:!!p.shiny});
+  state.history.unshift({name:p.name, species:p.species, born:p.born, left:Date.now(), shiny:!!p.shiny, book:makeBook(p)});
   bump("raised"); scheduleSave(); renderDex();
   say(p.name + "飞去龙谷了。它说谢谢你。挑一颗新的蛋吧。");
   sfx.up();
@@ -1906,7 +2356,7 @@ function openPicker(forced){
   SP_ORDER.forEach(k => {
     const u = SPECIES[k].unlock, open = isUnlocked(k);
     const kids = [previewCanvas(k, 0, !open), h("b", {text:open ? SPECIES[k].name : "？？？的蛋"})];
-    if (open) kids.push(h("span", {text:SPECIES[k].desc}));
+    if (open) kids.push(h("span", {class:"egg-el", text:elTag(SP_ELEM[k]) + " 属性 · 克制 " + elTag(BEATS[SP_ELEM[k]])}), h("span", {text:SPECIES[k].desc}));
     else {
       const v = Math.min(u.n, statVal(u.stat));
       kids.push(h("span", {class:"hint", text:unlockHint(k)}));
@@ -1921,7 +2371,7 @@ function chooseEgg(k){
   if (pickerForced) state.pet = newPet(k, SPECIES[k].nick);
   else state.pet.species = k;
   $("pickerOverlay").hidden = true; scheduleSave(); renderPet(); renderDex();
-  say("这是一颗" + SPECIES[k].name + "的蛋。喂 " + (STAGES[1].min - state.pet.food) + " 口就会孵化。");
+  say("这是一颗" + SPECIES[k].name + "的蛋。专注 " + EGG_MIN + " 分钟就会孵化。");
   if (state.needEgg){ state.needEgg = false; scheduleSave(); guideDone("egg"); }
 }
 $("pickerClose").addEventListener("click", () => { $("pickerOverlay").hidden = true; });
@@ -1932,7 +2382,7 @@ let dexLive = [];
 function renderDex(){
   const box = $("dex"); box.textContent = ""; let got = 0; dexLive = [];
   SP_ORDER.forEach(k => {
-    const n = state.dex[k] || 0, sh = state.shinyDex[k] || 0, current = state.pet.species === k && stageOf(state.pet.food) > 0;
+    const n = state.dex[k] || 0, sh = state.shinyDex[k] || 0, current = state.pet.species === k && petStage() > 0;
     const open = isUnlocked(k), u = SPECIES[k].unlock;
     if (n) got++;
     const seen = n > 0 || current;
@@ -1977,11 +2427,13 @@ function renderDexView(){
   const info = $("dxInfo"); info.textContent = "";
   const row = (a, b) => { info.appendChild(h("dt", {text:a})); info.appendChild(h("dd", {text:b})); };
   if (!v.locked) row("样子", SPECIES[k].desc);
+  row("属性", v.locked ? "？？？" : elTag(SP_ELEM[k]) + "　克制 " + elTag(BEATS[SP_ELEM[k]]) + "，怕 " + weakTo(SP_ELEM[k]).map(elTag).join("、"));
   row("性格", v.locked ? "？？？" : tr.tag + "：" + tr.act);
   row("特长奖励", v.locked ? "？？？（解锁后揭晓）" : tr.perk);
   row("怎么解锁", isUnlocked(k) ? (u ? "已解锁" : "一开始就有") : unlockHint(k));
   const n = state.dex[k] || 0;
   row("养大过", n ? n + " 只" : "还没有");
+  state.history.filter(x => x.species === k && x.book).slice(0, 3).forEach(x => row("手账 · " + x.name, bookText(x.book)));
   const FCLUE = {cool:"听说和「头脑与力气」有关……", cute:"听说和「创造与人缘」有关……", wild:"听说和「半途而废」有关……"};
   row("进化形态", v.formHidden ? "还没见过这种形态。" + FCLUE[v.form] : FORMS[v.form].name + "（" + FORMS[v.form].look + "）：" + FORMS[v.form].how);
   row("已收集形态", FORM_ORDER.filter(f => got[f]).map(f => FORMS[f].name).join("、") || "还没有");
@@ -2016,25 +2468,20 @@ function rpg(){
   return r;
 }
 // 一次专注结束：算经验（带质量加成），加到等级和文件夹的属性上
-function trainFromFocus(min, task, noPause){
+function trainFromFocus(min, task, noPause, goalMult){
   const r = rpg(), bonus = [];
   let mult = 1;
+  if (goalMult && goalMult !== 1) bonus.push(goalMult > 1 ? "修炼 ×1.5" : "饿着肚子修炼");
   if (noPause){ mult += .1; bonus.push("没暂停 +10%"); }
   if (min >= 45){ mult += .2; bonus.push("长专注 +20%"); }
   if (task && isToday(task)){ mult += .1; bonus.push("今天的事 +10%"); }
-  const gain = Math.round(min * mult);
-  r.exp += gain;
+  if (hasSkill("focus")){ mult += .1; bonus.push("心无旁骛 +10%"); }
+  const gain = Math.round(min * mult * (goalMult || 1));
   const fd = task ? folderOf(task) : null, attr = fd && fd.attr;
-  if (attr && ATTRS[attr]) r[attr] += gain;
-  let ups = 0;
-  while (r.exp >= expNeed(r.lv) && r.lv < 50){ r.exp -= expNeed(r.lv); r.lv++; ups++; }
-  logRewards([], ["经验 +" + gain + (bonus.length ? "（" + bonus.join("，") + "）" : "") + (attr ? "　" + ATTRS[attr].name + " +" + gain : "")]);
-  if (ups){
-    state.coins = (state.coins || 0) + 3 * ups;
-    lvFxUntil = Date.now() + 2500;
-    setTimeout(() => { sfx.up(); say("升级了！现在是 Lv." + r.lv + "。（龙鳞币 +" + 3 * ups + "）"); }, 1200);
-    logRewards([], ["升到 Lv." + r.lv + "，龙鳞币 +" + 3 * ups]);
-  }
+  const aGain = Math.round(Math.round(min * mult) * (hasSkill("talent") ? 1.2 : 1));
+  if (attr && ATTRS[attr]) r[attr] += aGain;
+  logRewards([], ["经验 +" + gain + (bonus.length ? "（" + bonus.join("，") + "）" : "") + (attr ? "　" + ATTRS[attr].name + " +" + aGain : "")]);
+  gainExp(gain);
   renderRpg();
   return {gain, attr};
 }
@@ -2055,6 +2502,1232 @@ function renderRpg(){
   $("attrHint").textContent = tagged ? "专注哪个文件夹里的事，就长哪项属性。长成成龙时，属性会决定它的进化方向。" : "提示：在待办页给文件夹点「⋯ → 属性」贴上标签，专注那些事就能练对应的属性。";
 }
 
+/* ================= 冒险：远征 · 素材 · 装备 · 技能（全部只能靠专注推进） =================
+   规则：专注 15 分钟以上，小龙就出发去远征；每专注 5 分钟发生一次冒险。
+   冒险成不成功看属性（练出来的 + 装备加的）。带回素材，在工坊打造装备，装备让下一次远征更顺利。
+   中途放弃：小龙迷路，什么都带不回来。 */
+const MATS = {
+  vine:   {name:"坚韧藤蔓", rows:["...g.", "..gm.", ".gm..", "gm.g.", "m..m."]},
+  amber:  {name:"森林琥珀", rows:[".aaa.", "aayaa", "aaaoa", "aoooa", ".aaa."], rare:true},
+  gear:   {name:"古代齿轮", rows:[".s.s.", "sssss", "ss.ss", "sssss", ".s.s."]},
+  rune:   {name:"符文石",   rows:[".sss.", "svvvs", "ssvss", "svvvs", ".sss."], rare:true},
+  silk:   {name:"彩虹丝绸", rows:["rr...", ".yy..", "..gg.", "...bb", "....v"]},
+  bell:   {name:"金铃铛",   rows:["..k..", ".yyy.", ".yyy.", "yyyyy", "..n.."], rare:true},
+  prism:  {name:"极光棱晶", rows:["..c..", ".clc.", "clwlc", ".clc.", "..c.."]},
+  feather:{name:"云羽毛",   rows:["....w", "...wl", "..wl.", ".wl..", "k...."], rare:true},
+  scale:  {name:"古龙鳞",   rows:[".rrr.", "rdrdr", "rrdrr", "rdrdr", ".rrr."]},
+  core:   {name:"龙心晶核", rows:[".v.v.", "vpvpv", "vpppv", ".vpv.", "..v.."], rare:true},
+  soul:   {name:"龙魂石",   rows:["..v..", ".vpv.", "vpwpv", ".vpv.", "..v.."], rare:true}
+};
+const MAPS = [
+  {id:"forest", name:"苔藓森林", attr:"str", mats:["vine", "amber"], col:"#38b764", desc:"树根和藤蔓很多的老林子，考验体力。",
+   ev:[["搬开了挡路的倒木", "被倒木挡住，只好绕远路"], ["爬上大树摘到了果子", "树太高，没爬上去"], ["从藤蔓堆里钻了过去", "被藤蔓缠住，挣扎了好久"], ["一口气跳过了小溪", "掉进小溪，湿漉漉的"]]},
+  {id:"ruins", name:"古代遗迹", attr:"wis", mats:["gear", "rune"], col:"#41a6f6", desc:"满墙看不懂的符文和机关，考验智慧。",
+   ev:[["读懂了墙上的符文", "符文太难，看不懂"], ["解开了石门的机关", "机关没解开，门打不开"], ["在书架上翻到一张旧地图", "书架一碰就塌了"], ["绕开了地板上的陷阱", "踩到陷阱，摔了一跤"]]},
+  {id:"bazaar", name:"彩虹集市", attr:"cha", mats:["silk", "bell"], col:"#ff7eb6", desc:"商人和旅行者聚集的热闹集市，考验魅力。",
+   ev:[["和商人讨价还价成功", "被商人忽悠了"], ["帮迷路的旅人指了路", "自己也跟着迷路了"], ["在小摊前表演，收到了赏钱", "表演冷场了"], ["交到了一个新朋友", "太害羞，没敢打招呼"]]},
+  {id:"aurora", name:"极光山谷", attr:"ins", mats:["prism", "feather"], col:"#b36bff", desc:"天空会变色的山谷，考验灵感。",
+   ev:[["看着极光画了一幅画", "灵感没来，画布空空的"], ["跟着光的颜色找到一条隐藏小路", "光变得太快，跟丢了"], ["哼了一首歌，岩石跟着共鸣", "唱跑调了，回声在笑它"], ["在冰面上发现奇怪的花纹", "冰面太滑，什么都没看清"]]},
+  {id:"nest", name:"古龙巢穴", attr:"all", mats:["scale", "core"], col:"#ef7d57", lv:12, desc:"传说中古龙沉睡的地方。四项属性都要练，看的是平均实力。",
+   ev:[["悄悄绕过了沉睡的古龙", "差点吵醒古龙，赶紧逃跑"], ["在龙骨堆里找到亮闪闪的东西", "龙骨堆塌了"], ["解开了巢穴深处的谜题", "谜题太难，只好回头"], ["顶住了巢穴里的热浪", "热浪太猛，退了回来"]]}
+];
+const TIERS = [
+  {name:"浅层", need:0,   D:20,  rare:.12, prize:0},
+  {name:"深处", need:200, D:220, rare:.3,  prize:.04},
+  {name:"秘境", need:700, D:700, rare:.55, prize:.1}
+];
+const GEAR = [
+  // 武器（爪套）：工坊打造
+  {id:"woodclaw",  slot:"weapon", rare:1, el:"wood", name:"木爪套",   bonus:{}, atk:6,  cost:{vine:3, gear:2}, coins:8, rows:["n.n.n", "nnnnn", ".nnn."]},
+  {id:"flameclaw", slot:"weapon", rare:1, el:"fire", name:"焰心爪",   bonus:{}, atk:7, cost:{amber:2, vine:3}, coins:10, rows:["o.o.o", "oyoyo", ".ooo."]},
+  {id:"thunderclaw",slot:"weapon",rare:2, el:"thunder", name:"雷鸣爪", bonus:{}, atk:16, crit:2, cost:{gear:4, rune:2, soul:1}, coins:30, rows:["y.y.y", "ykyky", ".yyy."]},
+  {id:"ironclaw",  slot:"weapon", rare:2, el:"earth", name:"铁爪套",   bonus:{}, atk:14, crit:2, cost:{gear:5, amber:1, rune:1}, coins:25, rows:["s.s.s", "sssss", ".sks."]},
+  {id:"crystalclaw",slot:"weapon",rare:3, el:"light", name:"棱晶爪",   bonus:{}, atk:26, crit:4, cost:{prism:6, feather:2, soul:2}, coins:60, rows:["c.c.c", "clclc", ".ccc."]},
+  // 头饰
+  {id:"vinecrown", slot:"head", rare:1, name:"藤编头环", bonus:{str:40}, def:3, hp:20, cost:{vine:4, amber:1}, coins:10, rows:[".g.g.", "gmgmg", "g...g"]},
+  {id:"glasses",   slot:"head", rare:1, name:"学者眼镜", bonus:{wis:40}, def:2, crit:3, cost:{gear:4, rune:1}, coins:10, rows:["kk.kk", "klkkl", "kk.kk"]},
+  {id:"bellband",  slot:"head", rare:1, name:"铃铛发带", bonus:{cha:40}, hp:30, cost:{silk:4, bell:1}, coins:10, rows:["ppppp", "p.y.p", "..y.."]},
+  {id:"starpin",   slot:"head", rare:1, name:"星光发饰", bonus:{ins:40}, crit:4, cost:{prism:4, feather:1}, coins:10, rows:["..y..", "yyyyy", ".y.y."]},
+  // 护甲
+  {id:"amberarmor",slot:"body", rare:2, name:"琥珀甲",   bonus:{str:90, wis:20}, def:10, hp:40, cost:{amber:3, vine:6}, coins:30, rows:["a...a", "aaaaa", "aoyoa", "aaaaa", ".a.a."]},
+  {id:"runerobe",  slot:"body", rare:2, name:"符文长袍", bonus:{wis:90, ins:20}, def:6, hp:30, crit:3, cost:{rune:3, gear:6}, coins:30, rows:[".v.v.", "vvvvv", "vlvlv", "vvvvv", "vv.vv"]},
+  {id:"silkcape",  slot:"body", rare:2, name:"彩虹披风", bonus:{cha:90, str:20}, def:6, hp:50, cost:{bell:3, silk:6}, coins:30, rows:["rr.rr", "yyyyy", "ggggg", "bbbbb", "v...v"]},
+  {id:"auroracoat",slot:"body", rare:2, name:"极光羽衣", bonus:{ins:90, cha:20}, def:8, hp:30, crit:2, cost:{feather:3, prism:6}, coins:30, rows:["w...w", "lwwwl", "clclc", "lwwwl", "w.w.w"]},
+  // 护符
+  {id:"clover",    slot:"charm",rare:2, name:"四叶护符", bonus:{}, luck:.05, crit:5, cost:{vine:3, gear:3, silk:3, prism:3}, coins:20, rows:[".g.g.", "ggggg", ".ggg.", "..m.."]},
+  {id:"dragonheart",slot:"charm",rare:3,name:"古龙之心", bonus:{str:60, wis:60, ins:60, cha:60}, luck:.05, atk:8, def:5, hp:40, crit:5, cost:{scale:4, core:2}, coins:80, rows:[".r.r.", "rprpr", "rpppr", ".rpr.", "..r.."]},
+  // Boss 掉落（不能打造，第一次打败对应的 Boss 才能拿到）
+  {id:"thornwhip", slot:"weapon", rare:3, el:"wood", boss:"thorn", name:"荆棘鞭刃", bonus:{str:30}, atk:24, crit:3, rows:["g...g", ".gmg.", "..m..", ".gmg.", "g...g"]},
+  {id:"golemplate",slot:"body",   rare:3, boss:"golem", name:"石像护甲", bonus:{wis:40}, def:22, hp:80, rows:["s.s.s", "sssss", "scscs", "sssss", "s...s"]},
+  {id:"ratcrown",  slot:"head",   rare:4, boss:"ratking", name:"鼠王金冠", bonus:{cha:60}, def:10, hp:60, crit:6, rows:["y.y.y", "yyyyy", "yryry", "yyyyy"]},
+  {id:"icefang",   slot:"weapon", rare:4, el:"water", boss:"icegiant", name:"冰晶之牙", bonus:{ins:60}, atk:40, crit:8, rows:["..l..", ".lwl.", "lwcwl", ".lwl.", "..l.."]},
+  {id:"lavamail",  slot:"body",   rare:5, boss:"lava", name:"熔岩龙鳞甲", bonus:{str:80}, atk:8, def:40, hp:160, rows:["d.o.d", "ddddd", "doyod", "ddddd", "d.d.d"]},
+  {id:"focusheart",slot:"charm",  rare:5, boss:"demon", name:"专注之心", bonus:{str:50, wis:50, ins:50, cha:50}, luck:.1, atk:20, def:15, hp:100, crit:10, rows:[".y.y.", "yryry", "yrrry", ".yry.", "..y.."]}
+];
+const SLOTS = {weapon:"武器", head:"头饰", body:"护甲", charm:"护符"};
+const SKILLS = {
+  5: [{id:"focus", name:"心无旁骛", text:"专注得到的经验 +10%"}, {id:"nose", name:"寻宝鼻", text:"每次远征多带回 1 件素材"}],
+  10:[{id:"trek", name:"长途跋涉", text:"45 分钟的专注，远征多 2 次冒险"}, {id:"shine", name:"龙鳞闪耀", text:"专注得到的龙鳞币 +20%"}],
+  15:[{id:"brave", name:"勇气", text:"远征成功率 +8%"}, {id:"talent", name:"天赋", text:"属性成长 +20%"}],
+  20:[{id:"guide", name:"秘境向导", text:"解锁深处、秘境需要的实力 -20%"}, {id:"collector", name:"收藏家", text:"远征发现宝物的机会翻倍"}]
+};
+function adv(){
+  const a = state.adv = state.adv && typeof state.adv === "object" ? state.adv : {};
+  a.map = MAPS.some(m => m.id === a.map) ? a.map : "forest";
+  a.tier = Math.max(0, Math.min(2, Number(a.tier) || 0));
+  a.mats = a.mats && typeof a.mats === "object" ? a.mats : {};
+  a.owned = a.owned && typeof a.owned === "object" ? a.owned : {};
+  a.eq = a.eq && typeof a.eq === "object" ? a.eq : {}; ["weapon", "head", "body", "charm"].forEach(k => { if (a.eq[k] === undefined) a.eq[k] = null; });
+  a.runs = Math.max(0, Number(a.runs) || 0);
+  return a;
+}
+function skills(){ const r = rpg(); r.skills = r.skills && typeof r.skills === "object" ? r.skills : {}; return r.skills; }
+function hasSkill(id){ return Object.values(skills()).indexOf(id) >= 0; }
+function pendingSkill(){ const r = rpg(), sk = skills(); return Object.keys(SKILLS).map(Number).find(L => r.lv >= L && !sk[L]); }
+function gearOn(){ const a = adv(); return ["weapon", "head", "body", "charm"].map(s => GEAR.find(g => g.id === a.eq[s])).filter(Boolean); }
+function gearBonus(k){ return gearOn().reduce((n, g) => n + (g.bonus[k] || 0), 0); }
+function effAttr(k){ return rpg()[k] + gearBonus(k); }
+function mapPower(m){
+  const lv = rpg().lv;
+  const base = m.attr === "all" ? Math.round(ATTR_ORDER.reduce((n, k) => n + effAttr(k), 0) / 4) : effAttr(m.attr);
+  return base + lv * 6;
+}
+function tierNeed(i){ return Math.round(TIERS[i].need * (hasSkill("guide") ? .8 : 1)); }
+function tierOpen(m, i){ return mapOpen(m) && mapPower(m) >= tierNeed(i); }
+function mapOpen(m){ return !m.lv || rpg().lv >= m.lv; }
+function successRate(m, i){
+  const P = mapPower(m), D = TIERS[i].D;
+  const em = elemMult(petElem(), MAP_ELEM[m.id]);
+  const luck = gearOn().reduce((n, g) => n + (g.luck || 0), 0) + (hasSkill("brave") ? .08 : 0) + (setOn("bazaar", 2) ? .08 : 0) + (em > 1 ? .1 : em < 1 ? -.1 : 0);
+  return Math.max(.15, Math.min(.96, .5 + .45 * Math.tanh((P - D) / (D + 60)) + luck));
+}
+function curMap(){ const a = adv(); return MAPS.find(m => m.id === a.map) || MAPS[0]; }
+function curTier(){ const a = adv(), m = curMap(); let t = a.tier; while (t > 0 && !tierOpen(m, t)) t--; return t; }
+// 专注开始时：决定这次去哪里
+function departExpedition(f, min){
+  if (min < MIN_POMO || petStage() === 0) return;
+  const m = curMap(); f.adv = {map:m.id, tier:curTier()};
+}
+// 专注完成：每 5 分钟一次冒险
+function resolveExpedition(f, min, gain){
+  if (!f.adv) return null;
+  const a = adv(), m = MAPS.find(x => x.id === f.adv.map) || MAPS[0], ti = f.adv.tier, T = TIERS[ti];
+  const rate = successRate(m, ti);
+  let n = Math.floor(min / 5) + (min >= 45 && hasSkill("trek") ? 2 : 0);
+  if (f.hungry) n = Math.max(1, Math.floor(n / 2));
+  const lines = [], got = {};
+  let ok = 0;
+  const give = (id, k) => { got[id] = (got[id] || 0) + (k || 1); a.mats[id] = (a.mats[id] || 0) + (k || 1); };
+  const order = m.ev.slice().sort(() => Math.random() - .5);
+  for (let i = 0; i < n; i++){
+    const e = order[i % order.length], win = Math.random() < rate;
+    if (win){
+      ok++;
+      const id = Math.random() < T.rare ? m.mats[1] : m.mats[0];
+      give(id);
+      lines.push({ok:true, text:e[0], loot:MATS[id].name});
+    } else lines.push({ok:false, text:e[1]});
+  }
+  if (hasSkill("nose")) { give(m.mats[0]); lines.push({ok:true, text:"寻宝鼻嗅到了路边的东西", loot:MATS[m.mats[0]].name}); }
+  if (n && ok >= Math.ceil(n * .8)){ give(m.mats[0]); lines.push({ok:true, text:"几乎每次都成功，满载而归", loot:MATS[m.mats[0]].name}); }
+  let prize = null;
+  const pc = T.prize * (hasSkill("collector") ? 2 : 1);
+  if (pc && Math.random() < pc){ prize = rollTreasure(ti, ti >= 2 ? 2 : 1); giveTreasure(prize); lines.push({ok:true, text:"在" + T.name + "深处发现了宝物", loot:prize.name}); }
+  // 远征也会锻炼这张地图看重的属性（经验的 25%）
+  const r = rpg(), train = Math.round(gain * .25 * (hasSkill("talent") ? 1.2 : 1));
+  if (train){ if (m.attr === "all") ATTR_ORDER.forEach(k => { r[k] += Math.ceil(train / 4); }); else r[m.attr] += train; }
+  if (ok > 0){
+    const card = maybeCard(m, ti); if (card) lines.push({ok:true, text:"📮 在路上捡到一张明信片", loot:"「" + card.name + "」"});
+    const st2 = maybeStory(m, ti); if (st2) lines.push({ok:true, text:"📜 " + st2.text, loot:st2.reward || null});
+    wishEvent("adv", m.id);
+  }
+  a.runs++;
+  if (ok > 0){ state.pet.advWins = (state.pet.advWins || 0) + 1; setTimeout(growCheck, 3200); }
+  a.last = {map:m.id, tier:ti, ok, n, lines, got, train, at:Date.now(), name:state.pet.name};
+  logRewards([], ["远征" + m.name + "·" + T.name + "：成功 " + ok + "/" + n + (Object.keys(got).length ? "，带回 " + Object.keys(got).map(id => MATS[id].name + "×" + got[id]).join("、") : "")]);
+  return a.last;
+}
+function lostExpedition(f){
+  if (!f || !f.adv) return;
+  const a = adv(), m = MAPS.find(x => x.id === f.adv.map) || MAPS[0];
+  a.last = {map:m.id, tier:f.adv.tier, ok:0, n:0, lines:[{ok:false, text:"专注中途放弃了，" + state.pet.name + "在" + m.name + "里迷了路，空着手回来了"}], got:{}, train:0, at:Date.now(), lost:true, name:state.pet.name};
+}
+function craft(g){
+  const a = adv();
+  if (a.owned[g.id]) return;
+  if ((state.coins || 0) < g.coins || Object.keys(g.cost).some(id => (a.mats[id] || 0) < g.cost[id])) return;
+  Object.keys(g.cost).forEach(id => { a.mats[id] -= g.cost[id]; });
+  state.coins -= g.coins;
+  a.owned[g.id] = true; a.eq[g.slot] = g.id; queueReveal({kind:"gear", g, why:"打造完成！"});
+  say("打造好了：" + g.name + "！已经给" + state.pet.name + "戴上了。");
+  logRewards([], ["打造装备：" + g.name]);
+  scheduleSave(); renderAdv(); renderShop(); renderPet();
+}
+function bonusText(g){ return ATTR_ORDER.filter(k => g.bonus[k]).map(k => ATTRS[k].name + " +" + g.bonus[k]).concat(g.luck ? ["成功率 +" + Math.round(g.luck * 100) + "%"] : []).join("，"); }
+function matIcon(id, size){ const c = iconCanvas(MATS[id].rows, "#1a1c2c"); c.style.height = (size || 32) + "px"; c.style.width = "auto"; return c; }
+function renderAdv(){
+  const a = adv(), r = rpg(), m = curMap(), ti = curTier(), f = state.focus, egg = petStage() === 0;
+  $("advPower").textContent = "Lv." + r.lv + " · 远征 " + a.runs + " 次";
+  // 现在：下一次专注去哪里
+  const now = $("advNow"); now.textContent = "";
+  const going = f && f.phase === "focus" && f.adv, gm = going && MAPS.find(x => x.id === f.adv.map);
+  now.appendChild(h("b", {class:"adv-head", text:egg ? "龙蛋还不能出远门，先孵出来吧" : going ? state.pet.name + " 正在「" + gm.name + "·" + TIERS[f.adv.tier].name + "」远征中……" : "下一次专注，" + state.pet.name + " 会去：" + m.name + "·" + TIERS[ti].name}));
+  if (!egg) now.appendChild(h("span", {class:"tip", text:going ? "坚持到专注结束，它就会带着素材回来。现在放弃，它会迷路。" : "每次冒险成功率约 " + Math.round(successRate(m, ti) * 100) + "%。专注 25 分钟 = 5 次冒险，45 分钟 = 9 次。"}));
+  // 地图
+  const box = $("advMaps"); box.textContent = "";
+  MAPS.forEach(mp => {
+    const open = mapOpen(mp), sel = mp.id === a.map, P = mapPower(mp);
+    const attrName = mp.attr === "all" ? "四项平均" : ATTRS[mp.attr].name;
+    const tiers = h("div", {class:"tiers"});
+    TIERS.forEach((T, i) => {
+      const can = tierOpen(mp, i), on = sel && i === ti;
+      tiers.appendChild(h("button", {type:"button", class:"chip" + (on ? " on" : ""), disabled:!can || !!going, title:can ? "成功率约 " + Math.round(successRate(mp, i) * 100) + "%" : "实力 " + tierNeed(i) + " 解锁",
+        text:can ? T.name + " " + Math.round(successRate(mp, i) * 100) + "%" : "🔒" + T.name + " " + tierNeed(i), onclick:() => { a.map = mp.id; a.tier = i; scheduleSave(); renderAdv(); renderFocus(); }}));
+    });
+    const loot = h("div", {class:"loot"}, mp.mats.map(id => h("span", {class:"mat-chip" + (MATS[id].rare ? " rare" : "")}, [matIcon(id, 18), MATS[id].name])));
+    const card = h("div", {class:"map-card" + (sel ? " on" : "") + (open ? "" : " locked")}, [
+      h("div", {class:"map-top"}, [h("b", {text:open ? mp.name + " " + elTag(MAP_ELEM[mp.id]) : "？？？"}), h("span", {class:"atag", text:attrName})]),
+      open ? (() => { const em = elemMult(petElem(), MAP_ELEM[mp.id]); return h("span", {class:"meta mu " + (em > 1 ? "good" : em < 1 ? "bad" : ""), text:em > 1 ? "你的龙克制这里：成功率 +10%" : em < 1 ? "这里克制你的龙：成功率 −10%" : "属性没有克制关系"}); })() : null,
+      h("p", {text:open ? mp.desc : "Lv." + mp.lv + " 解锁。听说是古龙沉睡的地方……"}),
+      open ? h("span", {class:"meta", text:"实力 " + P + "（" + attrName + " + 等级×6）"}) : null,
+      open ? tiers : null, open ? loot : null
+    ]);
+    card.style.setProperty("--mc", mp.col);
+    box.appendChild(card);
+  });
+  // 上次远征报告
+  const last = $("advLast"); last.textContent = "";
+  if (!a.last) last.appendChild(h("p", {class:"tip", text:"还没有出过远征。开始一个 15 分钟以上的专注试试。"}));
+  else {
+    const lm = MAPS.find(x => x.id === a.last.map) || MAPS[0];
+    last.appendChild(h("b", {text:(a.last.name || state.pet.name) + " · " + lm.name + "·" + TIERS[a.last.tier].name + (a.last.lost ? " · 迷路了" : " · 成功 " + a.last.ok + "/" + a.last.n)}));
+    const ul = h("ul", {class:"adv-lines"});
+    a.last.lines.forEach(l => ul.appendChild(h("li", {class:l.ok ? "ok" : "no"}, [h("i", {text:l.ok ? "✓" : "✗"}), l.text, l.loot ? h("em", {text:"＋" + l.loot}) : null])));
+    last.appendChild(ul);
+    if (a.last.train) last.appendChild(h("span", {class:"tip", text:"一路上锻炼了" + (lm.attr === "all" ? "四项属性" : ATTRS[lm.attr].name) + " +" + a.last.train}));
+  }
+  // 技能
+  const sk = skills(), sBox = $("advSkills"); sBox.textContent = "";
+  Object.keys(SKILLS).map(Number).forEach(L => {
+    const picked = sk[L], reach = r.lv >= L;
+    const row = h("div", {class:"skill-row" + (reach && !picked ? " pending" : "")}, [h("span", {class:"lvtag", text:"Lv." + L})]);
+    SKILLS[L].forEach(s => {
+      const on = picked === s.id;
+      row.appendChild(h("button", {type:"button", class:"skill" + (on ? " on" : "") + (picked && !on ? " off" : ""), disabled:!reach || !!picked,
+        onclick:() => { sk[L] = s.id; sfx.up(); say("学会了新技能：" + s.name + "！"); scheduleSave(); renderAdv(); renderRpg(); }},
+        [h("b", {text:reach ? s.name : "？？？"}), h("span", {text:reach ? s.text : "Lv." + L + " 时二选一"})]));
+    });
+    sBox.appendChild(row);
+  });
+  // 素材袋
+  const mBox = $("advMats"); mBox.textContent = "";
+  const have = Object.keys(MATS).filter(id => (a.mats[id] || 0) > 0);
+  if (!have.length) mBox.appendChild(h("p", {class:"tip", text:"还没有素材。远征成功就能带回来。"}));
+  have.forEach(id => mBox.appendChild(h("span", {class:"mat-chip big" + (MATS[id].rare ? " rare" : "")}, [matIcon(id, 24), MATS[id].name, h("b", {text:"×" + a.mats[id]})])));
+  // 装备栏
+  const slots = $("advSlots"); slots.textContent = "";
+  Object.keys(SLOTS).forEach(sl => {
+    const g = GEAR.find(x => x.id === a.eq[sl]);
+    const el = h("div", {class:"slot" + (g ? " full" : "")}, [h("span", {class:"meta", text:SLOTS[sl]}), g ? iconCanvas(g.rows, "#1a1c2c") : h("i", {text:"空"}), h("b", {text:g ? g.name + (plusOf(g) ? " +" + plusOf(g) : "") : "没有装备"}), g ? h("span", {class:"meta", text:gearStatText(g)}) : null]);
+    if (g) el.style.borderColor = RARE[g.rare].col;
+    slots.appendChild(el);
+  });
+  // 工坊：打造 / 装备 / 强化
+  const gBox = $("advGear"); gBox.textContent = "";
+  GEAR.forEach(g => {
+    const own = a.owned[g.id], worn = a.eq[g.slot] === g.id, R = RARE[g.rare];
+    const sk = setOf(g), sc = sk ? setCounts()[sk] : 0;
+    const kids = [iconCanvas(g.rows, "#1a1c2c"), h("b", {class:"gname", text:g.name + (plusOf(g) ? " +" + plusOf(g) : "")}), h("span", {class:"rtag", text:R.name + " · " + SLOTS[g.slot] + (g.el ? " · " + elTag(g.el) : "")}), h("span", {class:"meta", text:gearStatText(g)})];
+    if (sk) kids.push(h("span", {class:"settag" + (sc >= 2 ? " on" : ""), title:"2 件：" + SETS[sk].two + "；3 件：" + SETS[sk].three, text:SETS[sk].name + " " + sc + "/3：" + (sc >= 3 ? SETS[sk].three : SETS[sk].two + (sc >= 2 ? " ✓" : "（2 件）"))}));
+    kids[2].style.background = R.col; kids[1].style.color = R.col;
+    if (!own && g.boss){
+      const B = BOSSES.find(x => x.id === g.boss);
+      kids.push(h("span", {class:"meta", text:"🔒 第一次打败「" + (bossOpen(BOSSES.indexOf(B)) ? B.name : "？？？") + "」掉落"}));
+    } else if (!own){
+      const lack = Object.keys(g.cost).some(id => (a.mats[id] || 0) < g.cost[id]) || (state.coins || 0) < g.coins;
+      kids.push(h("div", {class:"cost"}, Object.keys(g.cost).map(id => h("span", {class:"mat-chip" + ((a.mats[id] || 0) < g.cost[id] ? " short" : "")}, [matIcon(id, 16), (a.mats[id] || 0) + "/" + g.cost[id]])).concat([h("span", {class:"mat-chip" + ((state.coins || 0) < g.coins ? " short" : "")}, ["龙鳞币 " + g.coins])])));
+      kids.push(h("button", {class:"btn sm", type:"button", text:"打造", disabled:lack, onclick:() => craft(g)}));
+    } else {
+      const row = h("div", {class:"gbtns"});
+      row.appendChild(worn ? h("button", {class:"btn sm soft", type:"button", text:"卸下", onclick:() => { a.eq[g.slot] = null; scheduleSave(); renderAdv(); renderPet(); }})
+        : h("button", {class:"btn sm soft", type:"button", text:"装备", onclick:() => { a.eq[g.slot] = g.id; scheduleSave(); renderAdv(); renderPet(); }}));
+      if (plusOf(g) < 5){ const c = upgradeCost(g); row.appendChild(h("button", {class:"btn sm", type:"button", text:"强化 +" + (plusOf(g) + 1) + "（" + c.coins + " 币 · 魂石 " + c.soul + "）", onclick:() => upgrade(g)})); }
+      else row.appendChild(h("span", {class:"meta", text:"已强化到满级"}));
+      kids.push(row);
+    }
+    const card = h("div", {class:"shop-item gear r" + g.rare + (worn ? " using" : "")}, kids);
+    card.style.borderColor = worn ? "" : R.col;
+    gBox.appendChild(card);
+  });
+  const ps = pendingSkill(); $("dotAdv").hidden = !ps;
+  renderAlbum(); renderBoss();
+}
+// 「今天」页计时器下面的一行：这次专注小龙会去哪里
+function renderFocusAdv(){
+  const el = $("fExp"); if (!el) return;
+  el.textContent = ""; return;   // 已经并进「这次专注让小龙去哪」的目标选择里了
+  const f = state.focus, egg = petStage() === 0;
+  el.textContent = "";
+  if (egg) return;
+  if (f && f.phase === "focus" && f.adv){ const m = MAPS.find(x => x.id === f.adv.map); el.appendChild(h("span", {text:"🗺 " + state.pet.name + " 正在" + m.name + "·" + TIERS[f.adv.tier].name + "远征"})); return; }
+  if (f) return;
+  const m = curMap(), ti = curTier();
+  el.appendChild(h("span", {text:"🗺 专注 " + MIN_POMO + " 分钟以上，" + state.pet.name + " 会去" + m.name + "·" + TIERS[ti].name + "远征"}));
+  el.appendChild(h("button", {class:"x", type:"button", text:"换地方 ›", onclick:() => setTab("adv")}));
+}
+// 远征回来的报告弹窗
+function showAdvReport(rep){
+  if (!rep) return;
+  const m = MAPS.find(x => x.id === rep.map);
+  $("arTitle").textContent = state.pet.name + " 从" + m.name + "回来了！";
+  const ul = $("arLines"); ul.textContent = "";
+  rep.lines.forEach(l => ul.appendChild(h("li", {class:l.ok ? "ok" : "no"}, [h("i", {text:l.ok ? "✓" : "✗"}), l.text, l.loot ? h("em", {text:"＋" + l.loot}) : null])));
+  $("arSum").textContent = "冒险成功 " + rep.ok + "/" + rep.n + (rep.train ? "　" + (m.attr === "all" ? "四项属性" : ATTRS[m.attr].name) + " +" + rep.train : "");
+  $("advOverlay").hidden = false;
+}
+$("arClose").addEventListener("click", () => { $("advOverlay").hidden = true; });
+$("arGo").addEventListener("click", () => { $("advOverlay").hidden = true; setTab("adv"); });
+
+/* ================= 专注目标 · 饱食 · 成长关卡 · 成长日记（你和小龙同步成长） =================
+   每次专注前给小龙派一个目标：
+     觅食：长大只靠「成长值」，只有觅食能得到；还会补饱食。每天前 3 次全额，之后吃撑了减半。
+     修炼：经验 ×1.5，还能练一项指定的属性。消耗 2 格饱食。
+     远征：去冒险页选好的地图（15 分钟以上才出发）。消耗 2 格饱食。
+   饱食不够 2 格时去修炼 / 远征，效果减半。饱食每 8 小时自然掉 1 格。
+   长大除了成长值，还要过关卡（做完一件事、远征成功、等级、属性……），关卡都和你在现实里做的事挂钩。 */
+const GOALS = {
+  food: {name:"觅食", icon:"🍖", short:"长成长值，补饱食"},
+  train:{name:"修炼", icon:"🏋", short:"经验 ×1.5，练属性"},
+  adv:  {name:"远征", icon:"🗺", short:"带回素材和宝物"},
+  boss: {name:"讨伐", icon:"⚔", short:"打 Boss 拿装备"}
+};
+const GOAL_ORDER = ["food", "train", "adv", "boss"];
+const SAT_MAX = 10, SAT_DECAY = 8 * HOUR, SAT_COST = 2, APPETITE = 3, EGG_MIN = 20;
+const GROW_NEED = [0, 0, 20, 50, 100];
+function petStage(){ return Math.max(0, Math.min(4, Number(state.pet.stage) || 0)); }
+function sat(){
+  const p = state.pet;
+  if (p.sat == null){ p.sat = 6; p.satAt = Date.now(); }
+  const drop = Math.floor((Date.now() - (p.satAt || Date.now())) / SAT_DECAY);
+  if (drop > 0){ p.sat = Math.max(0, p.sat - drop); p.satAt = (p.satAt || Date.now()) + drop * SAT_DECAY; }
+  return p.sat;
+}
+function addSat(n){ const v = sat(); state.pet.sat = Math.max(0, Math.min(SAT_MAX, v + n)); if (n > 0) state.pet.lastFed = Date.now(); }
+function curGoal(){ return petStage() === 0 ? "hatch" : state.goal === "boss" && petStage() < 2 ? "food" : GOALS[state.goal] ? state.goal : "food"; }
+function trainAttr(){ return ATTRS[state.trainAttr] ? state.trainAttr : "wis"; }
+// 长到下一个阶段还需要什么（每一项都对应你在现实里做的一件事）
+function growReqs(){
+  const p = state.pet, st = petStage(), next = st + 1, r = rpg();
+  if (next > 4) return [];
+  if (next === 1) return [{ok:(p.eggMin || 0) >= EGG_MIN, text:"专注孵蛋 " + Math.min(EGG_MIN, p.eggMin || 0) + "/" + EGG_MIN + " 分钟", goal:"hatch"}];
+  const need = GROW_NEED[next], list = [{ok:p.food >= need, text:"成长值 " + Math.min(need, p.food) + "/" + need + "（只有觅食能得到）", goal:"food"}];
+  if (next === 2) list.push({ok:(p.tasks || 0) >= 1, text:"你做完一整件事（专注过的）"});
+  if (next === 3){
+    list.push({ok:r.lv >= 6, text:"等级 Lv." + Math.min(6, r.lv) + "/6", goal:"train"});
+    list.push({ok:(p.advWins || 0) >= 1, text:"远征成功一次", goal:"adv"});
+  }
+  if (next === 4){
+    const top = Math.max(...ATTR_ORDER.map(k => r[k]));
+    list.push({ok:r.lv >= 12, text:"等级 Lv." + Math.min(12, r.lv) + "/12", goal:"train"});
+    list.push({ok:top >= 300, text:"任意一项属性 " + Math.min(300, top) + "/300", goal:"train"});
+    list.push({ok:(p.big || 0) >= 1, text:"你做完一件 5 步以上的大事（专注过的）"});
+  }
+  return list;
+}
+function tryGrow(){
+  const before = petStage();
+  while (state.pet.stage < 4 && growReqs().every(x => x.ok)) state.pet.stage = petStage() + 1;
+  return [before, petStage()];
+}
+// 关卡可能在任何时候达成（升级、远征回来、做完一件事），达成就马上长大
+function growCheck(){ const [b, a] = tryGrow(); if (a > b){ onGrow(b, a); renderPet(); scheduleSave(); } return a > b; }
+function onGrow(before, after){
+  setTimeout(() => {
+    sfx.up();
+    if (before === 0) checkAch("hatch");
+    if (before === 0 && state.pet.shiny){ sfx.prize(); say("咔嚓——是稀有的异色" + SPECIES[state.pet.species].name + "！十颗蛋里才有一颗！"); }
+    else if (after === 4){ const f = evolve(); sfx.prize(); say("进化了！长成了「" + SPECIES[state.pet.species].name + "·" + FORMS[f].name + "」（" + FORMS[f].look + "）！"); }
+    else say(before === 0 ? pick(LINES.hatch) : "我长大了，现在是「" + STAGES[after].name + "」！");
+    if (before >= 1) setTimeout(() => showGrowRecap(before, after), 1800);
+    renderPet(); renderRewards();
+  }, 900);
+}
+// 给出建议：饿了先觅食，否则看下一关差什么
+function goalHint(){
+  if (petStage() === 0) return "";
+  const s = sat();
+  if (s < SAT_COST) return "小龙饿了（饱食 " + s + "/" + SAT_MAX + "），建议这次先去觅食。";
+  const miss = growReqs().find(x => !x.ok && x.goal);
+  if (miss) return "想让它长大：" + miss.text.replace(/（.*）/, "") + "，建议选「" + GOALS[miss.goal].name + "」。";
+  const other = growReqs().find(x => !x.ok);
+  if (other) return "长大还差：" + other.text + "。";
+  return "";
+}
+function gainExp(n){
+  const r = rpg(); if (n <= 0) return 0;
+  r.exp += n;
+  let ups = 0;
+  while (r.exp >= expNeed(r.lv) && r.lv < 50){ r.exp -= expNeed(r.lv); r.lv++; ups++; }
+  if (ups){
+    if (pendingSkill()) setTimeout(() => say("Lv." + r.lv + " 了！去「冒险」页学一个新技能吧。"), 4000);
+    state.coins = (state.coins || 0) + 3 * ups;
+    lvFxUntil = Date.now() + 2500;
+    setTimeout(() => { sfx.up(); say("升级了！现在是 Lv." + r.lv + "。（龙鳞币 +" + 3 * ups + "）"); growCheck(); }, 1200);
+    logRewards([], ["升到 Lv." + r.lv + "，龙鳞币 +" + 3 * ups]);
+  }
+  return n;
+}
+// 专注结束：按目标结算（经验、属性、成长值、饱食在这里分开算）
+function settleGoal(f, min, task, items){
+  const p = state.pet, goal = f.goal || curGoal(), st = petStage(), d = daily(), real = min >= MIN_POMO;
+  const hungry = !!f.hungry;
+  p.focusMin = (p.focusMin || 0) + min; p.minByStage = p.minByStage || {}; p.minByStage[st] = (p.minByStage[st] || 0) + min;
+  if (real) p.pomos = (p.pomos || 0) + 1;
+  const out = {goal, hungry, lines:[]};
+  const perk = items.slice(1).reduce((a, i) => a + i.n, 0);
+  // 经验：每个目标都有，修炼更多
+  const mult = goal === "train" ? (hungry ? .75 : 1.5) : 1;
+  const tr = trainFromFocus(min, task, f.pauses === 1, mult);
+  out.gain = tr.gain;
+  if (goal === "hatch"){
+    p.eggMin = (p.eggMin || 0) + min;
+    out.lines.push("孵蛋 " + Math.min(EGG_MIN, p.eggMin) + "/" + EGG_MIN + " 分钟");
+    out.say = p.eggMin >= EGG_MIN ? "蛋在晃……" : "蛋暖暖的。再专注 " + (EGG_MIN - p.eggMin) + " 分钟就孵化了。";
+    return out;
+  }
+  if (goal === "food"){
+    let bites = items.reduce((a, i) => a + i.n, 0);
+    d.feeds = (d.feeds || 0) + 1;
+    const full = d.feeds > APPETITE;
+    if (full) bites = Math.ceil(bites / 2);
+    const plus = Math.max(1, Math.ceil(min / 8));
+    addSat(plus);
+    logRewards(full ? [{n:bites, why:"觅食（今天吃撑了，减半）"}] : items.map(i => i.n ? i : null).filter(Boolean));
+    logRewards([], ["饱食 +" + plus]);
+    if (real) wishEvent("food");
+    out.bites = bites;
+    out.say = (full ? "吃撑了……今天先别喂了，带我去修炼或者远征吧。" : "找到好多吃的！") + "成长值 +" + bites + "，饱食 +" + plus + "。";
+    return out;
+  }
+  // 修炼 / 远征：消耗饱食；龙种特长变成经验
+  if (real) addSat(goal === "boss" ? -3 : -SAT_COST);
+  if (perk) gainExp(perk * 4);
+  if (goal === "train"){
+    const k = trainAttr(), r = rpg(), add = Math.round(tr.gain * (hungry ? .5 : 1) * (hasSkill("talent") ? 1.2 : 1));
+    r[k] += add;
+    if (real) wishEvent("train", k);
+    logRewards([], ["修炼" + ATTRS[k].name + " +" + add + (hungry ? "（饿着肚子，减半）" : "")]);
+    out.say = (hungry ? "肚子好饿……还是练完了。" : "练完了！") + "经验 +" + tr.gain + "，" + ATTRS[k].name + " +" + add + "。";
+  } else if (goal === "boss"){
+    out.say = hungry ? "饿着肚子去打 Boss，攻击只有一半……看看战况吧。" : "讨伐结束！看看战况吧。";
+  } else {
+    out.say = real ? (hungry ? "饿着肚子出发的，收获少了一半……" : "远征回来了！") : "热身时间太短，还没出发就结束了（远征要 15 分钟以上）。";
+  }
+  return out;
+}
+// ---------- 「今天」页：给小龙选目标 ----------
+function renderGoalPick(){
+  const box = $("goalPick"); if (!box) return;
+  const f = state.focus, st = petStage(), g = curGoal();
+  box.textContent = "";
+  if (f && f.phase === "focus"){
+    const fg = f.goal || g;
+    const fb = f.bossId && BOSSES.find(x => x.id === f.bossId);
+    box.appendChild(h("div", {class:"goal-now", text:fg === "hatch" ? "🥚 这次专注在孵蛋" : GOALS[fg].icon + " " + state.pet.name + " 正在" + GOALS[fg].name + (fg === "train" ? "（" + ATTRS[f.trainAttr || trainAttr()].name + "）" : fb ? "「" + fb.name + "」" : "") + "……坚持到最后才算数"}));
+    return;
+  }
+  if (f) return;
+  if (st === 0){
+    box.appendChild(h("div", {class:"goal-now", text:"🥚 孵蛋：专注的时间会让蛋孵化，还差 " + Math.max(0, EGG_MIN - (state.pet.eggMin || 0)) + " 分钟"}));
+    return;
+  }
+  box.appendChild(h("div", {class:"goal-lab", text:"这次专注，让" + state.pet.name + "去："}));
+  const row = h("div", {class:"goal-row"});
+  GOAL_ORDER.forEach(k => {
+    const on = g === k, G = GOALS[k], lock = k === "boss" && st < 2;
+    row.appendChild(h("button", {type:"button", class:"goal-btn" + (on ? " on" : "") + (lock ? " lock" : ""), "aria-pressed":String(on), title:lock ? "长成小龙后才能讨伐" : "", onclick:() => { if (lock){ say("还太小了，长成小龙再去打 Boss 吧。"); return; } state.goal = k; scheduleSave(); renderFocus(); }},
+      [h("b", {text:G.icon + " " + G.name}), h("span", {text:G.short})]));
+  });
+  box.appendChild(row);
+  const s = sat(), d = daily();
+  const sub = h("div", {class:"goal-sub"});
+  sub.appendChild(h("span", {class:"sat-chip" + (s < SAT_COST ? " low" : ""), text:"饱食 " + s + "/" + SAT_MAX}));
+  if (g === "food") sub.appendChild(h("span", {text:"今天觅食 " + Math.min(d.feeds || 0, 99) + "/" + APPETITE + " 次" + ((d.feeds || 0) >= APPETITE ? "，再吃会撑（成长值减半）" : "")}));
+  if (g === "train"){
+    sub.appendChild(h("span", {text:"练："}));
+    ATTR_ORDER.forEach(k => sub.appendChild(h("button", {type:"button", class:"chip" + (trainAttr() === k ? " on" : ""), text:ATTRS[k].name, onclick:() => { state.trainAttr = k; scheduleSave(); renderFocus(); }})));
+    sub.appendChild(h("span", {text:"消耗饱食 " + SAT_COST}));
+  }
+  if (g === "boss"){
+    const B = curBoss();
+    sub.appendChild(h("span", {text:"目标：" + B.name + "（" + bossHp(B) + "/" + B.hp + "），每 5 分钟打一回合，消耗饱食 3"}));
+    sub.appendChild(h("button", {class:"x", type:"button", text:"换目标 ›", onclick:() => setTab("adv")}));
+  }
+  if (g === "adv"){
+    const m = curMap();
+    sub.appendChild(h("span", {text:m.name + "·" + TIERS[curTier()].name + "，消耗饱食 " + SAT_COST}));
+    sub.appendChild(h("button", {class:"x", type:"button", text:"换地方 ›", onclick:() => setTab("adv")}));
+  }
+  box.appendChild(sub);
+  const hint = goalHint();
+  if (hint) box.appendChild(h("div", {class:"goal-hint", text:"💡 " + hint}));
+}
+// ---------- 成长日记 ----------
+function renderDiaryAsk(){
+  const box = $("diaryBox"); if (!box) return;
+  const pd = state.pendingDiary;
+  box.hidden = !pd || !!state.focus && state.focus.phase === "focus";
+  if (box.hidden) return;
+  $("diaryLab").textContent = "刚才专注了 " + pd.min + " 分钟，做了什么？写一句记进" + state.pet.name + "的成长日记（可以不写；写了经验 +10%）";
+}
+function saveDiary(){
+  const pd = state.pendingDiary, inp = $("diaryInput"), text = (inp.value || "").trim().slice(0, 60);
+  if (!pd) return;
+  if (text){
+    const p = state.pet; p.diary = p.diary || [];
+    p.diary.unshift({t:Date.now(), text, min:pd.min, goal:pd.goal, stage:pd.stage});
+    p.diary = p.diary.slice(0, 300);
+    const bonus = Math.max(1, Math.round((pd.gain || 0) * .1));
+    gainExp(bonus); logRewards([], ["写成长日记：经验 +" + bonus]);
+    const kw = kwReact(text);
+    say("记下来了：「" + text + "」。" + (kw || "我会一直记得的。")); sfx.happy();
+    wishEvent("diary");
+  }
+  state.pendingDiary = null; inp.value = "";
+  scheduleSave(); renderDiaryAsk(); renderRpg(); renderTogether();
+}
+$("diaryForm").addEventListener("submit", e => { e.preventDefault(); saveDiary(); });
+$("diarySkip").addEventListener("click", () => { state.pendingDiary = null; scheduleSave(); renderDiaryAsk(); });
+// ---------- 长大时的回顾：这段时间你们一起做了什么 ----------
+function fmtMin(m){ m = Math.round(m || 0); return m >= 60 ? Math.floor(m / 60) + " 小时" + (m % 60 ? " " + (m % 60) + " 分钟" : "") : m + " 分钟"; }
+function showGrowRecap(before, after){
+  const p = state.pet, min = (p.minByStage || {})[before] || 0;
+  const done = (p.doneList || []).filter(x => x.stage === before).map(x => x.title);
+  const notes = (p.diary || []).filter(x => x.stage === before).slice(0, 4);
+  $("grTitle").textContent = p.name + " 长成「" + STAGES[after].name + "」了！";
+  const ul = $("grLines"); ul.textContent = "";
+  ul.appendChild(h("li", {text:"它当「" + STAGES[before].name + "」的这段时间，你专注了 " + fmtMin(min) + "。"}));
+  ul.appendChild(h("li", {text:done.length ? "你做完了：" + done.slice(0, 6).join("、") + (done.length > 6 ? " 等 " + done.length + " 件事" : "") + "。" : "这段时间还没有做完整件事，下一段一起加油。"}));
+  notes.forEach(n => ul.appendChild(h("li", {class:"note", text:"📖 「" + n.text + "」"})));
+  if (!notes.length) ul.appendChild(h("li", {class:"muted", text:"专注结束时写一句成长日记，长大时就能在这里翻到。"}));
+  $("growOverlay").hidden = false;
+}
+$("grClose").addEventListener("click", () => { $("growOverlay").hidden = true; });
+// ---------- 成长手账：送去龙谷时留下的一页 ----------
+function makeBook(p){
+  const r = rpg(), top = ATTR_ORDER.slice().sort((a, b) => r[b] - r[a])[0];
+  return {min:p.focusMin || 0, pomos:p.pomos || 0, tasks:(p.doneList || []).map(x => x.title).slice(-30), lv:r.lv, top:ATTRS[top].name, topV:r[top],
+    days:Math.max(1, Math.round((Date.now() - p.born) / DAY)), diary:(p.diary || []).length, first:((p.diary || []).slice(-1)[0] || {}).text || "", last:((p.diary || [])[0] || {}).text || "", form:p.form};
+}
+function bookText(b){
+  return "陪你 " + b.days + " 天，一起专注了 " + fmtMin(b.min) + "（" + b.pomos + " 个番茄），做完了 " + b.tasks.length + " 件事。Lv." + b.lv + "，最强的是" + b.top + "（" + b.topV + "）。" +
+    (b.diary ? "日记写了 " + b.diary + " 篇，第一篇是「" + b.first + "」，最后一篇是「" + b.last + "」。" : "");
+}
+// ---------- 记录页：你和小龙 ----------
+function renderTogether(){
+  const box = $("together"); if (!box) return;
+  const p = state.pet, r = rpg(), st = petStage();
+  const total = Object.values(state.days || {}).reduce((a, x) => a + (x.m || 0), 0);
+  const top = ATTR_ORDER.slice().sort((a, b) => r[b] - r[a])[0];
+  box.textContent = "";
+  const col = (title, rows) => h("div", {class:"tg-col"}, [h("b", {text:title})].concat(rows.map(([a, v]) => h("div", {class:"tg-row"}, [h("span", {text:a}), h("em", {text:v})]))));
+  box.appendChild(col("你", [["累计专注", fmtMin(total)], ["完成番茄", (state.stats.pomos || 0) + " 个"], ["做完的事", (state.stats.tasksDone || 0) + " 件"], ["最长一次", fmtMin(state.longest || 0)]]));
+  box.appendChild(col(p.name + "（" + STAGES[st].name + "）", [["陪你专注", fmtMin(p.focusMin || 0)], ["等级", "Lv." + r.lv], ["最强属性", ATTRS[top].name + " " + r[top]], ["一起做完", (p.tasks || 0) + " 件"]]));
+  const ul = $("diaryList"); ul.textContent = "";
+  const ds = (p.diary || []).slice(0, 8);
+  if (!ds.length) ul.appendChild(h("li", {class:"muted", text:"还没有日记。专注结束时写一句「做了什么」，就会记在这里。"}));
+  ds.forEach(x => { const dt = new Date(x.t); ul.appendChild(h("li", null, [h("span", {class:"lt", text:(dt.getMonth() + 1) + "/" + dt.getDate()}), x.text, h("em", {text:" · " + x.min + " 分钟" + (GOALS[x.goal] ? " · " + GOALS[x.goal].name : "")})])); });
+}
+
+/* ================= ① 专注时：屏幕上看得到小龙在干活 =================
+   觅食：草地上的果子一颗颗被吃掉；修炼：对着木桩练功、冒汗；远征：换成地图的风景，背着小包往前走，底下是进度条。 */
+const MAP_SKY = {
+  forest:{bg:"#dff0d0", land:"#5fa36a", off:"rgba(40,70,30,.06)"},
+  ruins: {bg:"#efe6d2", land:"#b9a27e", off:"rgba(80,60,30,.06)"},
+  bazaar:{bg:"#fde7d6", land:"#e7b48a", off:"rgba(120,60,30,.06)"},
+  aurora:{bg:"#d8e6ff", land:"#a9c4e8", off:"rgba(30,50,110,.06)"},
+  nest:  {bg:"#f2d6c6", land:"#9a5a48", off:"rgba(110,40,20,.07)"}
+};
+function rowsAt(bm, x, y, rows, col){ rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const c = r[i]; if (c === ".") continue; bset(bm, x + i, y + j, c === "X" ? col : DECOR_COL[c]); } }); }
+// 远征路上的风景：每张地图一种，跟着时间往后退
+const SCENERY = {
+  forest:[["..g..", ".ggg.", "ggmgg", ".ggg.", "..n..", "..n.."], 14],
+  ruins: [["sss", "s.s", "s.s", "s.s", "s.s", "sss"], 13],
+  bazaar:[["..r..", ".ryr.", "ryryr", "n...n", "n...n"], 15],
+  aurora:[["..l..", ".lwl.", "lwlwl", "..l.."], 12],
+  nest:  [[".dd..", "dddd.", "ddddd"], 11]
+};
+function focusProgress(f){ const left = f.paused ? f.remain : Math.max(0, f.ends - Date.now()); return Math.max(0, Math.min(1, 1 - left / f.dur)); }
+function drawFocusScene(t, st, sp, form, pal){
+  const f = state.focus, goal = f.goal, p = focusProgress(f), now = Date.now();
+  const pose = {eye:"normal", mouth:"closed", wing:0, t, form};
+  let x = 7, flip = true, room = roomColors();
+  if (goal === "adv"){
+    const m = MAPS.find(z => z.id === (f.adv && f.adv.map)) || curMap(), sc = SCENERY[m.id] || SCENERY.forest;
+    room = MAP_SKY[m.id] || room;
+    const off = Math.floor(t / 2);
+    for (let k = 0; k < 3; k++){ const span = 60, x0 = ((k * 20 - off) % span + span) % span - 8; rowsAt(lcd, x0, 26 - sc[0].length, sc[0]); }
+    for (let xx = 0; xx < LCD_W; xx++) if ((xx + off) % 4 === 0) bset(lcd, xx, 26, 19);
+    pose.wing = Math.floor(t / 3) % 2; pose.bob = Math.floor(t / 2) % 2;
+    dressUp(spr, drawSpecies(spr, sp, st, pose), t); blit(lcd, spr, x, 2 - (pose.bob || 0) * 0, flip);
+    rowsAt(lcd, x + 5, 13 + (pose.bob || 0), ["nn", "nn"]);                  // 小背包
+    const fill = Math.round(p * LCD_W);
+    for (let xx = 0; xx < LCD_W; xx++) bset(lcd, xx, 27, xx < fill ? 15 : 19);
+    rowsAt(lcd, LCD_W - 3, 23, ["kr", "k.", "k."]);                          // 终点的小旗
+  } else if (goal === "boss"){
+    const B = BOSSES.find(z => z.id === f.bossId) || curBoss();
+    room = MAP_SKY[B.map] || room;
+    const hit = t % 8 < 2, back = t % 8 >= 4 && t % 8 < 6;
+    pose.eye = "angry"; pose.mouth = hit ? "open" : "closed"; pose.wing = hit ? 1 : 0;
+    dressUp(spr, drawSpecies(spr, sp, st, pose), t); blit(lcd, spr, hit ? 2 : 0, 3, true);
+    drawBoss(lcd, B, back ? 24 : 26, 5, 1, hit && t % 2 === 0);
+    const w = Math.round(bossHp(B) / B.hp * 14);
+    for (let xx = 0; xx < 14; xx++) bset(lcd, 25 + xx, 2, xx < w ? 10 : 19);
+    for (let xx = 0; xx < LCD_W; xx++) bset(lcd, xx, 27, 19);
+  } else if (goal === "train"){
+    drawRoom(lcd, t);
+    const hit = t % 6 < 2;
+    x = hit ? 9 : 6;
+    pose.mouth = hit ? "open" : "closed"; pose.eye = "angry"; pose.wing = hit ? 1 : 0;
+    dressUp(spr, drawSpecies(spr, sp, st, pose), t); blit(lcd, spr, x, 3, true);
+    const px = 33 + (hit ? 1 : 0);
+    for (let y = 13; y < 27; y++){ bset(lcd, px, y, 13); bset(lcd, px + 1, y, 13); bset(lcd, px + 2, y, y % 4 === 0 ? 11 : 13); }
+    for (let y = 16; y < 19; y++) for (let xx = px - 1; xx < px + 4; xx++) bset(lcd, xx, y, 11);
+    if (hit) rowsAt(lcd, px - 4, 9, ["X.X", ".X.", "X.X"], 15);
+    for (let i = 0; i < 2; i++){ const k = (t + i * 5) % 10; bset(lcd, x + 14 + i * 3, 4 - Math.floor(k / 3), 12); }   // 汗珠
+  } else {
+    drawRoom(lcd, t);
+    const fruits = [4, 13, 28, 35], left = 4 - Math.min(4, Math.floor(p * 4 + .0001));
+    fruits.slice(0, left).forEach(fx => rowsAt(lcd, fx, 24, [".g", "rr", "rr"]));
+    const eating = t % 48 < 12;
+    behave(petSim, sp, t); x = petSim.x; flip = petSim.face === 1;
+    if (eating){ pose.eye = "happy"; pose.mouth = t % 2 ? "open" : "closed"; }
+    dressUp(spr, drawSpecies(spr, sp, st, pose), t); blit(lcd, spr, x, 3, flip);
+    if (eating) bicon(lcd, flip ? x + 18 : x + 2, 8, ICON.crumb, 13);
+    else if (t % 40 < 20) rowsAt(lcd, x + 10, 0, [".g.", "rrr", ".r."]);   // 头上想着果子
+  }
+  if (goal !== "boss") bicon(lcd, 0, 0, goal === "adv" ? ["XXX", "X.X", "XXX"] : goal === "train" ? ["X.X", "XXX", "X.X"] : ICON.heart, goal === "adv" ? 15 : goal === "train" ? 14 : 10);
+  paintLCD($("lcd"), lcd, false, pal, room);
+}
+// 专注时偶尔说一句，告诉你它那边进行得怎么样
+const FOCUS_TALK = {
+  food:["找到一颗浆果！", "嚼嚼嚼……", "这片草地的果子好甜。", "吃饱了才有力气长大。"],
+  train:["嘿！哈！", "你在努力，我也在努力！", "再来一组！", "出汗了，但是很爽。"],
+  adv:["前面好像有什么亮晶晶的东西。", "地图上说再往前一点……", "背包越来越沉了，嘿嘿。", "这里的风景你一定喜欢。"]
+};
+let focusTalkAt = 0;
+function focusChatter(){
+  const f = state.focus; if (!f || f.phase !== "focus" || f.paused || petStage() === 0) return;
+  const now = Date.now(); if (!focusTalkAt) focusTalkAt = now;
+  if (now - focusTalkAt < Math.max(90e3, f.dur / 6)) return;
+  focusTalkAt = now; const lines = FOCUS_TALK[f.goal]; if (lines) say(pick(lines));
+}
+
+/* ================= ② 小龙记得你做过的事 + 每天的小心愿 ================= */
+// 认出你写的字里的关键词，做出不同的反应
+const KW = [
+  [/画|绘|插画|设计|上色|草图|分镜|建模|渲染|美术/, ["画好了给我看看！", "我也想被你画进去～", "你画画的时候最帅了。"]],
+  [/写|文章|报告|稿|作文|周报|文案|论文/, ["写字的时候我帮你磨墨！", "写完念给我听听？"]],
+  [/跑|运动|健身|锻炼|游泳|骑车|拉伸|散步|瑜伽/, ["带上我！我也要跑！", "运动完记得喝水哦。"]],
+  [/学|读|背|考|复习|课|单词|练习/, ["学习的你闪闪发光。", "我在旁边安静陪你。"]],
+  [/打扫|洗|收拾|整理|倒垃圾|做饭|家务/, ["整理完的房间，我可以在里面打滚吗？", "家务做完，心情也会变干净。"]],
+  [/邮件|回复|消息|电话|联系|发给/, ["回完就轻松啦！", "这种事拖着最难受，冲！"]],
+  [/代码|程序|bug|开发|脚本/i, ["bug 都会被你打败的！", "我帮你盯着屏幕。"]],
+  [/买|购物|快递|取/, ["顺便给我带点零食？"]]
+];
+function kwReact(text){ const hit = KW.find(([re]) => re.test(text || "")); return hit ? pick(hit[1]) : null; }
+// 想起上次的事：日记或做完的事
+function memoryLine(){
+  const p = state.pet, today = todayKey();
+  const dk = ts => { const d = new Date(ts); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  const d = (p.diary || [])[0];
+  if (d && dk(d.t) !== today && Date.now() - d.t < 3 * DAY) return "上次你说「" + d.text + "」，今天要接着做吗？";
+  const done = (p.doneList || []).slice(-1)[0];
+  if (done && dk(done.at) !== today && Date.now() - done.at < 3 * DAY) return "我还记得你做完了「" + done.title + "」！今天也一起加油。";
+  return null;
+}
+const WISHES = [
+  {id:"food2", need:2, ev:"food", text:() => "今天想吃两顿饱饭（觅食 2 次）"},
+  {id:"train", need:1, ev:"train", arg:() => pick(ATTR_ORDER), text:a => "想和你一起练" + ATTRS[a].name + "（修炼" + ATTRS[a].name + " 1 次）"},
+  {id:"adv", need:1, ev:"adv", arg:() => pick(MAPS.filter(mapOpen)).id, text:a => "想去" + (MAPS.find(m => m.id === a) || MAPS[0]).name + "看看（远征成功 1 次）"},
+  {id:"task", need:1, ev:"task", text:() => "想看你做完一件事（专注过的）"},
+  {id:"diary", need:2, ev:"diary", text:() => "想听你说说今天做了什么（写 2 篇日记）"},
+  {id:"pomo3", need:3, ev:"pomo", text:() => "想陪你专注 3 个番茄"},
+  {id:"long", need:1, ev:"long", text:() => "想看你一口气专注 45 分钟"}
+];
+const EGG_WISH = {id:"egg", need:2, ev:"pomo", text:() => "蛋里的小家伙想听你专注 2 次（番茄）"};
+function wish(){
+  const today = todayKey();
+  if (!state.wish || state.wish.date !== today){
+    const egg = petStage() === 0, w = egg ? EGG_WISH : WISHES[Math.floor(Math.random() * WISHES.length)];
+    const arg = w.arg ? w.arg() : null;
+    state.wish = {date:today, id:w.id, arg, text:w.text(arg), need:w.need, n:0, done:false};
+  }
+  return state.wish;
+}
+function wishEvent(ev, arg){
+  const w = wish(), def = WISHES.concat([EGG_WISH]).find(x => x.id === w.id);
+  if (!def || w.done || def.ev !== ev || (w.arg && arg !== w.arg)) return;
+  w.n++;
+  if (w.n >= w.need){
+    w.done = true;
+    state.coins = (state.coins || 0) + 8; addSat(2); state.pettedAt = Date.now();
+    logRewards([], ["小心愿达成：龙鳞币 +8，饱食 +2"]);
+    setTimeout(() => { sfx.prize(); say("心愿实现了！谢谢你～（龙鳞币 +8，饱食 +2）"); renderShop(); renderMeters(); }, 3400);
+  }
+  scheduleSave(); renderWish();
+}
+function renderWish(){
+  const el = $("wishBar"); if (!el) return;
+  if (state.needEgg){ el.hidden = true; return; }
+  const w = wish(); el.hidden = false; el.textContent = "";
+  el.classList.toggle("done", !!w.done);
+  el.appendChild(h("span", {class:"wl", text:"💭 " + state.pet.name + "今天的小心愿"}));
+  el.appendChild(h("span", {class:"wt", text:w.text}));
+  el.appendChild(h("b", {text:w.done ? "✓ 实现了" : w.n + "/" + w.need}));
+}
+
+/* ================= ③ 明信片相册 + 连续剧故事 ================= */
+// 每张明信片：哪张地图、名字、一句话、怎么画（40×28 的点阵）
+const CARDS = [
+  {id:"firefly", map:"forest", name:"萤火虫之夜", desc:"森林的夜里，萤火虫像会飞的星星。", sky:{bg:"#2d3a4f", land:"#1f3d2a"}, draw:(b, t) => { for (let i = 0; i < 9; i++){ if ((i + Math.floor(t / 3)) % 3) bset(b, (i * 11 + 3) % 38 + 1, (i * 7 + 2) % 18 + 2, 15); } [[4, 15], [30, 13]].forEach(([x, y]) => rowsAt(b, x, y, ["..m..", ".mmm.", "mmmmm", ".mmm.", "mmmmm", "..n..", "..n.."])); }},
+  {id:"mushroom", map:"forest", name:"会眨眼的蘑菇", desc:"一朵红蘑菇对着小龙眨了眨眼。", draw:(b, t) => rowsAt(b, 14, 10, ["...rrrr...", ".rrwrrwrr.", "rrrrrrrrrr", "rwrrrrrrwr", "..wwwwww..", "..wkwwkw..", "..ww" + (t % 20 < 2 ? "kk" : "ww") + "ww..", "..wwwwww..", "...wwww..."])},
+  {id:"stump", map:"forest", name:"老树的年轮", desc:"数了半天，这棵树比龙谷还老。", draw:b => { rowsAt(b, 12, 13, ["..nnnnnnnnnn..", ".nyyyyyyyyyyn.", "nyynnnnnnnnyyn", "nynyyyyyyyynyn", "nynynnnnnnynyn", "nynynyyyynynyn", "nynynnnnnnynyn", "nynyyyyyyyynyn", "nyynnnnnnnnyyn", ".nnnnnnnnnnnn."]); }},
+  {id:"statue", map:"ruins", name:"沉睡的石像", desc:"巨大的石头脸，好像在做一个很长的梦。", draw:b => rowsAt(b, 13, 5, ["...ssssss...", "..ssssssss..", ".ssssssssss.", ".sskkssskks.", ".ssssssssss.", ".sssssdssss.", ".ssssssssss.", "..sskkkkss..", "..ssssssss..", "...ssssss...", "..gssssssg..", ".ggssssssgg."])},
+  {id:"runestone", map:"ruins", name:"发光的石板", desc:"石板上的字在暗处会发出青色的光。", sky:{bg:"#3b3550", land:"#2a2540"}, draw:(b, t) => { rowsAt(b, 13, 6, ["ssssssssssss", "s..........s", "s.cc.c..cc.s", "s..........s", "s.c..cc.c..s", "s..........s", "s.cc..c.ccss", "s..........s", "s.c.cc..c..s", "s..........s", "ssssssssssss"]); if (t % 10 < 5) bset(b, 19, 5, 22); }},
+  {id:"arch", map:"ruins", name:"藤蔓拱门", desc:"拱门后面，是没有人走过的路。", draw:b => rowsAt(b, 11, 4, ["...ssssssssss...", "..ssgsssssgsss..", ".ssg........gss.", ".sg..........gs.", ".sg..........ss.", "ss............ss", "sg............gs", "ss............ss", "sg............ss", "ss............gs", "ss............ss", "sg............ss", "ss............ss", "ss............gs", "ss............ss"])},
+  {id:"fireworks", map:"bazaar", name:"集市烟花", desc:"一年一次的灯会，天上开满了花。", sky:{bg:"#26244a", land:"#3a2b3a"}, draw:(b, t) => { [[10, 7, 10], [27, 5, 15], [20, 11, 21]].forEach(([cx, cy, c], i) => { const r = (Math.floor(t / 2) + i * 2) % 6 + 1; for (let a = 0; a < 8; a++) bset(b, cx + Math.round(Math.cos(a * Math.PI / 4) * r), cy + Math.round(Math.sin(a * Math.PI / 4) * r * .7), c); }); }},
+  {id:"candy", map:"bazaar", name:"糖画小摊", desc:"老爷爷用糖浆画了一条小龙送给它。", draw:b => rowsAt(b, 13, 5, ["....aaa.....", "...a...a....", "..a.a...a...", "..a.....a.aa", "...aaaa..a.a", ".......a.aa.", "..aaaaa.a...", ".a.....a....", "..aaaaa.....", "......n.....", "......n.....", "......n.....", "......n....."])},
+  {id:"chime", map:"bazaar", name:"风铃小店", desc:"风一吹，整条街都在唱歌。", draw:(b, t) => { for (let x = 4; x < 36; x++) bset(b, x, 4, 13); [6, 12, 18, 24, 30].forEach((x, i) => { const sw = (Math.floor(t / 3) + i) % 2; bset(b, x, 5, 11); bset(b, x, 6, 11); rowsAt(b, x - 1 + sw, 7, [".y.", "yyy", "yyy", "..r"]); }); }},
+  {id:"aurora", map:"aurora", name:"极光之舞", desc:"天空在跳舞，颜色一直在换。", sky:{bg:"#1d2445", land:"#c4d6ea"}, draw:(b, t) => { const cols = [20, 22, 23, 21]; for (let x = 0; x < LCD_W; x++) for (let k = 0; k < 3; k++){ const y = Math.round(6 + k * 3 + 2 * Math.sin((x + t * .5 + k * 7) / 5)); bset(b, x, y, cols[(k + Math.floor(t / 8)) % 4]); } }},
+  {id:"icelake", map:"aurora", name:"冰湖的倒影", desc:"湖面像镜子，月亮掉进了湖里。", sky:{bg:"#2a3463", land:"#8fb3e0"}, draw:b => { rowsAt(b, 18, 3, [".ww.", "wwww", "wwww", ".ww."]); for (let x = 2; x < 38; x++) bset(b, x, 16, 26); rowsAt(b, 18, 19, [".ll.", "llll", ".ll."]); }},
+  {id:"footprint", map:"aurora", name:"雪地里的脚印", desc:"一串小小的脚印，通向看不见的地方。", draw:b => { for (let i = 0; i < 7; i++) rowsAt(b, 3 + i * 5, 24 - i * 2, ["ll", "l."]); }},
+  {id:"oldone", map:"nest", name:"沉睡的古龙", desc:"一只比山还大的龙，睡得正香。", sky:{bg:"#3a2430", land:"#5a2a2a"}, draw:(b, t) => { rowsAt(b, 4, 10, ["............dddddd............", "........dddddddddddd..........", ".....ddddddddddddddddd........", "...ddddddddddddddddddddddd....", ".dddddddddddddddddddddddddddd.", "dddd" + (t % 30 < 2 ? "dd" : "kd") + "dddddddddddddddddddddd"]); if (t % 12 < 6) rowsAt(b, 2, 9, ["X"], 16); }},
+  {id:"lavafall", map:"nest", name:"熔岩瀑布", desc:"热浪扑面而来，但真的很壮观。", draw:(b, t) => { for (let y = 2; y < 26; y++) for (let x = 17; x < 23; x++) bset(b, x, y, (x + y + Math.floor(t / 2)) % 3 ? 14 : 15); for (let x = 12; x < 28; x++) bset(b, x, 26, 17); }},
+  {id:"fossil", map:"nest", name:"龙蛋化石", desc:"一颗很老很老的龙蛋，里面好像还有心跳。", draw:(b, t) => rowsAt(b, 15, 6, ["...ssss...", "..ssssss..", ".ssnssnss.", ".ssssssss.", "ssnsssssns", "ssssnsssss", "sssssssnss", ".snssssss.", ".ssssssss.", "..ssssss..", "...ssss..."].map((r, i) => i === 5 && t % 16 < 3 ? r.replace("n", "r") : r))},
+  {id:"starlake", map:"aurora", secret:true, name:"星落湖", desc:"传说中星星落下来的湖。你们一起找到了它。", sky:{bg:"#141a3a", land:"#2b3d7a"}, draw:(b, t) => {
+    const stars = [];
+    for (let i = 0; i < 26; i++) stars.push([(i * 17 + 5) % 40, (i * 7 + 3) % 13, i]);
+    stars.forEach(([x, y, i]) => { if ((i + Math.floor(t / 4)) % 5) bset(b, x, y, i % 4 ? 16 : 15); });
+    rowsAt(b, 30, 1, [".www", "ww..", "ww..", ".www"]);
+    for (let x = 0; x < 40; x++){ const top = 14 + Math.round(1.6 * Math.sin(x / 3.5) + Math.sin(x / 1.7)); for (let y = top; y < 18; y++) bset(b, x, y, 23); }
+    for (let x = 0; x < 40; x++) bset(b, x, 18, 22);
+    stars.forEach(([x, y, i]) => { const ry = 36 - y; if (ry > 18 && ry < 28 && (i + Math.floor(t / 4)) % 3) bset(b, x + ((ry + Math.floor(t / 3)) % 2), ry, 26); });
+    rowsAt(b, 30, 23, [".lll", "ll..", ".lll"]);
+  }}
+];
+function cardCanvas(card, t, scale){
+  const bm = BM(LCD_W, LCD_H), m = MAP_SKY[card.map] || MAP_SKY.forest;
+  card.draw(bm, t || 0);
+  const c = h("canvas", {width:String(LCD_W * (scale || 4)), height:String(LCD_H * (scale || 4)), class:"pix"});
+  paintLCD(c, bm, false, PAL.shadow, Object.assign({off:"rgba(0,0,0,.05)"}, m, card.sky || {}));
+  return c;
+}
+function cards(){ const a = adv(); a.cards = a.cards && typeof a.cards === "object" ? a.cards : {}; return a.cards; }
+// 远征成功时：有机会带回一张这张地图还没有的明信片
+function maybeCard(m, tier){
+  const own = cards(), pool = CARDS.filter(c => c.map === m.id && !c.secret && !own[c.id]);
+  if (!pool.length || Math.random() > .3 + tier * .1) return null;
+  const c = pick(pool); own[c.id] = Date.now(); return c;
+}
+// 连续剧：《半张地图》，每章至少隔一天，在不同的地图上找到下一段
+const STORY = [
+  {map:"ruins", chance:.5, text:"在遗迹的书架缝里，发现了半张旧地图。上面画着一个星星形状的湖……", hint:"去古代遗迹远征，也许会发现什么……"},
+  {map:"forest", chance:.6, text:"森林里一棵老树的树洞里，塞着地图的另一角！两半拼起来，路线清楚多了。", hint:"地图缺了一角，边上画着几棵树……（第二天以后去苔藓森林）"},
+  {map:"aurora", chance:.7, text:"极光照在拼好的地图上，湖的位置亮了起来——它叫『星落湖』，就藏在极光山谷的深处。", hint:"地图上的湖好像在会变色的天空下面……（第二天以后去极光山谷）"},
+  {map:"aurora", tier:1, chance:1, text:"终于找到了星落湖。湖面倒映着满天的星星，小龙在湖边坐了很久。", hint:"星落湖在极光山谷的「深处」，实力够了再去。（第二天以后）"}
+];
+function story(){ const a = adv(); a.story = a.story && typeof a.story === "object" ? a.story : {step:0, last:"", log:[]}; return a.story; }
+function maybeStory(m, tier){
+  const s = story(); if (s.step >= STORY.length) return null;
+  const ch = STORY[s.step];
+  if (ch.map !== m.id || tier < (ch.tier || 0)) return null;
+  if (s.step > 0 && s.last === todayKey()) return null;
+  if (Math.random() > ch.chance) return null;
+  s.step++; s.last = todayKey(); s.log.push(ch.text);
+  const out = {text:ch.text};
+  if (s.step === STORY.length){
+    const c = CARDS.find(x => x.id === "starlake"); cards()[c.id] = Date.now();
+    const tr = rollTreasure(2, 3); giveTreasure(tr); state.coins = (state.coins || 0) + 30;
+    out.reward = "明信片「星落湖」、传说宝物「" + tr.name + "」、龙鳞币 +30";
+  }
+  return out;
+}
+function renderAlbum(){
+  const box = $("advAlbum"); if (!box) return;
+  const own = cards(); box.textContent = "";
+  $("albumCount").textContent = Object.keys(own).length + " / " + CARDS.length;
+  CARDS.forEach(c => {
+    const got = own[c.id], m = MAPS.find(x => x.id === c.map);
+    box.appendChild(h("button", {type:"button", class:"card" + (got ? "" : " locked"), onclick:() => { if (got) openCard(c); }},
+      got ? [cardCanvas(c, tickN, 3), h("b", {text:c.name}), h("span", {text:m.name})] : [h("i", {text:c.secret ? "★" : "?"}), h("b", {text:c.secret ? "？？？" : "？？？"}), h("span", {text:c.secret ? "藏在某个故事的结尾" : m.name})]));
+  });
+  const s = story(), sb = $("advStory"); sb.textContent = "";
+  sb.appendChild(h("b", {text:"📜 半张地图" + (s.step ? "（第 " + Math.min(s.step, STORY.length) + " 章 / " + STORY.length + "）" : "")}));
+  s.log.forEach(x => sb.appendChild(h("p", {text:x})));
+  sb.appendChild(h("p", {class:"tip", text:s.step >= STORY.length ? "故事讲完了。也许以后还会有新的故事……" : "线索：" + STORY[s.step].hint}));
+}
+let cardOpen = null;
+function openCard(c){
+  cardOpen = c;
+  $("cdTitle").textContent = "📮 " + c.name;
+  const wrap = $("cdArt"); wrap.textContent = ""; wrap.appendChild(cardCanvas(c, tickN, 10));
+  $("cdDesc").textContent = c.desc + "　——寄自" + (MAPS.find(x => x.id === c.map) || {}).name;
+  $("cardOverlay").hidden = false;
+}
+$("cdClose").addEventListener("click", () => { $("cardOverlay").hidden = true; cardOpen = null; });
+// 明信片会动：打开着的时候每帧重画
+setInterval(() => { if (cardOpen && !$("cardOverlay").hidden){ const w = $("cdArt"); w.textContent = ""; w.appendChild(cardCanvas(cardOpen, tickN, 10)); } }, 250);
+
+/* ================= ⚔ 讨伐：回合制 Boss 战（只能靠专注推进） =================
+   选「讨伐」目标去专注：每专注 5 分钟打一回合（每回合你和 Boss 各出手两次）。
+   Boss 的血量会一直记着，可以分好几次专注慢慢打。专注到一半放弃，Boss 会趁机回血。
+   小龙的战斗数值来自等级、属性和装备：
+     攻击 = 体力 + 等级 + 武器；防御 = 智慧 + 等级 + 护甲；生命 = 魅力 + 等级 + 装备；暴击 = 灵感 + 饰品 */
+const RARE = {1:{name:"普通", col:"#c9d1d9"}, 2:{name:"精良", col:"#7bd96b"}, 3:{name:"稀有", col:"#5aa9ff"}, 4:{name:"史诗", col:"#c27dff"}, 5:{name:"传说", col:"#ffb347"}};
+const BOSSES = [
+  {id:"thorn",  map:"forest", name:"荆棘树魔", lv:3,  hp:400,  atk:18, def:5,  sp:"荆棘缠绕", spText:"藤蔓缠住了小龙，下一击打空了！", drop:"thornwhip",
+   rows:["..g...m...g.", ".mgg.mgg.mg.", "gmggggggggm.", ".ggkggggkgg.", ".gggggggggg.", "..gnkkkkng..", "...nnnnnn...", "..nn.nn.nn..", ".n...nn...n."]},
+  {id:"golem",  map:"ruins",  name:"石像守卫", lv:6,  hp:900,  atk:30, def:20, sp:"岩石加固", spText:"石像的身体变得更硬了！（防御翻倍两回合）", drop:"golemplate",
+   rows:["...ssssss...", "..ssssssss..", "..scsssscs..", "..ssssssss..", ".ssskkkksss.", "sssssssssss.", "ss.ssssss.ss", "ss.ssssss.ss", "...ss..ss...", "..sss..sss.."]},
+  {id:"ratking",map:"bazaar", name:"贪吃鼠王", lv:8,  hp:1300, atk:40, def:15, sp:"偷吃零食", spText:"鼠王偷吃了小龙的零食！（饱食 −1，鼠王回血）", drop:"ratcrown",
+   rows:["...y.y.y....", "...yyyyy....", "..sssssss...", ".sskssksss..", "psssssssssp.", ".ssssrsss...", "..sswwss..ss", "...ssssssss.", "...s.s..s..."]},
+  {id:"icegiant",map:"aurora",name:"冰晶巨像", lv:11, hp:2000, atk:55, def:30, sp:"冰封", spText:"小龙被冻住了，这回合动不了！", drop:"icefang",
+   rows:["..l..l..l...", ".lcl.lcl.l..", "lwwwwwwwwl..", "lwkwwwwkwl..", "lwwwwwwwwl..", ".lwwccwwl...", "llwwwwwwll..", "l.lwwwwl.l..", "..ll..ll....", ".lll..lll..."]},
+  {id:"lava",   map:"nest",   name:"熔岩古龙·残影", lv:14, hp:3200, atk:75, def:40, sp:"熔岩吐息", spText:"一口熔岩喷了过来！", drop:"lavamail",
+   rows:["dd......dd..", ".ddd..ddd...", "..dddddd....", ".ddoddoddd..", "dddddddddddo", ".dddyyyddd.o", "..ddddddd..o", "..dd.ddd....", ".dd...dd...."]},
+  {id:"demon",  map:"nest",   name:"拖延魔王", lv:18, hp:5000, atk:90, def:45, sp:"再玩五分钟", spText:"魔王打了个哈欠：「再玩五分钟嘛……」它回了一大口血！", drop:"focusheart", final:true,
+   rows:["v........v..", "vv......vv..", ".vvvvvvvv...", "vvvvvvvvvv..", "vvwkvvwkvv..", "vvvvvvvvvv..", "vvvpppppvv..", ".vvvvvvvv...", "..vv..vv....", ".vvv..vvv..."]}
+];
+function bossState(){ const b = state.boss = state.boss && typeof state.boss === "object" ? state.boss : {}; b.hp = b.hp || {}; b.beaten = b.beaten || {}; return b; }
+function bossOpen(i){ return i === 0 || (bossState().beaten[BOSSES[i - 1].id] || 0) > 0; }
+function bossHp(B){ const b = bossState(); return b.hp[B.id] == null ? B.hp : b.hp[B.id]; }
+function curBoss(){ const b = bossState(); let i = BOSSES.findIndex(x => x.id === b.target); if (i < 0 || !bossOpen(i)) i = Math.max(0, BOSSES.map((_, k) => bossOpen(k)).lastIndexOf(true)); return BOSSES[i]; }
+function plusOf(g){ return Math.max(0, Math.min(5, (adv().plus || {})[g.id] || 0)); }
+function gStat(g, k){ return Math.round((g[k] || 0) * (1 + .15 * plusOf(g))); }
+// 小龙现在的战斗数值（详细来源也一起给出来，方便在面板上显示）
+function combat(){
+  const r = rpg(), g = gearOn(), sum = k => g.reduce((n, x) => n + gStat(x, k), 0);
+  const atkM = (resonance() ? 1.15 : 1) * (setOn("ancient", 2) ? 1.15 : 1);
+  return {
+    atk:Math.round((10 + r.lv * 3 + r.str * .12 + sum("atk")) * atkM),
+    def:Math.round((4 + r.lv + r.wis * .06 + sum("def")) * (setOn("king", 2) ? 1.2 : 1)),
+    hp:Math.round((80 + r.lv * 12 + r.cha * .15 + sum("hp")) * (setOn("forest", 2) ? 1.15 : 1)),
+    crit:Math.min(60, Math.round(5 + r.ins * .03 + sum("crit") + (setOn("scholar", 2) ? 8 : 0)))
+  };
+}
+function power(){ const c = combat(); return Math.round(c.atk * 3 + c.def * 2 + c.hp * .5 + c.crit * 4); }
+const BREATH_NAME = {shadow:"暗影吐息", flame:"烈焰吐息", moss:"藤蔓缠击", frost:"冰雾吐息", storm:"雷霆一击", tide:"巨浪冲击", plume:"羽刃风暴", cloud:"爱心泡泡", bone:"鬼火", rock:"岩锤重击", star:"星辉流光"};
+// 打一场：返回整场的回合记录（回放动画用）
+function fightBoss(B, rounds, hungry){
+  const me = combat(), log = [], bEl = BOSS_ELEM[B.id], aEl = atkElem(), dEl = petElem();
+  const outM = elemMult(aEl, bEl), inM = elemMult(bEl, dEl);
+  const critX = setOn("scholar", 3) ? 2.2 : 1.8, breathP = .18 + (setOn("aurora", 2) ? .12 : 0), pierce = setOn("aurora", 3);
+  const noCtrl = setOn("king", 3), regen = setOn("forest", 3), rage = setOn("ancient", 3), noSteal = setOn("bazaar", 3);
+  let myHp = me.hp, bHp = bossHp(B), miss = 0, stun = 0, guard = 0, ate = 0, mad = bHp <= B.hp / 2;
+  const startHp = bHp;
+  const hit = (a, d) => Math.max(Math.round(a * .2), Math.round(a - d)) * (.9 + Math.random() * .2);
+  const tagOut = outM > 1 ? "（效果拔群！）" : outM < 1 ? "（效果不太好……）" : "";
+  for (let r = 1; r <= rounds && myHp > 0 && bHp > 0; r++){
+    if (regen && myHp < me.hp){ const hv = Math.round(me.hp * .04); myHp = Math.min(me.hp, myHp + hv); log.push({who:"me", kind:"heal", text:"森林的呼吸：回复 " + hv + " 生命", my:myHp, boss:bHp}); }
+    for (let k = 0; k < 2 && myHp > 0 && bHp > 0; k++){
+      // 小龙出手
+      if (stun){ stun--; log.push({who:"me", kind:"stun", text:"被冻住了，动不了……", my:myHp, boss:bHp}); }
+      else if (miss){ miss--; log.push({who:"me", kind:"miss", text:"攻击被荆棘挡住，打空了！", my:myHp, boss:bHp}); }
+      else {
+        const crit = Math.random() * 100 < me.crit, breath = Math.random() < breathP;
+        let atk = me.atk * (hungry ? .5 : 1) * (rage && myHp < me.hp * .3 ? 1.5 : 1);
+        const def = breath && pierce ? 0 : B.def * (guard ? 2 : 1);
+        let dmg = hit(atk * (breath ? 1.8 : 1) * outM, def) * (crit ? critX : 1);   // 先乘克制再扣防御：选对属性才真的划算
+        dmg = Math.round(dmg); bHp = Math.max(0, bHp - dmg);
+        log.push({who:"me", kind:breath ? "breath" : crit ? "crit" : "hit", dmg, text:(breath ? "「" + (BREATH_NAME[state.pet.species] || "龙之吐息") + "」！" : crit ? "暴击！" : "攻击！") + "造成 " + dmg + " 伤害" + tagOut, my:myHp, boss:bHp});
+      }
+      if (guard) guard--;
+      if (bHp <= 0) break;
+      if (!mad && bHp <= B.hp / 2){ mad = true; log.push({who:"boss", kind:"special", dmg:0, text:B.name + "被打疼了，狂暴起来！（攻击 +30%）", my:myHp, boss:bHp}); }
+      const bAtk = B.atk * (mad ? 1.3 : 1);
+      // Boss 出手：每 3 回合放一次绝招
+      if (k === 1 && r % 3 === 0){
+        let text = B.spText, dmg = 0;
+        if (B.id === "thorn"){ if (noCtrl) text = "藤蔓缠过来，被王者威严吓退了！"; else miss = 1; }
+        if (B.id === "golem") guard = 4;
+        if (B.id === "ratking"){ if (noSteal) text = "鼠王想偷零食，被讨价还价的小龙护住了！"; else { ate++; const heal = Math.round(B.hp * .05); bHp = Math.min(B.hp, bHp + heal); } }
+        if (B.id === "icegiant"){ if (noCtrl) text = "冰封被王者威严挡开了！"; else stun = 1; }
+        if (B.id === "lava"){ dmg = Math.round((bAtk * 2.5 - me.def * .5) * inM); myHp = Math.max(0, myHp - dmg); text += "（" + dmg + " 伤害）"; }
+        if (B.id === "demon"){ const lazy = (daily().gaveUp || 0) > 0, heal = Math.round(B.hp * (lazy ? .16 : .08)); bHp = Math.min(B.hp, bHp + heal); if (lazy) text += "（今天放弃过番茄，它恢复得更多了！）"; }
+        log.push({who:"boss", kind:"special", dmg, text:"【" + B.sp + "】" + text, my:myHp, boss:bHp});
+      } else {
+        const dmg = Math.round(hit(bAtk * inM, me.def));
+        myHp = Math.max(0, myHp - dmg);
+        log.push({who:"boss", kind:"hit", dmg, text:B.name + "反击，造成 " + dmg + " 伤害" + (inM > 1 ? "（被克制了！）" : inM < 1 ? "（抵抗住了）" : ""), my:myHp, boss:bHp});
+      }
+    }
+  }
+  return {log, myMax:me.hp, myHp, bMax:B.hp, bStart:startHp, bHp, win:bHp <= 0, ko:myHp <= 0, ate, outM, inM, aEl, dEl, bEl};
+}
+// 专注结束时结算讨伐
+function resolveBoss(f, min, hungry){
+  if (!f.bossId) return null;
+  const B = BOSSES.find(x => x.id === f.bossId); if (!B) return null;
+  const rounds = Math.floor(min / 5); if (!rounds) return null;
+  const bs = bossState(), res = fightBoss(B, rounds, hungry);
+  bs.hp[B.id] = res.bHp;
+  if (res.ate) addSat(-res.ate);
+  const rep = {boss:B.id, name:state.pet.name, sp:state.pet.species, ...res, rewards:[]};
+  if (res.win){
+    const first = !(bs.beaten[B.id] > 0), idx = BOSSES.indexOf(B), a = adv(), m = MAPS.find(x => x.id === B.map);
+    bs.beaten[B.id] = (bs.beaten[B.id] || 0) + 1; bs.hp[B.id] = B.hp;
+    const coins = Math.round((40 + idx * 30) * (first ? 1 : .5) * (setOn("bazaar", 3) ? 1.5 : 1)), soul = first ? 2 + idx : 1 + Math.floor(idx / 2);
+    state.coins = (state.coins || 0) + coins; a.mats.soul = (a.mats.soul || 0) + soul;
+    m.mats.forEach(id => { a.mats[id] = (a.mats[id] || 0) + 2; });
+    rep.rewards.push("龙鳞币 +" + coins, "龙魂石 +" + soul, m.mats.map(id => MATS[id].name + " +2").join("、"));
+    if (first){
+      const g = GEAR.find(x => x.id === B.drop); a.owned[g.id] = true; queueReveal({kind:"gear", g, why:"讨伐战利品！"});
+      rep.rewards.push(RARE[g.rare].name + "装备「" + g.name + "」");
+      const tr = rollTreasure(1, idx >= 3 ? 3 : 2); giveTreasure(tr); rep.rewards.push("宝物「" + tr.name + "」");
+      if (B.final) rep.rewards.push("称号「战胜拖延的龙」");
+    }
+    state.stats.bossKills = (state.stats.bossKills || 0) + 1;
+    logRewards([], ["讨伐成功：" + B.name + "！" + rep.rewards.join("，")]);
+  } else logRewards([], ["讨伐" + B.name + "：打掉 " + (res.bStart - res.bHp) + " 血，还剩 " + res.bHp + "/" + B.hp + (res.ko ? "（小龙体力耗尽，撤退了）" : "")]);
+  bs.last = rep;
+  return rep;
+}
+// 中途放弃：Boss 趁机回血
+function bossHealsOnGiveUp(f){
+  if (!f || !f.bossId) return;
+  const B = BOSSES.find(x => x.id === f.bossId), bs = bossState(); if (!B) return;
+  bs.hp[B.id] = Math.min(B.hp, bossHp(B) + Math.round(B.hp * .1));
+}
+function upgradeCost(g){ const p = plusOf(g); return {coins:10 * (p + 1) * g.rare, soul:p + 1}; }
+function upgrade(g){
+  const a = adv(), c = upgradeCost(g); if (plusOf(g) >= 5) return;
+  if ((state.coins || 0) < c.coins || (a.mats.soul || 0) < c.soul){ say("强化需要龙鳞币 " + c.coins + " 和龙魂石 " + c.soul + "。讨伐 Boss 能拿到龙魂石。"); return; }
+  state.coins -= c.coins; a.mats.soul -= c.soul;
+  a.plus = a.plus || {}; a.plus[g.id] = plusOf(g) + 1;
+  sfx.up(); say("「" + g.name + "」强化到 +" + a.plus[g.id] + " 了！");
+  scheduleSave(); renderAdv(); renderShop();
+}
+function gearStatText(g){
+  const p = plusOf(g), parts = [["atk", "攻击"], ["def", "防御"], ["hp", "生命"], ["crit", "暴击"]].filter(([k]) => g[k]).map(([k, n]) => n + " +" + gStat(g, k) + (k === "crit" ? "%" : ""));
+  return parts.concat(bonusText(g) ? [bonusText(g)] : []).join("，");
+}
+// 在点阵上画 Boss（放大 s 倍）
+function drawBoss(bm, B, x, y, s, flash){
+  B.rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const c = r[i]; if (c === ".") continue; for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++) bset(bm, x + i * s + dx, y + j * s + dy, flash ? 16 : DECOR_COL[c]); } });
+}
+// ---------- 冒险页：讨伐面板 ----------
+let bossConfirm = null;
+function renderBoss(){
+  const box = $("bossList"); if (!box) return;
+  const bs = bossState(), c = combat(), cur = curBoss();
+  $("bossPower").textContent = "战力 " + power();
+  const st = $("bossStats"); st.textContent = "";
+  [["攻击", c.atk, "体力、等级、武器"], ["防御", c.def, "智慧、等级、护甲"], ["生命", c.hp, "魅力、等级、装备"], ["暴击", c.crit + "%", "灵感、饰品"]].forEach(([n, v, from]) =>
+    st.appendChild(h("div", {class:"cs"}, [h("b", {text:String(v)}), h("span", {text:n}), h("em", {text:from})])));
+  const be = $("bossElem"); be.textContent = "";
+  const w = weapon();
+  be.appendChild(h("div", {class:"el-row"}, [h("span", {class:"lab", text:"出手属性"}), h("b", {text:elTag(atkElem())}), h("em", {text:w && w.el ? "来自武器「" + w.name + "」" : "没拿带属性的武器，用龙种自己的属性"})]));
+  be.appendChild(h("div", {class:"el-row"}, [h("span", {class:"lab", text:"挨打属性"}), h("b", {text:elTag(petElem())}), h("em", {text:"来自龙种「" + SPECIES[state.pet.species].name + "」"})]));
+  if (resonance()) be.appendChild(h("div", {class:"el-row on"}, [h("span", {class:"lab", text:"共鸣"}), h("b", {text:"✓"}), h("em", {text:"武器和龙种同属性：攻击 +15%"})]));
+  const sets = activeSets();
+  be.appendChild(h("div", {class:"el-row"}, [h("span", {class:"lab", text:"套装"}), h("b", {text:sets.length ? sets.map(x => x.s.name + " " + x.n + "/3").join("、") : "无"}),
+    h("em", {text:sets.length ? sets.map(x => x.s.two + (x.n >= 3 ? "；" + x.s.three : "")).join("；") : "同一套凑齐 2 件、3 件有额外效果，在工坊的装备卡上能看到"})]));
+  be.appendChild(h("p", {class:"tip", text:"克制关系：🔥火 → 🌿木 → 🪨土 → ⚡雷 → 💧水 → 🔥火，🌙暗 ↔ ✨光 互相克制。打中被你克制的属性伤害 ×1.5，反过来 ×0.7。"}));
+  box.textContent = "";
+  BOSSES.forEach((B, i) => {
+    const open = bossOpen(i), hp = bossHp(B), sel = cur.id === B.id, won = bs.beaten[B.id] || 0;
+    const bEl = BOSS_ELEM[B.id], om = elemMult(atkElem(), bEl), im = elemMult(bEl, petElem());
+    const cv = h("canvas", {width:"120", height:"90", class:"pix"});
+    const bm = BM(16, 12); if (open) drawBoss(bm, B, 2, 1, 1, false);
+    paintLCD(cv, bm, false, PAL.shadow, Object.assign({off:"rgba(0,0,0,.05)"}, MAP_SKY[B.map]));
+    if (!open) cv.style.filter = "brightness(0) opacity(.45)";
+    const bar = h("span", {class:"hpbar"}, [h("i")]); bar.firstChild.style.width = (hp / B.hp * 100) + "%";
+    box.appendChild(h("div", {class:"boss-card" + (sel ? " on" : "") + (open ? "" : " locked")}, [
+      cv,
+      h("div", {class:"bc-body"}, [
+        h("b", {text:open ? B.name + " " + elTag(bEl) : "？？？"}),
+        open ? h("span", {class:"meta", text:"弱点：" + weakTo(bEl).map(elTag).join("、")}) : null,
+        open ? h("span", {class:"meta mu " + (om > 1 ? "good" : om < 1 ? "bad" : ""), text:"你打它：" + matchWord(om) + "　它打你：" + matchWord(im)}) : null,
+        h("span", {class:"meta", text:open ? "推荐 Lv." + B.lv + " · 攻 " + B.atk + " 防 " + B.def + " · 绝招「" + B.sp + "」" : "打败上一个 Boss 后出现"}),
+        open ? bar : null,
+        open ? h("span", {class:"meta", text:"血量 " + hp + " / " + B.hp + (won ? "　已讨伐 " + won + " 次" : "")}) : null,
+        open ? h("span", {class:"meta drop", text:"首次掉落：" + (() => { const g = GEAR.find(x => x.id === B.drop); return RARE[g.rare].name + "「" + g.name + "」"; })()}) : null,
+        open ? h("button", {type:"button", class:"btn sm" + (sel ? "" : " soft"), text:sel ? "当前目标" : "设为目标", disabled:sel, onclick:() => { bs.target = B.id; scheduleSave(); renderBoss(); renderFocus(); }}) : null
+      ])
+    ]));
+  });
+  const lb = $("bossLast"); lb.textContent = "";
+  if (bs.last){ const B = BOSSES.find(x => x.id === bs.last.boss); lb.appendChild(h("button", {class:"btn sm soft", type:"button", text:"回放上一场：" + B.name + (bs.last.win ? "（胜利）" : ""), onclick:() => playBattle(bs.last)})); }
+}
+// ---------- 战斗回放：HP 条 + 点阵画面 + 一行一行的战报 ----------
+const btL = BM(64, 32), btS = BM2(26, 24);
+let btIv = null;
+function playBattle(rep){
+  const B = BOSSES.find(x => x.id === rep.boss);
+  $("btTitle").textContent = rep.name + " vs " + B.name;
+  if (rep.aEl) $("btTitle").textContent = rep.name + elTag(rep.dEl) + " vs " + B.name + elTag(rep.bEl);
+  $("btLog").textContent = ""; $("btSkip").hidden = false;
+  $("btResult").textContent = rep.aEl ? "你的攻击 " + elTag(rep.aEl) + " 对 " + elTag(rep.bEl) + "：" + matchWord(rep.outM) + "；它的攻击对你：" + matchWord(rep.inM) : "";
+  $("battleOverlay").hidden = false;
+  let i = -1, fx = null;
+  const set = (my, bh) => {
+    $("btMy").style.width = (my / rep.myMax * 100) + "%"; $("btMyN").textContent = Math.round(my) + "/" + rep.myMax;
+    $("btBoss").style.width = (bh / rep.bMax * 100) + "%"; $("btBossN").textContent = Math.round(bh) + "/" + rep.bMax;
+  };
+  const draw = t => {
+    btL.d.fill(0); btS.d.fill(0);
+    for (let x = 0; x < 64; x++) bset(btL, x, 29, 19);
+    const lunge = fx && fx.who === "me" && t < 3, hurt = fx && fx.who === "boss" && fx.kind !== "special" && t < 3;
+    dressUp(btS, drawSpecies(btS, rep.sp, Math.max(2, petStage()), {eye:fx && fx.who === "boss" && t < 3 ? "angry" : "normal", mouth:lunge ? "open" : "closed", wing:lunge ? 1 : 0, t, form:petStage() === 4 ? state.pet.form : null}), t);
+    if (!(hurt && t % 2)) blit(btL, btS, 2 + (lunge ? 5 : 0), 5, true);
+    const bx = 38 - (fx && fx.who === "boss" && t < 3 ? 4 : 0);
+    drawBoss(btL, B, bx, 5, 2, fx && fx.who === "me" && t < 3 && t % 2 === 0);
+    if (fx && fx.kind === "breath" && t < 4){ const cols = formBreath(rep.sp, null); for (let k = 0; k < 14; k++) bset(btL, 24 + k, 15 + ((k + t) % 3) - 1, k % 2 ? cols[0] : cols[1]); }
+    if (fx && fx.kind === "special" && t < 4) for (let k = 0; k < 10; k++) bset(btL, 6 + Math.floor(Math.random() * 20), 6 + Math.floor(Math.random() * 18), 17);
+    paintLCD($("btLcd"), btL, false, palFor(rep.sp, !!state.pet.shiny, false, petStage() === 4 ? state.pet.form : null), Object.assign({off:"rgba(0,0,0,.05)"}, MAP_SKY[B.map]));
+  };
+  set(rep.myMax, rep.bStart);
+  let t = 0;
+  clearInterval(btIv);
+  const finish = () => {
+    clearInterval(btIv); btIv = null; set(rep.myHp, rep.bHp); fx = null; draw(9);
+    $("btSkip").hidden = true;
+    $("btResult").textContent = rep.win ? "🏆 胜利！" + (rep.rewards.length ? "获得：" + rep.rewards.join("，") : "") : rep.ko ? "小龙体力耗尽，先撤退了。Boss 还剩 " + rep.bHp + " 血，下次接着打！" : "专注结束，这次打掉了 " + (rep.bStart - rep.bHp) + " 血。Boss 还剩 " + rep.bHp + "，下次接着打！";
+  };
+  btIv = setInterval(() => {
+    t++;
+    if (t % 5 === 0){
+      i++;
+      if (i >= rep.log.length){ finish(); return; }
+      const e = rep.log[i]; fx = e; t = 0;
+      set(e.my, e.boss);
+      const li = h("li", {class:e.who + " " + e.kind, text:(e.who === "me" ? rep.name + "：" : "") + e.text});
+      $("btLog").prepend(li);
+      if (e.who === "me") tone(e.kind === "crit" || e.kind === "breath" ? 990 : 660, 0, .06, "square", .05); else tone(180, 0, .08, "sawtooth", .05);
+    }
+    draw(t);
+  }, 110);
+  draw(0);
+  $("btSkip").onclick = () => { $("btLog").textContent = ""; rep.log.slice().reverse().forEach(e => $("btLog").appendChild(h("li", {class:e.who + " " + e.kind, text:(e.who === "me" ? rep.name + "：" : "") + e.text}))); finish(); };
+}
+$("btClose").addEventListener("click", () => { clearInterval(btIv); btIv = null; $("battleOverlay").hidden = true; });
+
+/* ================= 装备穿在小龙身上 =================
+   11 种龙的体型都不一样，所以不写死位置：每一帧画完龙之后，直接在点阵上找
+   「头顶」（眼睛上方最高的点）、「前爪」（嘴巴下面最靠前的点）、「身体」（嘴巴以下的主色块），再把装备画上去。
+   龙的点阵是朝左画的，朝右时整张翻过来，所以装备也会跟着一起翻。 */
+const WEAR_HEAD = {
+  vinecrown:{rows:["g.g.g", "mgmgm"]},
+  bellband: {rows:["p...p", "ppypp"]},
+  starpin:  {rows:[".y.", "yyy", ".y."], side:2},
+  ratcrown: {rows:["y.y.y", "yryry", "yyyyy"]},
+  glasses:  {monocle:true}
+};
+const WEAR_WEAPON = {
+  woodclaw:{rows:["n.n", "nnn"]},
+  flameclaw:{rows:["o.o", "oyo"], glow:14},
+  thunderclaw:{rows:["y.y", "yky"], glow:15},
+  ironclaw:{rows:["s.s", "sss"]},
+  crystalclaw:{rows:["c.c", "clc"], glow:22},
+  thornwhip:{rows:["g..g", "mggg"]},
+  icefang:{rows:["l.l", "lwl"], glow:16}
+};
+// 护甲：把身体主色（2 号色）的一部分换成护甲的样子
+const WEAR_BODY = {
+  amberarmor:(x, y, cy) => Math.abs(y - cy) <= 1 ? ((x + y) % 3 ? 24 : 14) : 0,
+  runerobe:  (x, y, cy) => y >= cy ? ((x * 3 + y) % 7 === 0 ? 26 : 23) : 0,
+  silkcape:  (x, y, cy) => Math.abs(y - cy) <= 2 ? [10, 15, 20, 12, 23][(y - cy + 2) % 5] : 0,
+  auroracoat:(x, y, cy) => y >= cy - 1 ? ((x + y) % 2 ? 16 : 26) : 0,
+  golemplate:(x, y, cy) => Math.abs(y - cy) <= 2 ? ((x % 3 === 0 || y === cy) ? 11 : 19) : 0,
+  lavamail:  (x, y, cy) => y >= cy - 2 ? (((x + y * 2) % 5 === 0) ? 14 : 17) : 0
+};
+const WEAR_CHARM = {clover:20, dragonheart:10, focusheart:15};
+function stampRows(bm, x, y, rows){ rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const c = r[i]; if (c !== ".") bset(bm, x + i, y + j, DECOR_COL[c]); } }); }
+function dressUp(bm, m, t){
+  if (!m || petStage() === 0) return;
+  const a = adv(), eq = a.eq || {};
+  if (!eq.head && !eq.body && !eq.weapon && !eq.charm) return;
+  let minY = 99, maxY = -1, minX = 99, maxX = -1;
+  for (let y = 0; y < bm.h; y++) for (let x = 0; x < bm.w; x++) if (bget(bm, x, y)){ minY = Math.min(minY, y); maxY = Math.max(maxY, y); minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
+  if (maxY < 0) return;
+  const ex = m.ex != null ? m.ex : m.mx + 3, ey = m.ey != null ? m.ey : m.my - 3;
+  // 护甲：嘴巴以下的身体
+  if (eq.body && WEAR_BODY[eq.body]){
+    const K = bm.k || 1, NW = bm.W || bm.w;
+    let sy = 0, n = 0;
+    for (let y = (m.my + 1) * K; y <= maxY * K + K - 1; y++) for (let x = 0; x < NW; x++) if (bm.d[y * NW + x] === 2){ sy += y; n++; }
+    if (n > 3 * K * K){
+      const cy = Math.round(sy / n), f = WEAR_BODY[eq.body];
+      for (let y = (m.my + 1) * K; y <= (maxY - 1) * K + K - 1; y++) for (let x = 0; x < NW; x++){
+        const v = bm.d[y * NW + x]; if (v !== 2 && v !== 3) continue;
+        const c = f(x, y, cy); if (c) bm.d[y * NW + x] = c;
+      }
+    }
+  }
+  // 头饰：眼睛附近最高的那一点上面
+  const hw = eq.head && WEAR_HEAD[eq.head];
+  if (hw){
+    if (hw.monocle){
+      [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1], [0, 2]].forEach(([dx, dy]) => { if (!(dx === 0 && dy === 0)) bset(bm, ex + dx, ey + dy, dx === 0 && dy === 2 ? 15 : 15); });
+      bset(bm, ex + 1, ey + 2, 15); bset(bm, ex + 2, ey + 3, 15);
+    } else {
+      let hx = ex, hy = 99;
+      for (let x = ex - 3; x <= ex + 3; x++) for (let y = 0; y < bm.h; y++) if (bget(bm, x, y)){ if (y < hy){ hy = y; hx = x; } break; }
+      if (hy === 99) hy = ey - 2;
+      const w = hw.rows[0].length, top = Math.max(0, hy - hw.rows.length);
+      stampRows(bm, hx - Math.floor(w / 2) + (hw.side || 0), top, hw.rows);
+    }
+  }
+  // 武器：嘴巴下面、身体最前面的那一点（前爪）
+  const ww = eq.weapon && WEAR_WEAPON[eq.weapon];
+  if (ww){
+    let wx = 99, wy = 0;
+    for (let y = Math.min(maxY - 1, m.my + 3); y <= maxY - 1; y++) for (let x = 0; x < bm.w; x++) if (bget(bm, x, y)){ if (x < wx){ wx = x; wy = y; } break; }
+    if (wx === 99){ wx = minX; wy = Math.round((m.my + maxY) / 2); }
+    stampRows(bm, Math.max(0, wx - ww.rows[0].length + 1), wy - 1, ww.rows);
+    if (ww.glow && t % 6 < 3) bset(bm, Math.max(0, wx - ww.rows[0].length), wy - 2, ww.glow);
+  }
+  // 护符：脖子下面一颗会闪的小宝石
+  const cc = eq.charm && WEAR_CHARM[eq.charm];
+  if (cc){
+    let gx = m.mx + 3, gy = m.my + 2;
+    for (let k = 0; k < 4 && !bget(bm, gx, gy); k++) gx++;
+    bset(bm, gx, gy, t % 8 < 2 ? 16 : cc); bset(bm, gx, gy + 1, cc);
+  }
+}
+
+/* ================= 开宝箱：拿到宝物 / 装备时的揭晓动画 ================= */
+const REVEAL_COL = {1:"#c9d1d9", 2:"#5aa9ff", 3:"#ffb347"};
+const revealQ = [];
+let revealing = false;
+function queueReveal(item){ revealQ.push(item); setTimeout(pumpReveal, 400); }
+function otherOverlayOpen(){ return [...document.querySelectorAll(".overlay")].some(o => !o.hidden && o.id !== "chestOverlay"); }
+function pumpReveal(){
+  if (revealing || !revealQ.length) return;
+  if (otherOverlayOpen()){ setTimeout(pumpReveal, 600); return; }
+  revealing = true;
+  const it = revealQ.shift();
+  const col = it.kind === "gear" ? RARE[it.g.rare].col : REVEAL_COL[it.tr.r] || "#c9d1d9";
+  const lvl = it.kind === "gear" ? (it.g.rare >= 5 ? 3 : it.g.rare >= 3 ? 2 : 1) : it.tr.r;
+  const name = it.kind === "gear" ? it.g.name : it.tr.name;
+  const tag = it.kind === "gear" ? RARE[it.g.rare].name + "装备 · " + SLOTS[it.g.slot] : RARITY[it.tr.r] + "宝物";
+  $("chTitle").textContent = it.why || "打开宝箱！";
+  $("chName").textContent = ""; $("chTag").textContent = ""; $("chOk").hidden = true;
+  $("chestOverlay").hidden = false;
+  const cv = $("chLcd"), g = cv.getContext("2d"), W = cv.width, H = cv.height, P = 6;
+  g.imageSmoothingEnabled = false;
+  let img = null;
+  if (it.kind === "gear") img = iconCanvas(it.g.rows, "rgba(0,0,0,0)");
+  else { img = new Image(); img.src = treasureIcon(it.tr); }
+  let f = 0;
+  const box = (x, y, w, hh, c) => { g.fillStyle = c; g.fillRect(x * P, y * P, w * P, hh * P); };
+  const draw = () => {
+    g.clearRect(0, 0, W, H);
+    const open = f > 16, shake = !open ? Math.round(Math.sin(f * 1.7) * (f / 6)) : 0, cx = 16 + shake;
+    if (open){
+      // 光芒：品质越高越亮
+      const rg = g.createRadialGradient(W / 2, H * .55, 4, W / 2, H * .55, W * .55);
+      rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)");
+      g.globalAlpha = Math.min(1, (f - 16) / 6) * (.45 + lvl * .15); g.fillStyle = rg; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+      for (let i = 0; i < 6 + lvl * 4; i++){ const a = i / (6 + lvl * 4) * Math.PI * 2 + f * .05, r = 30 + ((f * 3 + i * 17) % 50); g.fillStyle = i % 2 ? col : "#ffffff"; g.fillRect(W / 2 + Math.cos(a) * r * 1.6 - 3, H * .5 + Math.sin(a) * r - 3, 6, 6); }
+    }
+    // 宝箱（打开后盖子往上翻）
+    box(cx - 8, 15, 16, 9, "#0b0c16"); box(cx - 7, 16, 14, 7, "#a8642f"); box(cx - 7, 16, 14, 1, "#c98a4b");
+    box(cx - 7, 19, 14, 1, "#ffcd75"); box(cx - 1, 18, 2, 3, "#ffcd75");
+    if (!open){ box(cx - 8, 10, 16, 6, "#0b0c16"); box(cx - 7, 11, 14, 4, "#c47a3a"); box(cx - 7, 11, 14, 1, "#e0a060"); box(cx - 1, 13, 2, 2, "#ffcd75"); }
+    else { box(cx - 8, 6, 16, 4, "#0b0c16"); box(cx - 7, 7, 14, 2, "#c47a3a"); }
+    if (open && img && (img.complete === undefined || img.complete)){
+      const rise = Math.min(1, (f - 16) / 8), s = 64 + lvl * 8, y = H * .62 - rise * H * .45;
+      g.drawImage(img, W / 2 - s / 2, y - s / 2, s, s);
+    }
+  };
+  const iv = setInterval(() => {
+    f++; draw();
+    if (f === 17){ if (lvl >= 3){ sfx.prize(); setTimeout(() => sfx.up(), 300); } else if (lvl === 2) sfx.prize(); else sfx.happy(); }
+    if (f === 24){ $("chName").textContent = name; $("chName").style.color = col; $("chTag").textContent = tag; $("chOk").hidden = false; $("chOk").focus(); }
+    if (f > 60){ clearInterval(iv); }
+  }, 70);
+  draw();
+  $("chOk").onclick = () => { clearInterval(iv); $("chestOverlay").hidden = true; revealing = false; setTimeout(pumpReveal, 250); };
+}
+
+/* ================= 龙鳞币飞进钱袋 ================= */
+let walletShown = null;
+function coinImg(){
+  if (coinImg.src) return coinImg.src;
+  const c = document.createElement("canvas"); c.width = c.height = 10; const g = c.getContext("2d");
+  [["..xxxx..", 0], [".xyyyyx.", 1], ["xyywwyyx", 2], ["xywyyyyx", 3], ["xyyyyyox", 4], ["xyyyyoox", 5], [".xyoooox.".slice(0, 8), 6], ["..xxxx..", 7]].forEach(([r, y]) => { for (let x = 0; x < r.length; x++){ const ch = r[x]; if (ch === ".") continue; g.fillStyle = {x:"#0b0c16", y:"#ffcd75", w:"#fff6d0", o:"#c98a2b"}[ch]; g.fillRect(x + 1, y + 1, 1, 1); } });
+  coinImg.src = c.toDataURL(); return coinImg.src;
+}
+function renderWallet(n){ const el = $("walletN"); if (el) el.textContent = String(n); }
+function coinFly(diff){
+  const wallet = $("wallet"), b = wallet.getBoundingClientRect();
+  const src = $("screen").offsetParent ? $("screen").getBoundingClientRect() : {left:innerWidth / 2 - 40, top:innerHeight / 2 - 40, width:80, height:80};
+  const n = Math.min(10, diff), per = diff / n, start = walletShown;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !document.body.animate){ walletShown += diff; renderWallet(walletShown); return; }
+  for (let i = 0; i < n; i++){
+    const el = h("img", {src:coinImg(), class:"flycoin", alt:""});
+    const x0 = src.left + src.width * (.3 + Math.random() * .4), y0 = src.top + src.height * (.3 + Math.random() * .4);
+    el.style.left = x0 + "px"; el.style.top = y0 + "px";
+    document.body.appendChild(el);
+    const dx = b.left + b.width / 2 - x0 - 9, dy = b.top + b.height / 2 - y0 - 9;
+    const anim = el.animate([
+      {transform:"translate(0,0) scale(.6)", opacity:0},
+      {transform:"translate(" + (Math.random() * 60 - 30) + "px,-40px) scale(1.1)", opacity:1, offset:.25},
+      {transform:"translate(" + dx + "px," + dy + "px) scale(.7)", opacity:1}
+    ], {duration:700 + i * 60, delay:i * 70, easing:"cubic-bezier(.5,0,.8,.6)", fill:"forwards"});
+    anim.onfinish = () => {
+      el.remove();
+      walletShown = Math.round(start + per * (i + 1)); renderWallet(walletShown);
+      wallet.classList.remove("bump"); void wallet.offsetWidth; wallet.classList.add("bump");
+      tone(1568 + i * 40, 0, .04, "square", .03);
+    };
+  }
+}
+setInterval(() => {
+  const c = state.coins || 0;
+  if (walletShown == null){ walletShown = c; renderWallet(c); return; }
+  if (c > walletShown + .5 && !document.querySelector(".flycoin")) coinFly(c - walletShown);
+  else if (c < walletShown && !document.querySelector(".flycoin")){ walletShown = c; renderWallet(c); }
+}, 400);
+
+/* ================= 属性和克制 · 套装效果 =================
+   7 种属性：五行一圈互相克（火→木→土→雷→水→火），暗和光互相克。
+   打中被你克制的对象：伤害 ×1.5；打中克制你的对象：伤害 ×0.7。
+   小龙「挨打」看龙种自己的属性；「出手」看武器的属性（没拿武器就用龙种属性）。
+   武器属性和龙种属性一样时触发「共鸣」：攻击 +15%。 */
+const ELEM = {
+  fire:{name:"火", icon:"🔥", col:"#ff7a3d"}, wood:{name:"木", icon:"🌿", col:"#4fae5c"}, earth:{name:"土", icon:"🪨", col:"#c98a4b"},
+  thunder:{name:"雷", icon:"⚡", col:"#ffd23f"}, water:{name:"水", icon:"💧", col:"#4a8ad6"}, dark:{name:"暗", icon:"🌙", col:"#9b5de5"}, light:{name:"光", icon:"✨", col:"#fff1a8"}
+};
+const BEATS = {fire:"wood", wood:"earth", earth:"thunder", thunder:"water", water:"fire", dark:"light", light:"dark"};
+const SP_ELEM = {shadow:"dark", flame:"fire", moss:"wood", frost:"water", storm:"thunder", tide:"water", plume:"light", cloud:"light", bone:"dark", rock:"earth", star:"light"};
+const MAP_ELEM = {forest:"wood", ruins:"earth", bazaar:"light", aurora:"water", nest:"fire"};
+const BOSS_ELEM = {thorn:"wood", golem:"earth", ratking:"dark", icegiant:"water", lava:"fire", demon:"dark"};
+function elemMult(att, def){ if (!att || !def) return 1; if (BEATS[att] === def) return 1.5; if (BEATS[def] === att) return .7; return 1; }
+function weakTo(el){ return Object.keys(BEATS).filter(k => BEATS[k] === el); }
+function elTag(el){ const E = ELEM[el]; return E ? E.icon + E.name : "—"; }
+function petElem(){ return SP_ELEM[state.pet.species] || "dark"; }
+function weapon(){ return gearOn().find(g => g.slot === "weapon") || null; }
+function atkElem(){ const w = weapon(); return (w && w.el) || petElem(); }
+function resonance(){ const w = weapon(); return !!(w && w.el && w.el === petElem()); }
+function matchWord(m){ return m > 1 ? "效果拔群 ×1.5" : m < 1 ? "效果不太好 ×0.7" : "普通 ×1"; }
+// 套装：同一套凑齐 2 件 / 3 件有额外效果
+const SETS = {
+  forest: {name:"森林套", pieces:["vinecrown", "amberarmor", "thornwhip"], two:"生命 +15%", three:"森林的呼吸：每回合回复 4% 生命"},
+  scholar:{name:"学者套", pieces:["glasses", "runerobe", "ironclaw"], two:"暴击率 +8%", three:"弱点看破：暴击伤害从 ×1.8 变成 ×2.2"},
+  bazaar: {name:"集市套", pieces:["bellband", "silkcape", "clover"], two:"远征成功率 +8%", three:"讨价还价：讨伐胜利的龙鳞币 ×1.5，鼠王偷不走零食"},
+  aurora: {name:"极光套", pieces:["starpin", "auroracoat", "crystalclaw"], two:"吐息几率 +12%", three:"极光吐息：吐息无视 Boss 的防御"},
+  king:   {name:"王者套", pieces:["ratcrown", "golemplate", "icefang"], two:"防御 +20%", three:"王者威严：不会被缠绕和冰封"},
+  ancient:{name:"古龙套", pieces:["lavamail", "dragonheart", "focusheart"], two:"攻击 +15%", three:"逆鳞：生命低于 30% 时攻击 ×1.5"}
+};
+function setOf(g){ return Object.keys(SETS).find(k => SETS[k].pieces.indexOf(g.id) >= 0) || null; }
+function setCounts(){ const on = gearOn().map(g => g.id), out = {}; Object.keys(SETS).forEach(k => { out[k] = SETS[k].pieces.filter(id => on.indexOf(id) >= 0).length; }); return out; }
+function setOn(k, n){ return (setCounts()[k] || 0) >= n; }
+function activeSets(){ const c = setCounts(); return Object.keys(SETS).filter(k => c[k] >= 2).map(k => ({k, n:c[k], s:SETS[k]})); }
+
 /* ================= 进化 ================= */
 function evolve(){
   const p = state.pet;
@@ -2070,24 +3743,17 @@ function formLeaning(){
 }
 
 /* ================= 喂食 ================= */
+// amount = 成长值（只有觅食给）；就算是 0 也会播一下吃东西的动作，再检查能不能长大
 function feed(amount, fromEl, line){
-  const before = stageOf(state.pet.food);
-  state.pet.food += amount; state.pet.lastFed = Date.now();
-  state.stats.bites = (state.stats.bites || 0) + amount;
-  const after = stageOf(state.pet.food);
+  const before = petStage();
+  if (amount > 0){ state.pet.food += amount; state.pet.lastFed = Date.now(); state.stats.bites = (state.stats.bites || 0) + amount; }
   const finish = () => {
-    lastActive = Date.now(); act = "eat"; actUntil = Date.now() + EAT_MS; sfx.chomp();
+    lastActive = Date.now(); act = "eat"; actUntil = Date.now() + EAT_MS; if (amount > 0) sfx.chomp();
+    const [b, after] = tryGrow();
     renderPet();
-    if (after > before){
-      setTimeout(() => {
-        sfx.up();
-        if (before === 0) checkAch("hatch");
-        if (before === 0 && state.pet.shiny){ sfx.prize(); say("咔嚓——是稀有的异色" + SPECIES[state.pet.species].name + "！十颗蛋里才有一颗！"); }
-        else if (after === 4){ const f = evolve(); sfx.prize(); say("进化了！长成了「" + SPECIES[state.pet.species].name + "·" + FORMS[f].name + "」（" + FORMS[f].look + "）！"); }
-        else say(before === 0 ? pick(LINES.hatch) : "我长大了，现在是「" + STAGES[after].name + "」！");
-      }, 900);
-    } else say(line || (before === 0 ? pick(LINES.eggFed) : pick(LINES.fed)));
-    checkUnlocks();
+    if (after > before) onGrow(before, after);
+    else say(line || (before === 0 ? pick(LINES.eggFed) : pick(LINES.fed)));
+    checkUnlocks(); scheduleSave();
   };
   const target = $("screen");
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2120,7 +3786,7 @@ function rollTreasure(boost, minR, lucky){
   r = Math.max(r, minR || 1);
   return pick(TREASURES.filter(t => t.r === r));
 }
-function giveTreasure(tr){ state.treasures[tr.id] = (state.treasures[tr.id] || 0) + 1; }
+function giveTreasure(tr, why){ state.treasures[tr.id] = (state.treasures[tr.id] || 0) + 1; queueReveal({kind:"treasure", tr, why}); }
 function renderShelf(){
   const shelf = $("shelf"); shelf.textContent = ""; let got = 0;
   TREASURES.forEach(t => {
@@ -2193,7 +3859,7 @@ function taskRewards(task){
 }
 function logRewards(items, extra){
   const time = new Date(), hm = String(time.getHours()).padStart(2, "0") + ":" + String(time.getMinutes()).padStart(2, "0");
-  items.filter(i => i.n > 0).forEach(i => state.log.unshift({t:hm, text:"+" + i.n + " 口　" + i.why}));
+  items.filter(i => i.n > 0).forEach(i => state.log.unshift({t:hm, text:"成长值 +" + i.n + "　" + i.why}));
   (extra || []).forEach(x => state.log.unshift({t:hm, text:x}));
   state.log = state.log.slice(0, 20);
   renderRewards();
@@ -2211,7 +3877,7 @@ function renderRewards(){
   const d = daily(), tr = TRAITS[state.pet.species];
   pips($("dailyPips"), Math.min(DAILY_GOAL, d.pomos || 0), DAILY_GOAL);
   $("dailyWord").textContent = d.chest ? "宝箱已领" : (d.pomos || 0) + "/" + DAILY_GOAL + " 个番茄";
-  const sc = state.pet.score, st4 = stageOf(state.pet.food) === 4;
+  const sc = state.pet.score, st4 = petStage() === 4;
   $("evoWord").textContent = st4 ? "已经进化成「" + FORMS[state.pet.form || "normal"].name + "」" : "看属性决定，长成成龙时揭晓" + ((sc.rage || 0) ? "（放弃和生气会让它变暴躁）" : "");
   $("pomoWord").textContent = (d.pomos || 0) ? "🍅".repeat(Math.min(8, d.pomos)) + "（" + d.pomos + " 个）" + (d.gaveUp ? "　放弃 " + d.gaveUp + " 次" : "") : "还没有。专注 " + MIN_POMO + " 分钟以上算一个" + (d.gaveUp ? "　放弃 " + d.gaveUp + " 次" : "");
   renderPlay();
@@ -2352,7 +4018,7 @@ function addTask(text, folderId){
   const t = {id:uid(), title:v, created:now, touched:now, done:null, prize:null, folderId:f.id, open:true, steps:[{id:uid(), text:"只要打开它／开个头就行", done:false}]};
   f.open = true;
   state.tasks.unshift(t);
-  scheduleSave(); renderTasks(); renderFocus(); say(pick(LINES.addTask));
+  scheduleSave(); renderTasks(); renderFocus(); say(kwReact(v) || pick(LINES.addTask));
   guideDone("task");
   return true;
 }
@@ -2379,6 +4045,12 @@ function completeStep(taskId, stepId){
   const allDone = t.steps.every(x => x.done);
   if (allDone){
     t.done = Date.now(); state.stats.tasksDone = (state.stats.tasksDone || 0) + 1;
+    if ((t.focusMin || 0) >= MIN_POMO){
+      const pp = state.pet; pp.tasks = (pp.tasks || 0) + 1; if (t.steps.length >= 5) pp.big = (pp.big || 0) + 1;
+      pp.doneList = (pp.doneList || []).concat([{title:t.title, stage:petStage(), at:Date.now()}]).slice(-200);
+      setTimeout(growCheck, 2600);
+      wishEvent("task");
+    }
     checkAch("taskDone", {task:t, idleDays});
     const r = taskRewards(t);
     if (r.noPrize){ say("「" + t.title + "」做完了！不过它没有专注记录（至少 " + MIN_POMO + " 分钟），这次没有宝物。"); }
@@ -2501,22 +4173,20 @@ window.addEventListener("pointerdown", function once(){ if (musicOn) startMusic(
 
 /* ================= 新手引导 ================= */
 // 第一次打开：先挑蛋 → 写下第一件待办 → 看看怎么喂龙和拿奖励
+// 新手引导：只讲最要紧的 6 步，每步一个动作。前两步要真的做完才往下走
 const GUIDE = [
-  {id:"egg",  sel:"#device", wait:true,
-   text:"欢迎！这是你的电子宠物掌机。先挑一颗龙蛋吧，每颗蛋孵出来的龙性格和奖励都不一样。"},
-  {id:"task", sel:"#addForm", wait:true,
-   text:"写下一件你一直在拖的事，再点「放进零食罐」。很小的事也可以，比如「回那条消息」。"},
-  {id:"step", sel:".tk", text:"事情会放进文件夹，每件事下面是步骤，不用的时候点 ▸ 就能折叠。点 ☆ 把它排进今天；点「⋯」可以改名、移到别的文件夹。"},
-  {id:"timer", sel:".st", text:"做某一步之前，先点它的「▶ 专注」；做完了点左边的方框勾掉。注意：勾掉步骤本身不喂食，只有坚持完专注才喂。"},
-  {id:"focus", sel:"#focusPanel", text:"这是「今天」页：上面是计时器，选好时长（5 分钟热身、15/25/45 分钟番茄）。每次只能暂停 1 次、最多 2 分钟。专注结束会问你「这一步做完了吗」，点一下就勾掉。"},
-  {id:"plan", sel:".plan", text:"下面是今天要做的事。每天第一次打开会问你今天做什么；每张卡片显示下一步，点「▶ 开始」就开始专注。全部做完有计划宝箱。"},
-  {id:"attr", sel:"#attrPanel", text:"这是小龙的等级和属性。专注 1 分钟得 1 点经验；没暂停、45 分钟长专注、做今天选的事都有加成。给文件夹贴上属性（智慧、体力、灵感、魅力），专注那些事就练对应的属性。"},
-  {id:"play", sel:"#playWord", text:"重要规则：小龙只能靠专注来喂，每坚持 5 分钟喂 1 口。中途放弃不但没有奖励，小龙还会失望。摸摸、小游戏、探险只能在番茄后的休息时间里玩。"},
-  {id:"reward", sel:".rewards", text:"这是奖励板：一天完成 3 个番茄能开今日宝箱，还会记下你今天放弃过几次。"},
-  {id:"buttons", sel:".dbtns", text:"掌机按钮：摸摸它、看看状态、玩猜方向、关灯睡觉。孵化以后在玩耍时间里还能「带龙去探险」。"},
-  {id:"angry", sel:"#t-tasks", text:"注意：一件事放太久没动，小龙会不高兴、再生气。动一下那件事（做一步、拆一步、开沙漏都算）它就消气了。"},
-  {id:"shop", sel:"#t-shop", text:"专注还能赚龙鳞币，在「收藏」页的龙谷商店买背景和摆件，装饰小龙的屏幕；用不上的宝物也能卖给商人。"},
-  {id:"dex", sel:"#t-stats", text:"「记录」页有你的专注记录，还有图鉴和一些问号……它们会怎么揭开，就留给你慢慢发现吧。开始第一个番茄吧！"}
+  {id:"egg",  sel:"#device", wait:true, title:"挑一颗龙蛋",
+   text:"点一颗喜欢的蛋就行。之后你专注的时间，会把它孵出来。"},
+  {id:"task", sel:"#addForm", wait:true, title:"写下一件在拖的事",
+   text:"随便一件小事都行，比如「回那条消息」。写好点「添加」。"},
+  {id:"focus", sel:"#focusPanel", title:"开始专注",
+   text:"选好时长，再给小龙选一个目标（还是蛋的时候就是孵蛋），点「开始专注」。坚持到最后，它才吃得到东西。"},
+  {id:"rule", sel:"#fClock", title:"只有一条规则",
+   text:"中途放弃没有任何奖励，小龙还会失望。番茄结束后的休息时间，才能摸龙、玩游戏。"},
+  {id:"grow", sel:"#growList", title:"怎么长大",
+   text:"小龙页会列出「长大还差什么」，照着做就行。"},
+  {id:"more", sel:"#tabbar", title:"其他的慢慢发现",
+   text:"冒险、商店、图鉴都在这排分页里。忘了怎么玩，点「玩法指南」再看一遍。去开始第一个番茄吧！"}
 ];
 let guideAt = -1;
 function startGuide(from){
@@ -2531,10 +4201,12 @@ function showGuide(){
   const el = document.querySelector(g.sel);
   if (el){ el.classList.add("coach-on"); el.scrollIntoView({block:"center", behavior:"smooth"}); }
   $("coachStep").textContent = (guideAt + 1) + " / " + GUIDE.length;
-  $("coachText").textContent = g.text;
+  $("coachText").textContent = "";
+  $("coachText").appendChild(h("b", {class:"coach-title", text:"第 " + (guideAt + 1) + " 步：" + g.title}));
+  $("coachText").appendChild(h("span", {text:g.text}));
   $("coachNext").hidden = !!g.wait;
   $("coachWait").hidden = !g.wait;
-  $("coachWait").textContent = g.id === "egg" ? "挑好蛋会自动进入下一步" : "放进零食罐后会自动进入下一步";
+  $("coachWait").textContent = g.id === "egg" ? "挑好蛋会自动进入下一步" : "点「添加」后会自动进入下一步";
   $("coachNext").textContent = guideAt === GUIDE.length - 1 ? "开始玩" : "下一步";
   $("coach").hidden = false;
   if (g.id === "egg" && state.needEgg) setTimeout(() => openPicker("first"), 400);
@@ -2557,7 +4229,7 @@ const EXP_PERK = {
 let exRun = null, exIv = null;
 
 function openExplore(){
-  const st = stageOf(state.pet.food);
+  const st = petStage();
   if (emotion().k === "sulk"){ say("……你刚刚放弃了，我不想出门。"); return; }
   if (!canPlay()) return lockedSay();
   if (st === 0){ say("蛋还不能去探险，先孵出来吧。"); return; }
@@ -2576,11 +4248,15 @@ function showExIntro(msg){
   $("exHud").textContent = "";
   drawExScene(true);
 }
+// 跳跃手感：起跳速度 / 重力。一次跳跃在空中大约 25 帧（1.25 秒），足够越过一块石头还有余量
+const EX_GRAV = .26, EX_JV = -3.3, EX_JV2 = -2.8, EX_MAXSPD = 1.6;
+// 龙的碰撞框（比画面上的龙小一圈，擦边不算撞上）
+const EX_BOX = {x0:12, x1:18, top:9};
 function startRun(){
   if (!canPlay()) return;
   const sp = state.pet.species;
-  exRun = {sp, t:0, dist:0, y:GROUND, vy:0, jumps:0, lives:sp === "bone" ? 2 : 1, inv:0, gems:0, obs:[], gemList:[], nextObs:40, nextGem:20,
-    speed:sp === "flame" ? .8 : sp === "moss" ? .5 : .62, smashed:0, over:false};
+  exRun = {sp, t:0, dist:0, y:GROUND, vy:0, jumps:0, buf:0, lives:sp === "bone" ? 2 : 1, inv:0, gems:0, obs:[], gemList:[], nextObs:70, nextGem:24,
+    speed:sp === "flame" ? 1 : sp === "moss" ? .72 : .85, smashed:0, over:false};
   $("exStart").hidden = true; $("exJump").hidden = false; $("exJump").focus();
   clearInterval(exIv); exIv = setInterval(exTick, 50);
   if (musicOn){ Music.pat = null; }
@@ -2589,38 +4265,43 @@ function exJump(){
   const r = exRun; if (!r || r.over) return;
   const canDouble = FLYERS.indexOf(r.sp) >= 0;
   if (r.jumps === 0 || (r.jumps === 1 && canDouble)){
-    r.vy = r.sp === "frost" ? -3.5 : -3.0; if (r.jumps === 1) r.vy = -2.6;
-    r.jumps++; tone(r.jumps === 1 ? 660 : 880, 0, .06, "square", .05);
-  }
+    r.vy = r.jumps === 1 ? EX_JV2 : r.sp === "frost" ? EX_JV - .4 : EX_JV;
+    r.jumps++; r.buf = 0; tone(r.jumps === 1 ? 660 : 880, 0, .06, "square", .05);
+  } else r.buf = 5;   // 快落地时按的跳，落地后马上跳起来
 }
+// 这个速度下，跳一次在空中能飘多远（障碍之间至少留这么宽，加上落地后反应的距离）
+function exAirDist(spd, sp){ const jv = sp === "frost" ? EX_JV - .4 : EX_JV, g = (sp === "cloud" || sp === "tide") ? (EX_GRAV + .17) / 2 : EX_GRAV; return spd * (-2 * jv / g); }
 function exTick(){
   const r = exRun; if (!r || r.over) return;
   r.t++;
-  const sp = r.sp, spd = Math.min(1.5, r.speed + r.dist * .0004);
+  const sp = r.sp, spd = Math.min(EX_MAXSPD, r.speed + r.dist * .00035);
   r.dist += spd;
   // 物理
-  const grav = (sp === "cloud" || sp === "tide") && r.vy > 0 ? .17 : .3;
+  const grav = (sp === "cloud" || sp === "tide") && r.vy > 0 ? .17 : EX_GRAV;
   r.vy += grav; r.y += r.vy;
-  if (r.y >= GROUND){ r.y = GROUND; r.vy = 0; r.jumps = 0; }
-  // 生成障碍和宝石
+  if (r.y >= GROUND){ r.y = GROUND; r.vy = 0; r.jumps = 0; if (r.buf > 0) exJump(); }
+  if (r.buf > 0) r.buf--;
+  // 生成障碍和宝石：两个障碍之间一定留够「跳一次 + 落地反应」的距离，保证每一关都跳得过去
   if (r.dist >= r.nextObs){
-    const roll = Math.random(), bat = r.dist > 220 && roll < .25;
-    r.obs.push(bat ? {x:EXP_W + 2, type:"bat", w:4, h:3, y:GROUND - 13} : roll < .6 ? {x:EXP_W + 2, type:"rock", w:4, h:4, y:GROUND - 4} : {x:EXP_W + 2, type:"thorn", w:5, h:3, y:GROUND - 3});
-    r.nextObs = r.dist + 26 + Math.random() * 26 - Math.min(10, r.dist / 80);
+    const roll = Math.random(), bat = r.dist > 220 && roll < .22;
+    r.obs.push(bat ? {x:EXP_W + 2, type:"bat", w:4, h:3, y:GROUND - 16} : roll < .6 ? {x:EXP_W + 2, type:"rock", w:4, h:4, y:GROUND - 4} : {x:EXP_W + 2, type:"thorn", w:5, h:3, y:GROUND - 3});
+    const gap = exAirDist(spd, sp) + 14;
+    r.nextObs = r.dist + gap + Math.random() * Math.max(12, 34 - r.dist / 60);
   }
   if (r.dist >= r.nextGem){
-    r.gemList.push({x:EXP_W + 2, y:GROUND - 5 - Math.floor(Math.random() * 12)});
+    r.gemList.push({x:EXP_W + 2, y:GROUND - 4 - Math.floor(Math.random() * 13)});
     r.nextGem = r.dist + (sp === "star" ? 9 : 14) + Math.random() * 14;
   }
   r.obs.forEach(o => { o.x -= spd; }); r.gemList.forEach(g => { g.x -= spd; });
   r.obs = r.obs.filter(o => o.x > -6); r.gemList = r.gemList.filter(g => g.x > -4 && !g.got);
-  // 碰撞（龙的身体大概在 x 8~20）
-  const px0 = 9, px1 = 19, py1 = r.y, py0 = r.y - 12;
-  r.gemList.forEach(g => { if (g.x + 2 >= px0 && g.x <= px1 && g.y + 2 >= py0 && g.y <= py1){ g.got = true; r.gems += sp === "flame" ? 2 : 1; tone(1320, 0, .05, "square", .04); } });
+  // 碰撞：宝石用大一点的框（好捡），障碍用小一点的框（擦边不算）
+  const py1 = r.y, gx0 = 8, gx1 = 20, gy0 = r.y - 13;
+  r.gemList.forEach(g => { if (g.x + 2 >= gx0 && g.x <= gx1 && g.y + 2 >= gy0 && g.y <= py1){ g.got = true; r.gems += sp === "flame" ? 2 : 1; tone(1320, 0, .05, "square", .04); } });
+  const px0 = EX_BOX.x0, px1 = EX_BOX.x1, py0 = r.y - EX_BOX.top;
   if (r.inv > 0) r.inv--;
   else r.obs.forEach(o => {
     if (o.hit) return;
-    if (o.x + o.w - 1 >= px0 && o.x <= px1 && o.y + o.h - 1 >= py0 + 2 && o.y <= py1 - 1){
+    if (o.x + o.w - 1 >= px0 && o.x <= px1 && o.y + o.h - 1 >= py0 && o.y <= py1 - 1){
       o.hit = true;
       if (sp === "rock" && o.type === "rock"){ r.smashed++; r.gems += 2; tone(180, 0, .08, "sawtooth", .06); return; }
       r.lives--; r.inv = 30; sfx.angry();
@@ -2630,7 +4311,7 @@ function exTick(){
   $("exHud").textContent = Math.floor(r.dist / 4) + " 米　宝石 " + r.gems + "　" + "♥".repeat(Math.max(0, r.lives));
   drawExScene(false);
 }
-const exL = BM(EXP_W, EXP_H), exS = BM(26, 24);
+const exL = BM(EXP_W, EXP_H), exS = BM2(26, 24);
 function drawExScene(idle){
   const r = exRun, sp = state.pet.species, t = r ? r.t : tickN, scroll = r ? r.dist : 0;
   exL.d.fill(0); exS.d.fill(0);
@@ -2652,13 +4333,13 @@ function drawExScene(idle){
     });
   }
   // 龙（缩小成「小龙」大小，脸朝右跑）
-  const st = Math.min(2, stageOf(state.pet.food));
+  const st = Math.min(2, petStage());
   const blink = r && r.inv > 0 && r.inv % 4 < 2;
   if (!blink){
-    drawSpecies(exS, sp, Math.max(2, st), {eye:r && r.over ? "sleep" : "normal", mouth:"closed", wing:idle ? 0 : Math.floor(t / 3) % 2, bob:!idle && r && r.y >= GROUND ? Math.floor(t / 3) % 2 : 0, t, form:null});
+    dressUp(exS, drawSpecies(exS, sp, Math.max(2, st), {eye:r && r.over ? "sleep" : "normal", mouth:"closed", wing:idle ? 0 : Math.floor(t / 3) % 2, bob:!idle && r && r.y >= GROUND ? Math.floor(t / 3) % 2 : 0, t, form:null}), t);
     blit(exL, exS, 1, Math.round((r ? r.y : GROUND) - 23), true);
   }
-  paintLCD($("exLcd"), exL, false, palFor(sp, !!state.pet.shiny, false, stageOf(state.pet.food) === 4 ? state.pet.form : null));
+  paintLCD($("exLcd"), exL, false, palFor(sp, !!state.pet.shiny, false, petStage() === 4 ? state.pet.form : null));
 }
 function endRun(){
   const r = exRun; if (!r) return;
@@ -2670,11 +4351,11 @@ function endRun(){
   let prize = null;
   if (m >= 150){ prize = rollTreasure(m >= 400 ? 1 : 0); giveTreasure(prize); renderShelf(); }
   const best = m > (state.bestRun || 0); if (best) state.bestRun = m;
-  const items = food > 0 ? [{n:food, why:"探险带回的零食"}] : [];
+  const items = [];
   logRewards(items, prize ? ["探险宝物：" + prize.name] : []);
-  if (food > 0) feed(food, null, "探险回来了！带回 " + food + " 口零食。");
+  if (food > 0){ addSat(food); logRewards([], ["探险带回零食：饱食 +" + food]); renderMeters(); }
   scheduleSave();
-  const summary = parts.join("，") + "。" + (food ? "换成 " + food + " 口零食。" : "宝石太少，没换到零食（3 颗换 1 口）。") + (prize ? " 还挖到了宝物：" + prize.name + "（" + RARITY[prize.r] + "）！" : m < 150 ? " 跑满 150 米能挖到宝物。" : "") + (best ? " 新纪录！" : "");
+  const summary = parts.join("，") + "。" + (food ? "换成 " + food + " 份零食（饱食 +" + food + "）。" : "宝石太少，没换到零食（3 颗换 1 份）。") + (prize ? " 还挖到了宝物：" + prize.name + "（" + RARITY[prize.r] + "）！" : m < 150 ? " 跑满 150 米能挖到宝物。" : "") + (best ? " 新纪录！" : "");
   exRun = null;
   showExIntro(summary);
 }
@@ -2714,6 +4395,10 @@ function startFocus(phase){
   state.pendingBreak = null;
   if (phase === "focus"){
     const t = tg && findTask(tg.taskId); if (t){ touch(t); state.focus.stale = staleLevel(t) >= 2; renderTasks(); }
+    state.focus.goal = curGoal(); state.focus.trainAttr = trainAttr(); focusTalkAt = Date.now();
+    state.pendingDiary = null;
+    if (state.focus.goal === "adv") departExpedition(state.focus, min);
+    if (state.focus.goal === "boss") state.focus.bossId = curBoss().id;
     say(min < MIN_POMO ? "热身 " + min + " 分钟！先动起来再说。" : "番茄开始！" + min + " 分钟里只做一件事。中途放弃的话，我会很失望的。");
   } else {
     state.playUntil = Math.max(state.playUntil || 0, state.focus.ends);
@@ -2745,6 +4430,7 @@ function stopFocus(){
     state.stats.gaveUp = (state.stats.gaveUp || 0) + 1;
     const d = daily(); d.gaveUp = (d.gaveUp || 0) + 1; dayRec().g = (dayRec().g || 0) + 1;
     addScore("rage", 1);
+    lostExpedition(f); bossHealsOnGiveUp(f);
     logRewards([], ["放弃了一个番茄（已经专注 " + spent + " 分钟，不算数）"]);
     say("……你放弃了。说好的呢？我有点失望。（20 分钟内不想理你，重新开始专注我就原谅你）");
     sfx.angry();
@@ -2766,8 +4452,11 @@ function finishFocus(){
     const rec = dayRec(); rec.m += min;
     if (t){ t.focusMin = (t.focusMin || 0) + min; }
     if (s){ s.focusMin = (s.focusMin || 0) + min; }
-    trainFromFocus(min, t, f.pauses === 1);
     const items = focusRewards(min, t, !!f.stale);
+    f.hungry = (f.goal === "train" || f.goal === "adv" || f.goal === "boss") && sat() < (f.goal === "boss" ? 3 : SAT_COST);
+    const res = settleGoal(f, min, t, items), gain = res.gain;
+    state.longest = Math.max(state.longest || 0, min);
+    if (min >= 5) state.pendingDiary = {min, goal:res.goal, gain, stage:petStage()};
     if (real){
       addScore("focus", 2); state.stats.pomos = (state.stats.pomos || 0) + 1;
       const d = daily(); d.pomos = (d.pomos || 0) + 1; rec.p++;
@@ -2775,27 +4464,36 @@ function finishFocus(){
       state.setCount = (state.setCount || 0) + 1;
     } else addScore("focus");
     state.lastFocusEnd = Date.now();
-    logRewards(items);
-    state.coins = (state.coins || 0) + Math.floor(min / 5); logRewards([], ["龙鳞币 +" + Math.floor(min / 5)]);
+    const coin = Math.floor(min / 5 * (hasSkill("shine") ? 1.2 : 1));
+    state.coins = (state.coins || 0) + coin; logRewards([], ["龙鳞币 +" + coin + (hasSkill("shine") ? "（龙鳞闪耀）" : "")]);
+    const advRep = resolveExpedition(f, min, gain);
+    if (advRep) setTimeout(() => showAdvReport(advRep), 2600);
+    const bossRep = resolveBoss(f, min, f.hungry);
+    if (bossRep) setTimeout(() => playBattle(bossRep), 2400);
     if (s && !s.done) state.askDone = {taskId:t.id, stepId:s.id};
-    feed(items.reduce((a, i) => a + i.n, 0), null, (real ? "番茄完成！" : "热身完成！") + "专心了 " + min + " 分钟。");
+    feed(res.bites || 0, null, (real ? "番茄完成！" : "热身完成！") + res.say);
+    if (res.goal === "hatch" || res.goal === "train") setTimeout(growCheck, 1500);
     if (real){
       checkAch("pomo", {hour:new Date().getHours(), min}); checkDailyChest();
+      wishEvent("pomo"); if (min >= 45) wishEvent("long");
       chime(true); notifyMe("番茄完成！休息一下吧。");
       const next = state.setCount % 4 === 0 ? "long" : "short";
       if (state.focusSet.autoBreak) startFocus(next);
-      else { state.pendingBreak = next; say("番茄完成！点「开始休息」就能玩一会儿。"); }
+      else { state.pendingBreak = next; }
+      setTimeout(() => say("番茄完成！" + res.say), 2600);
     } else { chime(true); notifyMe("热身完成！"); say("热身完成！状态来了的话，接着开一个 " + MIN_POMO + " 分钟以上的番茄吧（番茄结束才有休息时间）。"); }
   } else {
     chime(false); notifyMe("休息结束，准备下一个番茄吧。");
     say("休息结束。准备好了就开始下一个番茄吧。");
   }
-  scheduleSave(); renderFocus(); renderTasks(); renderRewards(); renderStats(); renderShop(); renderAsk(); renderRpg();
+  scheduleSave(); renderFocus(); renderTasks(); renderRewards(); renderStats(); renderShop(); renderAsk(); renderRpg(); renderAdv(); renderTogether();
 }
 function focusTick(){
   const f = state.focus;
+  const led = $("led"); if (led) led.className = "led" + (f && f.phase === "focus" && !f.paused ? " focus" : canPlay() ? " on" : "");
   if (!f){ if (document.title !== "小龙零食罐") document.title = "小龙零食罐"; return; }
   if (f.paused && Date.now() - (f.pausedAt || 0) > PAUSE_MAX){ resumeFocus(); say("暂停时间到，继续！"); }
+  focusChatter();
   const left = f.paused ? f.remain : Math.max(0, f.ends - Date.now());
   const sec = Math.ceil(left / 1000), txt = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
   $("fClock").textContent = txt;
@@ -2843,6 +4541,8 @@ function renderFocus(){
     else if (f.phase !== "focus" || f.pauses) B(f.phase === "focus" ? "暂停（剩 1 次）" : "暂停", pauseFocus, "soft");
     B(f.phase === "focus" ? "放弃" : "结束休息", stopFocus, "soft");
   }
+  renderGoalPick(); renderDiaryAsk(); renderWish();
+  if (curTab === "adv" || !$("advOverlay").hidden) renderAdv();
   renderPlan();
 }
 $("fTarget").addEventListener("change", function(){
@@ -2871,9 +4571,9 @@ function checkPlanDone(){
   if (planned.length >= 1 && planned.every(t => t.done) && !d.planBonus){
     d.planBonus = true;
     const tr = rollTreasure(1); giveTreasure(tr);
-    logRewards([{n:3, why:"今日计划全部完成"}], ["计划宝箱：" + tr.name, "龙鳞币 +5"]); state.coins = (state.coins || 0) + 5;
+    logRewards([], ["今日计划全部完成：饱食 +3", "计划宝箱：" + tr.name, "龙鳞币 +5"]); state.coins = (state.coins || 0) + 5;
     setTimeout(() => { sfx.prize(); say("今天的计划全部完成！计划宝箱里有：" + tr.name + "（" + RARITY[tr.r] + "）"); renderShelf(); }, 5200);
-    state.pet.food += 3;
+    addSat(3);
     if (planned.length >= 2) checkAch("plan");
   }
 }
@@ -2920,8 +4620,8 @@ function giveAch(id){
   if (state.ach[id]) return;
   state.ach[id] = Date.now();
   const a = ACH.find(x => x.id === id);
-  state.pet.food += 3; state.coins = (state.coins || 0) + 5;
-  logRewards([{n:3, why:"隐藏徽章「" + a.name + "」"}], ["龙鳞币 +5"]);
+  addSat(3); state.coins = (state.coins || 0) + 5;
+  logRewards([], ["隐藏徽章「" + a.name + "」：饱食 +3，龙鳞币 +5"]);
   setTimeout(() => { sfx.prize(); say("解锁隐藏徽章：「" + a.name + "」！" + a.desc); }, 1800);
   scheduleSave(); renderAch();
 }
@@ -2978,7 +4678,7 @@ $("minibar").addEventListener("click", () => setTab("dragon"));
 matchMedia("(max-width:840px)").addEventListener("change", () => setTab(curTab, true));
 // 手机上不在「小龙」页时，顶上有一条小龙状态条
 function renderMinibar(){
-  const mb = $("minibar"), emo = emotion(), st = stageOf(state.pet.food), f = state.focus;
+  const mb = $("minibar"), emo = emotion(), st = petStage(), f = state.focus;
   mb.textContent = "";
   mb.appendChild(h("span", {class:"mb-name", text:state.pet.name}));
   mb.appendChild(h("span", {text:st === 0 ? "龙蛋" : EMO[emo.k].word}));
@@ -2989,7 +4689,7 @@ function renderMinibar(){
   const n = state.tasks.filter(t => !t.done).length;
   $("cntTodo").textContent = n ? String(n) : "";
 }
-const GUIDE_TAB = {attr:"dragon", egg:"dragon", task:"todo", step:"todo", timer:"todo", focus:"focus", plan:"focus", play:"dragon", reward:"dragon", buttons:"dragon", angry:"todo", shop:"dex", dex:"record"};
+const GUIDE_TAB = {attr:"dragon", egg:"dragon", task:"todo", step:"todo", timer:"todo", focus:"focus", plan:"focus", play:"dragon", reward:"dragon", buttons:"dragon", angry:"todo", shop:"dex", dex:"record", adv:"adv", goal:"focus", grow:"dragon", rule:"focus", more:"focus"};
 
 /* ================= 今天：选今天做什么 → 一键开始 → 做完了吗 ================= */
 function nextStep(t){ return t.steps.find(s => !s.done); }
@@ -3070,7 +4770,7 @@ $("askNo").addEventListener("click", () => { state.askDone = null; scheduleSave(
 // 专注每 5 分钟得 1 枚龙鳞币；宝物可以卖给龙谷商人换币；币可以买小窝的背景和摆件
 const SELL = {1:3, 2:8, 3:20};
 // 摆件：像素图（字母对应颜色），价格
-const DECOR_COL = {r:10, w:16, y:15, o:14, g:20, b:12, k:11, p:21, c:22, n:13, s:19, d:17};
+const DECOR_COL = {r:10, w:16, y:15, o:14, g:20, b:12, k:11, p:21, c:22, n:13, s:19, d:17, v:23, a:24, m:25, l:26};
 const DECORS = [
   {id:"flower", name:"小花", price:6,  rows:["..p..", ".pyp.", "..p..", "..g..", ".gg.."]},
   {id:"mush",   name:"红蘑菇", price:8,  rows:[".rrr.", "rwrwr", "rrrrr", ".ww..", ".ww.."]},
@@ -3084,12 +4784,12 @@ const DECORS = [
   {id:"chest",  name:"宝箱", price:45, rows:[".nnnn.", "nyyyyn", "nnyynn", "nnnnnn"]}
 ];
 const BGS = [
-  {id:"meadow", name:"原野",   price:0,  bg:"#e7ebd9", off:"rgba(40,50,30,.06)"},
-  {id:"dusk",   name:"黄昏",   price:24, bg:"#f3d9b8", off:"rgba(120,60,20,.07)", dots:[[5, 3, 14], [30, 2, 15]]},
-  {id:"sea",    name:"海边",   price:30, bg:"#d7eef2", off:"rgba(20,60,80,.07)", ground:12},
-  {id:"snowbg", name:"雪原",   price:30, bg:"#eef3f8", off:"rgba(40,60,90,.06)", snow:true},
-  {id:"sakura", name:"樱花林", price:40, bg:"#f8e6ee", off:"rgba(120,40,70,.06)", petals:true},
-  {id:"night",  name:"星空",   price:50, bg:"#3a4470", off:"rgba(255,255,255,.05)", stars:true}
+  {id:"meadow", name:"原野",   price:0,  bg:"#e7ebd9", land:"#9cc47a", off:"rgba(40,50,30,.06)"},
+  {id:"dusk",   name:"黄昏",   price:24, bg:"#f3d9b8", land:"#d9905e", off:"rgba(120,60,20,.07)", dots:[[5, 3, 14], [30, 2, 15]]},
+  {id:"sea",    name:"海边",   price:30, bg:"#d7eef2", land:"#e9d7a6", off:"rgba(20,60,80,.07)", ground:12},
+  {id:"snowbg", name:"雪原",   price:30, bg:"#eef3f8", land:"#c4d6ea", off:"rgba(40,60,90,.06)", snow:true},
+  {id:"sakura", name:"樱花林", price:40, bg:"#f8e6ee", land:"#e7a9c3", off:"rgba(120,40,70,.06)", petals:true},
+  {id:"night",  name:"星空",   price:50, bg:"#3a4470", land:"#1f2547", off:"rgba(255,255,255,.05)", stars:true}
 ];
 function decorState(){ state.decor = state.decor || {bg:"meadow", owned:{meadow:true}, left:null, right:null}; return state.decor; }
 function addCoins(n, why){ if (!n) return; state.coins = (state.coins || 0) + n; logRewards([], ["龙鳞币 +" + n + "（" + why + "）"]); renderShop(); }
@@ -3113,7 +4813,7 @@ function drawRoom(bm, t){
   if (L) drawDecor(bm, 1, L, t);
   if (R) drawDecor(bm, 39 - R.rows[0].length, R, t);
 }
-function roomColors(){ const bg = BGS.find(b => b.id === decorState().bg) || BGS[0]; return {bg:bg.bg, off:bg.off}; }
+function roomColors(){ const bg = BGS.find(b => b.id === decorState().bg) || BGS[0]; return {bg:bg.bg, off:bg.off, land:bg.land}; }
 function iconCanvas(rows, bgc){
   const w = Math.max(...rows.map(r => r.length)), hh = rows.length, sc = 6;
   const c = h("canvas", {width:String((w + 2) * sc), height:String((hh + 2) * sc), class:"pix"});
@@ -3133,12 +4833,12 @@ function renderShop(){
     bgBox.appendChild(h("div", {class:"shop-item" + (using ? " using" : "")}, [sw, h("b", {text:b.name}),
       using ? h("span", {class:"meta", text:"使用中"}) :
       own ? h("button", {class:"btn sm soft", type:"button", text:"使用", onclick:() => { ds.bg = b.id; scheduleSave(); renderShop(); }}) :
-      h("button", {class:"btn sm", type:"button", text:b.price + " 币", disabled:(state.coins || 0) < b.price, onclick:() => buy(b)})]));
+      h("button", {class:"btn sm", type:"button", text:b.price + " 币", class:"btn sm" + ((state.coins || 0) < b.price ? " poor" : ""), onclick:() => buy(b)})]));
   });
   const dBox = $("shopDecor"); dBox.textContent = "";
   DECORS.forEach(d => {
     const own = ds.owned[d.id], at = ds.left === d.id ? "左边" : ds.right === d.id ? "右边" : null;
-    const btns = !own ? [h("button", {class:"btn sm", type:"button", text:d.price + " 币", disabled:(state.coins || 0) < d.price, onclick:() => buy(d)})]
+    const btns = !own ? [h("button", {class:"btn sm", type:"button", text:d.price + " 币", class:"btn sm" + ((state.coins || 0) < d.price ? " poor" : ""), onclick:() => buy(d)})]
       : at ? [h("span", {class:"meta", text:"摆在" + at}), h("button", {class:"x", type:"button", text:"收起", onclick:() => { if (ds.left === d.id) ds.left = null; if (ds.right === d.id) ds.right = null; scheduleSave(); renderShop(); }})]
       : [h("button", {class:"btn sm soft", type:"button", text:"放左边", onclick:() => { if (ds.right === d.id) ds.right = null; ds.left = d.id; scheduleSave(); renderShop(); }}),
          h("button", {class:"btn sm soft", type:"button", text:"放右边", onclick:() => { if (ds.left === d.id) ds.left = null; ds.right = d.id; scheduleSave(); renderShop(); }})];
@@ -3153,7 +4853,7 @@ function renderShop(){
     const last = n === 1;
     const kids = [h("img", {src:treasureIcon(t), class:"pix sell-ic", alt:""}), h("b", {text:t.name + " ×" + n})];
     if (sellConfirm === t.id) kids.push(h("span", {class:"warn", text:last ? "最后一个，卖掉图鉴上会变回问号" : ""}),
-      h("button", {class:"btn sm", type:"button", text:"确定卖 " + price + " 币", onclick:() => { state.treasures[t.id]--; sellConfirm = null; addCoins(price, "卖掉" + t.name); sfx.beep(); scheduleSave(); renderShelf(); renderShop(); }}),
+      h("button", {class:"btn sm", type:"button", text:"确定卖 " + price + " 币", onclick:() => { state.treasures[t.id]--; sellConfirm = null; addCoins(price, "卖掉" + t.name); sfx.beep(); skSayKind(t.r === 3 ? "legend" : "sell", true); skState.sparkle = Date.now() + 1800; scheduleSave(); renderShelf(); renderShop(); }}),
       h("button", {class:"x", type:"button", text:"不卖", onclick:() => { sellConfirm = null; renderShop(); }}));
     else kids.push(h("button", {class:"btn sm soft", type:"button", text:"卖 " + price + " 币", onclick:() => { sellConfirm = t.id; renderShop(); }}));
     sBox.appendChild(h("div", {class:"shop-item"}, kids));
@@ -3161,8 +4861,10 @@ function renderShop(){
 }
 function buy(item){
   const ds = decorState();
-  if ((state.coins || 0) < item.price || ds.owned[item.id]) return;
+  if (ds.owned[item.id]) return;
+  if ((state.coins || 0) < item.price){ skSay("哎呀，还差 " + (item.price - (state.coins || 0)) + " 枚龙鳞币。再专注一会儿就够了！"); sfx.beep(); return; }
   state.coins -= item.price; ds.owned[item.id] = true;
+  skSayKind("buy", true); skState.sparkle = Date.now() + 1800;
   if (BGS.indexOf(item) >= 0) ds.bg = item.id;
   else if (!ds.left) ds.left = item.id; else if (!ds.right) ds.right = item.id;
   sfx.prize(); say("买下了「" + item.name + "」！已经放进小窝了，去小龙那页看看吧。");
@@ -3182,24 +4884,273 @@ document.addEventListener("keydown", e => {
 });
 $("addFolder").addEventListener("change", function(){ state.lastFolder = this.value; scheduleSave(); });
 
+/* ================= 龙谷商店：龙人商人「阿鳞」 =================
+   原创角色：日式兽人风格的龙人，青蓝鳞片、银白鬃毛、黑金色的角，穿藏青羽织，拿一把折扇，站在柜台后面做生意。
+   场景用 160×100 的小画布画像素画，再放大 4 倍显示。 */
+const SK_W = 160, SK_H = 100, SK_X = 82;
+const SKC = {
+  wall:"#6b4636", wallD:"#563628", wallL:"#7d5541", beam:"#3d2a22",
+  wood:"#a8714a", woodL:"#c8925f", woodD:"#7a4a30", woodDD:"#5a3422",
+  scale:"#3aa89a", scaleL:"#6fd8c0", scaleD:"#1f6e6a", snout:"#59c3ac", belly:"#f2e3b3", bellyD:"#d6c08a",
+  vest:"#b13e53", vestD:"#7c2438", gold:"#ffcd75", goldD:"#c98a2b", hat:"#5d275d", hatL:"#8b5cf6",
+  horn:"#efe6c8", hornD:"#b7ad8a", eye:"#ffd23f", lens:"#d8f4ff", cheek:"#ff8fb7", ink:"#1a1c2c"
+};
+const skLo = document.createElement("canvas"); skLo.width = SK_W; skLo.height = SK_H;
+const skBg = document.createElement("canvas"); skBg.width = SK_W; skBg.height = SK_H;
+const skFg = document.createElement("canvas"); skFg.width = SK_W; skFg.height = SK_H;
+// 小瓶子
+function skBottle(g, x, y, col){ oell(g, x, y + 3, 3, 3, col); rect(g, x - 1, y - 2, 2, 3, OUT); rect(g, x - 1, y - 3, 2, 1, SKC.woodL); rect(g, x - 2, y + 1, 1, 1, "#ffffff"); }
+// 背景：木墙、窗户、货架（只画一次）
+function skDrawBg(){
+  const g = skBg.getContext("2d"); g.clearRect(0, 0, SK_W, SK_H);
+  rect(g, 0, 0, SK_W, SK_H, SKC.wall);
+  for (let x = 0; x < SK_W; x += 12){ rect(g, x, 0, 1, SK_H, SKC.wallD); rect(g, x + 1, 0, 1, SK_H, SKC.wallL); }
+  [[7, 52], [31, 20], [55, 60], [91, 34], [139, 58], [151, 16]].forEach(p => { rect(g, p[0], p[1], 2, 1, SKC.wallD); rect(g, p[0], p[1] + 1, 1, 1, SKC.wallD); });
+  rect(g, 0, 0, SK_W, 5, SKC.beam); rect(g, 0, 5, SK_W, 1, OUT);
+  // 窗户：黄昏的龙谷
+  const wx = 8, wy = 14, ww = 36, wh = 28;
+  const sky = g.createLinearGradient(0, wy, 0, wy + wh); sky.addColorStop(0, "#7ec8f0"); sky.addColorStop(.65, "#ffd9a8"); sky.addColorStop(1, "#ffb38a");
+  g.fillStyle = sky; g.fillRect(wx, wy, ww, wh);
+  ell(g, wx + 27, wy + 17, 4, 4, "#fff1c2");
+  for (let x = wx; x < wx + ww; x++){
+    const m = Math.round(wy + 16 + 4 * Math.sin((x - wx) / 4.5) + 2 * Math.sin((x - wx) / 2)), hh = Math.round(wy + 22 + 2.5 * Math.sin((x - wx) / 6 + 1));
+    rect(g, x, m, 1, wy + wh - m, "#8c8fc4"); rect(g, x, hh, 1, wy + wh - hh, "#5fa36a");
+  }
+  rect(g, wx - 2, wy - 2, ww + 4, 2, SKC.beam); rect(g, wx - 2, wy + wh, ww + 4, 3, SKC.beam); rect(g, wx - 2, wy, 2, wh, SKC.beam); rect(g, wx + ww, wy, 2, wh, SKC.beam);
+  rect(g, wx + ww / 2 - 1, wy, 2, wh, SKC.beam); rect(g, wx, wy + wh / 2 - 1, ww, 2, SKC.beam);
+  for (let x = wx + 6; x < wx + ww; x += 6) if (Math.abs(x - (wx + ww / 2)) > 2) rect(g, x, wy, 1, wh, "rgba(61,42,34,.55)");
+  for (let y = wy + 7; y < wy + wh; y += 7) if (Math.abs(y - (wy + wh / 2)) > 2) rect(g, wx, y, ww, 1, "rgba(61,42,34,.55)");
+  rect(g, wx - 3, wy + wh + 3, ww + 6, 1, OUT);
+  // 窗台上的小盆栽
+  rect(g, wx + 2, wy + wh - 4, 5, 4, "#c2673f"); ell(g, wx + 4.5, wy + wh - 6, 3, 2.5, "#38b764"); rect(g, wx + 4, wy + wh - 9, 1, 2, "#ff8fb7");
+  // 右边货架
+  [[30, 112], [52, 112]].forEach(([y, x]) => { rect(g, x, y, 44, 3, SKC.wood); rect(g, x, y, 44, 1, SKC.woodL); rect(g, x, y + 3, 44, 1, OUT); rect(g, x + 3, y + 4, 2, 3, SKC.woodD); rect(g, x + 39, y + 4, 2, 3, SKC.woodD); });
+  skBottle(g, 117, 23, "#e8455a"); skBottle(g, 125, 22, "#4a8ad6"); skBottle(g, 133, 23, "#4fae5c");
+  oell(g, 145, 26, 4, 3.5, "#d9b38c"); rect(g, 142, 21, 6, 2, SKC.woodD);                        // 罐子
+  rect(g, 116, 46, 10, 5, "#f2e3b3"); rect(g, 116, 46, 1, 5, SKC.goldD); rect(g, 125, 46, 1, 5, SKC.goldD); rect(g, 116, 51, 10, 1, OUT);   // 卷轴
+  poly(g, [[133, 51], [136, 42], [139, 51]], "#5ff0ff"); poly(g, [[137, 51], [141, 45], [143, 51]], "#9b5de5"); rect(g, 132, 51, 12, 1, OUT);  // 水晶
+  oell(g, 150, 48, 3, 3.2, "#c8313f"); ell(g, 150, 47.5, 1.8, 1.4, "#fff3d6"); rect(g, 149, 47, 1, 1, OUT); rect(g, 151, 47, 1, 1, OUT); rect(g, 149, 50, 3, 1, SKC.gold);   // 不倒翁
+  // 左边挂着的价目木牌
+  rect(g, 10, 50, 26, 14, SKC.wood); rect(g, 10, 50, 26, 1, SKC.woodL); rect(g, 10, 64, 26, 1, OUT); rect(g, 22, 46, 1, 4, OUT);
+  for (let i = 0; i < 3; i++){ rect(g, 13, 53 + i * 4, 12, 1, SKC.woodDD); ell(g, 31, 53.5 + i * 4, 1.2, 1.2, SKC.gold); }
+  // 横幅
+  // 暖帘：藏青色的布，从横梁垂下来，分成三片
+  rect(g, 111, 5, 46, 1, SKC.woodD);
+  [[112, 14], [127, 14], [142, 14]].forEach(([nx, nw]) => {
+    rect(g, nx, 6, nw, 12, "#2a3766"); rect(g, nx, 6, nw, 1, "#3e5196"); rect(g, nx, 17, nw, 1, "#1a2245");
+    rect(g, nx - 1, 6, 1, 12, OUT); rect(g, nx + nw, 6, 1, 12, OUT); rect(g, nx - 1, 18, nw + 2, 1, OUT);
+    for (let x = nx + 1; x < nx + nw - 1; x += 3) rect(g, x, 15, 2, 1, "#3e5196");
+  });
+  // 柜台（前景，挡住商人的下半身）
+  const f = skFg.getContext("2d"); f.clearRect(0, 0, SK_W, SK_H);
+  rect(f, 0, 72, SK_W, 1, OUT); rect(f, 0, 73, SK_W, 4, SKC.wood); rect(f, 0, 73, SK_W, 1, SKC.woodL); rect(f, 0, 77, SK_W, 1, OUT);
+  rect(f, 0, 78, SK_W, 22, SKC.woodD);
+  for (let x = 6; x < SK_W; x += 38){ rect(f, x, 82, 30, 14, SKC.woodDD); rect(f, x + 1, 83, 28, 12, SKC.woodD); rect(f, x + 1, 83, 28, 1, SKC.wood); }
+  oell(f, SK_X, 89, 5, 5, SKC.gold); ell(f, SK_X, 89, 3, 3, SKC.goldD); rect(f, SK_X - 1, 87, 2, 4, SKC.gold);   // 龙鳞币徽章
+  // 柜台上的东西：硬币堆、账本、小天平
+  [[24, 3], [29, 5], [34, 2]].forEach(([x, n]) => { for (let i = 0; i < n; i++){ rect(f, x - 2, 71 - i * 2, 5, 2, i % 2 ? SKC.goldD : SKC.gold); rect(f, x - 2, 71 - i * 2, 5, 1, "#fff1c2"); } rect(f, x - 3, 72, 7, 1, OUT); });
+  poly(f, [[42, 72], [44, 66], [57, 66], [55, 72]], "#f4f4f4"); rect(f, 49, 66, 1, 6, "#d6c08a"); for (let i = 0; i < 3; i++){ rect(f, 45, 68 + i * 1.5, 3, 1, "#94b0c2"); rect(f, 51, 68 + i * 1.5, 3, 1, "#94b0c2"); }
+  rect(f, 41, 72, 16, 1, OUT);
+  rect(f, 128, 60, 1, 12, SKC.goldD); rect(f, 120, 61, 17, 1, SKC.goldD); rect(f, 125, 72, 7, 1, OUT); rect(f, 126, 71, 5, 1, SKC.goldD);
+  [[120, 61], [136, 61]].forEach(([x, y]) => { line(f, x, y, x - 2, y + 5, SKC.goldD); line(f, x, y, x + 2, y + 5, SKC.goldD); rect(f, x - 3, y + 6, 7, 1, SKC.gold); });
+  ell(f, 136, 66, 1.3, 1.3, "#ff7eb6");
+}
+// 商人本人：日式兽人风格的龙人（像素图，48×58），侧着脸看向客人
+// 青蓝色鳞片、银白色鬃毛、往后扫的黑角（金角尖）、金色竖瞳、歌舞伎式的红眼线、两根金色龙须；
+// 穿藏青羽织（胸口有家纹）、白色和服领、红腰带，手里一把收起的折扇
+const SK_SPR = [
+  "......................k...k........kkgk.........",
+  ".....................kNk.kgk......kRggRk........",
+  ".................k...kNkkgRRk...kkRrRRk.........",
+  "................kNk.kwMNkRRkkkkkRRrRRk..........",
+  "................kNk.kMMNkRkNkkkRrrRRk...........",
+  "...............kMMNkMMMNkkMNkRRrRRRk............",
+  "...............kwMNkwMMMNMMNkRGRRRkNk...........",
+  "...............kMMMNMMMMNMMNkgRRRkMMNk..........",
+  "..............kMMMMMNMMMMNMNkRRRkMMMNk..........",
+  "............ddkNNNNNMNMMMNMNkRRkMNNNkNk.........",
+  "...........kkkDkkkkkNdddddddRRkNNkkkFkNk........",
+  "........kkkDkkkkkkkkkDDkRRRRkkkkkFfFkwMNk.......",
+  ".......kDDDAkEwEeEEEkDDOOokkkkFfffFFkMMNk.......",
+  "....kkkDdAdDkEEEeEEkDOODDkkFFFfFFFFkMMMMNk......",
+  "...kDDdDDDDDDkEEeEkOODAdddkFffFFFFFkVMMMNk......",
+  "..kDkdDDDDDDDdkkkkdDAdDDDDkFFFFFFFFFVwMMMNk.....",
+  ".kDDddddddddddddDkDddkDdDDkFffffFFFFVNMMMNk.....",
+  "..kDkkkkkkkkkkkkkDDDDDdDDDkFFFFFffffFVNMMNk.....",
+  "..kUUUUUUUUUUUUuukDkkkDDDDDkkkkkkkkkkVkMMMNk....",
+  "...kkUUUUUUUwUUUUUkDDDDDDDkkDkNkkNMwNVNMMMNk....",
+  "......kUUUUUUUUUUUUkDDDDkkDDDkwMNkNNMNVNMMNk....",
+  ".......kkUUUUUUUUUUUkkkkDDDDDkNMMNkkNMVMMMMNk...",
+  ".........kkkkkkkkkkkDUDDDDDDDkkMMMwNkMVMMMMNk...",
+  "...............UUUUUUUDDDDDDDDkwMNMNkwVNMMMNk...",
+  "...............uuuuuuUDDADDDDDkMMNVNkNVNMMMNk...",
+  "...............UUUUUUUDDDDDDDDkwMNVMNkMVNMMNk...",
+  "...............uuuuuuUDDDDDDDDkNMMVMNkwVNMMNk...",
+  "..............kUUUUUUUDDDDADDDkkMMNVNkMVMNNk....",
+  "..............kuuuuuuUDDDDDDDDkkwMNVNkwMVMNk....",
+  "..............kUUUUUUUDADDDDDDkkMMNVNkMMVMNk....",
+  "..............kuuuuuuUDDDDDDDDDkwMNVNkNMVMNk....",
+  ".....kkkkIkNNNkUUUUUUUDDDDDADDDkNMNMVNkwMMNk....",
+  "....kIIIIIIkNNkuuuuuuUDDDDDDDDDkkMMNVNkMMNkk....",
+  "...kILLLLLLLkNkUUUUUUUDDDDDDDDDkkwMNVNkwNkIIk...",
+  "...kILIIIIIIIkkkkkkkkkkkkkkkkkkIkMMNNkwMNkLIk...",
+  "..kILIIIIIIIIIIIIIIIIKKccKKLIIIIkNMMNkMNkIILIk..",
+  "..kILIIIIIKKKgIIIIIIIKKccKKgIIIIIkwNkkNkIIILIk..",
+  "..kILIIiIKLgIKLIIIIIIKKccKKLIIIIIkMNkgkIiIILIk..",
+  "..kILIIiIKLgIKLIIIIIIKKccKKLIIIIIkNkgIgIiIILIk..",
+  "..kILIIiIKgIgKgIIIIIIIKKKKgIIIIIIIkIIgIIiIILIk..",
+  "..kILIIiIIKKKLIIIIIIIIKKKKLIIIIIIIIIIIIIiIILIk..",
+  "..kILIIiIIIIIIIIIIIIIIIKKLIIIIIIIIIIIIIIiIILIk..",
+  "..kILIIiIIIIIIIgIIIIIIIKKgIIIIIIgIIIIIIIiIILIk..",
+  "..kILIIiIIIIIIgIgIIIIIIKKLIIIIIgIgIIIIIIiIILIk..",
+  "..kILIIiIIIIIIIgIIIIIIIKKLIIIIIIgkkIIIIIiIILIk..",
+  "..kILIIiIIIIIIIIIIIIIIIKKgIIIIIIGOIIIIIIiIILIk..",
+  "..kILIIiIIIIIIIIIIIIIIIKKLIIIIIIIgOIIIIIiIILIk..",
+  "..kILIIiIIIIIkkkkkkkkkkkkkkkkkkkkGOIIIIIiIILIk..",
+  "..kILIIiIIIIkOOOOOOOOOOOOOOOOOOOOOgOIIIIiIILIk..",
+  "..kILIIiIIIIkOoOOOOOOOOOOOOOOOOOOoGOIIIIiIILIk..",
+  "..kILIIiIIIIkOOOOOOgOOOOOOOOgOOOOOOgOIIIiIILIk..",
+  "..kILIIiIIIIkOOOOOgGgOOOOOOgGgOOOOOGOIIIiIILIk..",
+  "..kiIIIiIIIIkOOOOOOgOOOOOOOOgOOOOOkDADkIiIIIik..",
+  "..kiiIiiiIIIkooooooooooooooooooooodUDUkiiiIiik..",
+  "..kDDDkiiIIIkIIIIIIIIIIKKIIIIIIIIIIkdIIiikDDDk..",
+  "..kDdDDkiIIIkIIIIIIIIIIKKIIIIIIIIIIkIIIikDDdDk..",
+  "..kdDdDDkkIIkIIIIIIIIIIKKIIIIIIIIIIkIIkkDDdDdk..",
+  "................................................"
+];
+const SK_PAL = {A:"#5aa3ad", D:"#2f6f7c", E:"#ffc93c", F:"#4fc3b4", G:"#a8741f", I:"#2a3766", K:"#f1ece2", L:"#3e5196", M:"#eeeaf6", N:"#a9a2cc", O:"#b0303f", R:"#2b2735", U:"#eadfc4", V:"#7a7399", c:"#c7bfae", d:"#1d4552", e:"#4a1f0a", f:"#2a8a80", g:"#f0c050", i:"#1a2245", k:"#14121c", o:"#6e1b28", r:"#55506a", u:"#c4b48f", w:"#ffffff"};
+const SK_SX = SK_X - 24, SK_SY = 15;
+function skDrawKeeper(g, t, st){
+  const bob = Math.floor(t / 6) % 2, ox = SK_SX, oy = SK_SY + bob;
+  // 尾巴：从右后方绕上来，尾尖有一片鳍
+  const sway = Math.round(2 * Math.sin(t / 5)), bx = SK_X + 18;
+  const tail = [[bx, 70], [bx + 10, 64], [bx + 15 + sway, 54], [bx + 13 + sway, 46]];
+  [[3.4, "#14121c"], [2.5, "#2f6f7c"]].forEach(([r0, col], pass) => {
+    for (let i = 0; i < tail.length - 1; i++){ const a = tail[i], b = tail[i + 1]; for (let k = 0; k <= 8; k++){
+      const px = a[0] + (b[0] - a[0]) * k / 8, py = a[1] + (b[1] - a[1]) * k / 8 + bob; ell(g, px, py, r0 - i * .6, r0 - i * .6, col);
+      if (pass) ell(g, px - .7, py - .8, .9, .9, "#5aa3ad");
+    } }
+  });
+  const tip = tail[3]; opoly(g, [[tip[0] - 3, tip[1] + 2 + bob], [tip[0] + 1, tip[1] - 7 + bob], [tip[0] + 5, tip[1] + bob], [tip[0] + 1, tip[1] + 3 + bob]], "#4fc3b4");
+  line(g, tip[0], tip[1] + 1 + bob, tip[0] + 1, tip[1] - 5 + bob, "#2a8a80");
+  // 本体
+  for (let y = 0; y < SK_SPR.length; y++){ const r = SK_SPR[y]; for (let x = 0; x < r.length; x++){ const c = r[x]; if (c !== ".") rect(g, ox + x, oy + y, 1, 1, SK_PAL[c]); } }
+  // 龙须：从鼻子下面长出来，顺着下巴往后飘，末端会慢慢摆动
+  [[0, 0], [1, 2]].forEach(([d0, d1]) => {
+    const w1 = Math.sin(t / 7 + d0) * 1.5, w2 = Math.sin(t / 7 + 1.2 + d0) * 2.5;
+    const pts = [[4, 17 + d1 * .5], [5 + d1, 21 + d1], [9 + d1, 24 + d1 + w1 * .4], [15 + d1, 26 + d1 + w1], [21 + d1, 26 + d1 + w2], [25 + d1, 28 + d1 + w2 * 1.3]];
+    for (let i = 0; i < pts.length - 1; i++) line(g, Math.round(ox + pts[i][0]), Math.round(oy + pts[i][1]), Math.round(ox + pts[i + 1][0]), Math.round(oy + pts[i + 1][1]), d1 ? "#a8741f" : "#f0c050");
+  });
+  // 眨眼 / 开心眯眼
+  const blink = !st.happy && (t % 40 === 0 || t % 40 === 1);
+  if (blink || st.happy){
+    rect(g, ox + 12, oy + 12, 8, 3, SK_PAL.D);
+    if (st.happy){ rect(g, ox + 13, oy + 13, 1, 1, OUT); rect(g, ox + 14, oy + 12, 4, 1, OUT); rect(g, ox + 18, oy + 13, 1, 1, OUT); }
+    else rect(g, ox + 12, oy + 13, 8, 1, OUT);
+  }
+  // 说话：嘴巴一张一合
+  if (st.talking && Math.floor(t / 2) % 2){ rect(g, ox + 5, oy + 18, 10, 1, OUT); rect(g, ox + 6, oy + 19, 8, 1, "#5a1f2a"); rect(g, ox + 5, oy + 20, 10, 1, OUT); rect(g, ox + 12, oy + 19, 1, 1, "#ffffff"); }
+}
+// 窗外偶尔飞过一只小龙的剪影
+function skDrawFlyer(g, t){
+  const p = (t % 220) / 220; if (p > .5) return;
+  const fx = Math.round(10 + p * 2 * 40), fy = 20 + Math.round(2 * Math.sin(t / 3));
+  g.save(); g.beginPath(); g.rect(8, 14, 36, 28); g.clip();
+  const up = Math.floor(t / 2) % 2;
+  rect(g, fx, fy, 4, 1, "#3d2a22"); rect(g, fx + 4, fy - 1, 1, 1, "#3d2a22"); rect(g, fx + 1, fy - (up ? 2 : 0), 1, up ? 2 : 1, "#3d2a22"); rect(g, fx + 2, fy + (up ? 0 : 1), 1, 1, "#3d2a22"); rect(g, fx - 2, fy + 1, 2, 1, "#3d2a22");
+  g.restore();
+}
+const skState = {t:0, talking:false, happy:0, sparkle:0, text:"", shown:0, iv:null, greeted:false};
+function skRender(){
+  const big = $("shopLcd"); if (!big) return;
+  const g = skLo.getContext("2d"), t = skState.t;
+  if (!skDrawBg.done){ skDrawBg(); skDrawBg.done = true; }
+  g.clearRect(0, 0, SK_W, SK_H);
+  g.drawImage(skBg, 0, 0);
+  skDrawFlyer(g, t);
+  skDrawKeeper(g, t, {talking:skState.talking, happy:Date.now() < skState.happy});
+  g.drawImage(skFg, 0, 0);
+  if (Date.now() < skState.sparkle){ const k = t % 4; [[SK_X + 13, 57], [SK_X + 17, 61], [SK_X + 10, 64]].forEach((p, i) => { if ((i + k) % 2) { rect(g, p[0], p[1] - 1, 1, 3, "#ffffff"); rect(g, p[0] - 1, p[1], 3, 1, "#ffffff"); } }); }
+  const G = big.getContext("2d"), S = big.width / SK_W;
+  G.imageSmoothingEnabled = false; G.drawImage(skLo, 0, 0, big.width, big.height);
+  // 灯笼的暖光（在放大后的画布上画，边缘柔和）
+  [[52, 9], [104, 9]].forEach(([lx, ly], i) => {
+    const fl = .32 + .06 * Math.sin(t / 2 + i * 2) + (t % 13 === i * 5 ? .08 : 0);
+    const rg = G.createRadialGradient(lx * S, (ly + 6) * S, 4, lx * S, (ly + 6) * S, 34 * S);
+    rg.addColorStop(0, "rgba(255,190,110," + fl + ")"); rg.addColorStop(1, "rgba(255,190,110,0)");
+    G.fillStyle = rg; G.fillRect(0, 0, big.width, big.height);
+  });
+  [[52, 9], [104, 9]].forEach(([lx, ly]) => {        // 提灯本体画在光的上面：白纸圆灯笼，红色横纹，黑色上下盖
+    const P = (x, y, w, hh, c) => { G.fillStyle = c; G.fillRect(x * S, y * S, w * S, hh * S); };
+    P(lx - .5, 5, 1, ly - 5, OUT);
+    P(lx - 3, ly, 7, 2, OUT); P(lx - 3, ly + 10, 7, 2, OUT);
+    P(lx - 4, ly + 2, 9, 8, OUT);
+    P(lx - 3, ly + 2, 7, 8, "#fff3d6"); P(lx - 4, ly + 3, 9, 6, "#fff3d6");
+    P(lx - 4, ly + 3, 1, 6, OUT); P(lx + 4, ly + 3, 1, 6, OUT);
+    P(lx - 3, ly + 4, 7, 1, "#e8c9a0"); P(lx - 3, ly + 7, 7, 1, "#e8c9a0");
+    P(lx - 3, ly + 5, 7, 2, "#c8313f");
+    P(lx + 1, ly + 2, 1, 2, "#ffffff");
+    P(lx - 2, ly, 5, 1, "#3a3540"); P(lx - 2, ly + 11, 5, 1, "#3a3540");
+  });
+  G.fillStyle = "#f1ece2"; G.font = Math.round(6.4 * S) + "px " + getComputedStyle(document.body).fontFamily;
+  G.textAlign = "center"; G.textBaseline = "middle"; G.fillText("龙谷商店", 134 * S, 11.2 * S);
+}
+// 说话：一个字一个字地出现，说话时嘴巴一张一合
+const SK_LINES = {
+  greet:["欢迎光临龙谷商店！我是龙人商人阿鳞。", "专注攒下的龙鳞币，在我这儿每一枚都算数。", "今天想给小窝添点什么？慢慢挑，不着急。", "哟，又见面了！最近专注得怎么样？"],
+  rich:["哇，钱袋鼓鼓的嘛！看来你最近很努力。"],
+  poorGreet:["钱袋有点瘪？去专注一会儿再来，好货我给你留着。"],
+  buy:["好眼光！这件我给你包好了。", "成交！你的小龙一定会喜欢。", "谢谢惠顾！龙鳞币我收下啦。"],
+  sell:["这件宝物不错，价钱公道，成交！", "我收下了。放心，我会好好擦亮它。"],
+  legend:["传、传说级的！这可是好东西……20 枚，不能再多了！"],
+  poke:["别戳我的鬃毛，梳了一早上呢。", "听说远征的秘境里，偶尔能挖到宝物……", "我年轻时也是一条只知道睡觉的懒龙，后来学会了番茄钟。", "摆件左右各能放一个，搭配一下更好看。", "这把扇子？做生意要有派头。", "龙谷的规矩：坚持完的专注，才能换成龙鳞币。", "放弃一个番茄可换不来一枚龙鳞币哦。"],
+  soldOut:["货都被你买光啦！下次进了新货再告诉你。"]
+};
+function skSay(text, happy){
+  skState.text = text; skState.shown = 0; skState.talking = true;
+  if (happy) skState.happy = Date.now() + 2500;
+  const el = $("shopTalk"); if (el) el.textContent = "";
+}
+function skSayKind(kind, happy){ skSay(pick(SK_LINES[kind]), happy); }
+function skGreet(){
+  const c = state.coins || 0, ds = decorState(), left = BGS.concat(DECORS).filter(i => !ds.owned[i.id]);
+  if (!left.length) skSayKind("soldOut");
+  else if (c >= 30) skSayKind("rich", true);
+  else if (c < Math.min(...left.map(i => i.price))) skSayKind("poorGreet");
+  else skSayKind("greet");
+}
+function skTick(){
+  if (curTab !== "dex" || document.hidden) return;
+  if (!skState.greeted){ skState.greeted = true; skGreet(); }
+  skState.t++;
+  if (skState.talking){
+    skState.shown = Math.min(skState.text.length, skState.shown + 2);
+    const el = $("shopTalk"); if (el) el.textContent = skState.text.slice(0, skState.shown);
+    if (skState.shown >= skState.text.length) skState.talking = false;
+  }
+  skRender();
+}
+setInterval(skTick, 150);
+$("shopLcd").addEventListener("click", () => { skSayKind("poke", Math.random() < .5); sfx.happy(); });
+
 /* ================= 启动 ================= */
 function renderAll(){
   $("temperSel").value = state.temper; renderFocusSettings();
-  renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn(); renderFocus(); renderStats(); renderShop(); renderAsk(); renderRpg();
+  renderPet(); renderTasks(); renderShelf(); renderDex(); renderSound(); renderRewards(); renderMusicBtn(); renderFocus(); renderStats(); renderShop(); renderAsk(); renderRpg(); renderAdv(); renderTogether();
 }
 renderAll();
 let savedTab = "focus"; try { savedTab = localStorage.getItem(TAB_KEY) || (state.tasks.length ? "focus" : "todo"); } catch(e){}
 setTab(state.needEgg ? "dragon" : savedTab, true);
-if (stageOf(state.pet.food) === 4 && !state.pet.form) evolve();   // 旧存档里已经是成龙的，补一个形态
+if (petStage() === 4 && !state.pet.form) evolve();   // 旧存档里已经是成龙的，补一个形态
 checkUnlocks();
 (function greet(){
-  const emo = emotion(), st = stageOf(state.pet.food);
+  const emo = emotion(), st = petStage();
   if (state.needEgg){ say("欢迎！先挑一颗龙蛋吧。"); return; }
-  if (st === 0){ say("这是一颗" + SPECIES[state.pet.species].name + "的蛋。做完小事喂它，喂 " + (STAGES[1].min - state.pet.food) + " 口就会孵化。"); return; }
+  if (st === 0){ say("这是一颗" + SPECIES[state.pet.species].name + "的蛋。再专注 " + Math.max(0, EGG_MIN - (state.pet.eggMin || 0)) + " 分钟就会孵化。"); return; }
   if (emo.k === "angry") say("「" + emo.task.title + "」已经放了 " + daysText(emo.days) + "！哼！");
   else if (emo.k === "grumpy") say("「" + emo.task.title + "」放了 " + daysText(emo.days) + "了……");
   else if (emo.k === "hungry") say(pick(LINES.hungry));
-  else say(pick(LINES.greet));
+  else say(memoryLine() || pick(LINES.greet));
   lastEmo = emo.k; nagAt = Date.now();
 })();
 setInterval(() => { renderMeters(); renderTasks(); }, 10 * MIN);
