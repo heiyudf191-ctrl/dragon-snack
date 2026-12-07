@@ -517,6 +517,34 @@ details.done-list summary{cursor:pointer}
 .cast-log.new{animation:castNew 1.6s ease-out}
 @keyframes castNew{0%{color:#fff;opacity:1;transform:translateX(6px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.cast-live,.cast-log.new{animation:none}}
+/* 手机上：游戏机刚好放进一屏。屏幕会按手机高度自动缩放，等级与成长收进一个可以展开的按钮里 */
+.dev-more-btn{display:none}
+@media (max-width:840px){
+  #device .screen canvas{margin-inline:auto}
+  .dev-top{margin-bottom:6px}
+  .talk{margin-top:6px;min-height:3em;padding:4px 10px}
+  .cast{margin-top:6px}
+  .dbtns{margin-top:8px}
+  .dbtn i{width:40px!important;height:40px!important}
+  .meters{margin-top:8px}
+  .play-word{margin-top:6px;font-size:12px}
+  .dev-more-btn{display:flex;width:100%;margin-top:8px;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;
+    font:inherit;font-size:13px;color:#fff;text-shadow:1px 1px 0 var(--line);background:rgba(0,0,0,.35);border:2px solid var(--line);cursor:pointer}
+  .dev-more-btn b{font-weight:400;color:var(--accent)}
+  .dev-more:not(.open){display:none}
+  .dev-more.open{padding-top:2px}
+}
+/* 特别矮的手机：再紧凑一点 */
+@media (max-width:840px) and (max-height:720px){
+  .device{padding-top:8px!important}
+  .cast{padding:3px 8px;line-height:1.45}
+  .cast-log{display:none}
+  .talk{min-height:2.6em;font-size:13px}
+  .dbtns{margin-top:6px}
+  .dbtn i{width:34px!important;height:34px!important}
+  .meters{grid-template-columns:auto 1fr auto auto 1fr auto;margin-top:6px}
+  .dev-more-btn{margin-top:6px;padding:3px 10px}
+}
 .talk{background:linear-gradient(180deg,#b6c4ac,var(--lcd-bg));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.12)}
 .box{background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.06))}
 .sec-title{text-shadow:3px 3px 0 var(--line)}
@@ -702,6 +730,14 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
   .eggs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* 手机：底部分页栏是浮在最下面的，按它的真实高度给页面底部留出空位，这样滚到底什么都不会被挡住。
+   --tabbar-h 由脚本量出来（不同手机、有没有底部横条，高度都不一样）。放在最后，不会被前面的规则盖掉。 */
+@media (max-width:840px){
+  body{padding-bottom:calc(var(--tabbar-h, 80px) + 16px)}
+  html{scroll-padding-bottom:calc(var(--tabbar-h, 80px) + 12px)}
+  .wallet{bottom:calc(var(--tabbar-h, 80px) + 6px)}
+  .coach{bottom:calc(var(--tabbar-h, 80px) + 8px)}
+}
 </style>
 </head>
 <body>
@@ -733,6 +769,8 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         <span>饱食</span><span class="pips" id="fullPips"></span><span class="mood-word" id="fullWord"></span>
       </div>
       <div class="play-word" id="playWord"></div>
+      <button class="dev-more-btn" type="button" id="devMoreBtn" aria-controls="devMore" aria-expanded="false"><span id="devMoreSum">等级与成长</span><b>▸</b></button>
+      <div class="dev-more" id="devMore">
       <div class="rpg-box" id="attrPanel">
         <div class="lv-row"><b class="lv" id="lvBadge">Lv.1</b><span class="ebar"><i id="expBar"></i></span><span class="meta" id="expWord"></span></div>
         <div id="attrList" class="attr-list"></div>
@@ -742,6 +780,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="bar"><i id="growBar"></i></div>
       <ul class="grow-list" id="growList"></ul>
       <div class="dev-actions" id="devActions"></div>
+      </div>
     </div>
 
     <details class="rewards box fold" id="rewardsBox" open>
@@ -4532,6 +4571,38 @@ function castTick(){
 }
 setInterval(castTick, 1000);
 
+// 量一下底部分页栏有多高，告诉 CSS 给页面底部留多少空位
+function measureTabbar(){ const tb = $("tabbar"); if (tb) document.documentElement.style.setProperty("--tabbar-h", tb.offsetHeight + "px"); }
+measureTabbar();
+if (window.ResizeObserver) new ResizeObserver(measureTabbar).observe($("tabbar"));
+addEventListener("resize", measureTabbar);
+
+// 手机上让游戏机刚好放进一屏：量一下除了屏幕以外还要多高，剩下的高度给屏幕
+function fitDevice(){
+  const cv = $("lcd"), dev = $("device");
+  if (!matchMedia("(max-width:840px)").matches || !dev.offsetParent){ if (cv.style.width) cv.style.width = ""; return; }
+  const tb = $("tabbar"), avail = (window.visualViewport ? visualViewport.height : innerHeight) - (tb ? tb.offsetHeight : 0) - 20;
+  const old = cv.style.width; cv.style.width = "";
+  const full = cv.getBoundingClientRect().height, extra = dev.getBoundingClientRect().height - full;
+  const want = Math.max(120, Math.min(full, avail - extra));
+  const w = want >= full - 1 ? "" : Math.floor(want * cv.width / cv.height) + "px";
+  if (cv.style.width !== w || old !== w) cv.style.width = w;
+}
+function devMoreSum(){
+  const g = $("growLabel").textContent;
+  $("devMoreSum").textContent = "📈 " + $("lvBadge").textContent + " · " + $("stageName").textContent.split(" · ")[0] + (g ? " · " + g : "");
+}
+function setDevMore(open){
+  $("devMore").classList.toggle("open", open); $("devMoreBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  $("devMoreBtn").querySelector("b").textContent = open ? "▾ 收起" : "▸ 展开";
+  try { localStorage.setItem("dragon-snack-devmore", open ? "1" : "0"); } catch(e){}
+}
+$("devMoreBtn").addEventListener("click", () => { setDevMore(!$("devMore").classList.contains("open")); fitDevice(); });
+try { setDevMore(localStorage.getItem("dragon-snack-devmore") === "1"); } catch(e){ setDevMore(false); }
+setInterval(() => { devMoreSum(); fitDevice(); }, 1000);
+addEventListener("resize", fitDevice);
+if (window.visualViewport) visualViewport.addEventListener("resize", fitDevice);
+
 /* ================= 进化 ================= */
 function evolve(){
   const p = state.pet;
@@ -5013,6 +5084,7 @@ function showGuide(){
   const g = GUIDE[guideAt];
   if (GUIDE_TAB[g.id]) setTab(GUIDE_TAB[g.id], true);
   const el = document.querySelector(g.sel);
+  if (el && el.closest("#devMore")) setDevMore(true);
   if (el){ el.classList.add("coach-on"); el.scrollIntoView({block:"center", behavior:"smooth"}); }
   $("coachStep").textContent = (guideAt + 1) + " / " + GUIDE.length;
   $("coachText").textContent = "";
@@ -5487,6 +5559,7 @@ function setTab(tab, noScroll){
   document.querySelectorAll(".main > [data-page]").forEach(el => el.classList.toggle("on", el.dataset.page === tab));
   document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
   try { localStorage.setItem(TAB_KEY, tab); } catch(e){}
+  fitDevice();
   if (!noScroll) window.scrollTo({top:0});
   renderMinibar();
   if (tab === "adv") renderAdv();
