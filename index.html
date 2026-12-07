@@ -505,6 +505,18 @@ details.done-list summary{cursor:pointer}
 .screen{background:linear-gradient(180deg,#1c2119,#10140e);box-shadow:inset 0 0 0 3px #262c22,inset 0 6px 14px rgba(0,0,0,.6)}
 .screen::after{content:"";position:absolute;inset:10px;border-radius:4px;pointer-events:none;
   background:linear-gradient(125deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.06) 22%,transparent 23%,transparent 100%)}
+/* 小龙电视播报：屏幕下面的一条小字幕 */
+.cast{margin:8px 4px 0;padding:5px 9px 6px;background:#141812;border:3px solid var(--line);border-radius:6px;font-size:12px;line-height:1.55;
+  box-shadow:inset 0 0 0 2px #262c22;min-width:0}
+.cast>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cast-now{color:var(--accent)}
+.cast-live{color:#ff5d5d;margin-right:6px;animation:castBlink 2s steps(1) infinite}
+@keyframes castBlink{50%{opacity:.35}}
+.cast-think{color:#e8eedc}
+.cast-log{color:var(--lime);opacity:.85}
+.cast-log.new{animation:castNew 1.6s ease-out}
+@keyframes castNew{0%{color:#fff;opacity:1;transform:translateX(6px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.cast-live,.cast-log.new{animation:none}}
 .talk{background:linear-gradient(180deg,#b6c4ac,var(--lcd-bg));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.12)}
 .box{background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.06))}
 .sec-title{text-shadow:3px 3px 0 var(--line)}
@@ -703,6 +715,11 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       </div>
       <div class="screen" id="screen" title="点屏幕摸摸它">
         <canvas id="lcd" width="400" height="280" aria-label="电子宠物屏幕" role="img"></canvas>
+      </div>
+      <div class="cast" id="cast" title="小龙电视播报：它现在在做什么、在想什么、小窝里刚发生了什么">
+        <div class="cast-now"><span class="cast-live">● 直播</span><span id="castNow"></span></div>
+        <div class="cast-think" id="castThink"></div>
+        <div class="cast-log" id="castLog"></div>
       </div>
       <div class="talk" id="talk" aria-live="polite"></div>
       <div class="dbtns">
@@ -4503,6 +4520,17 @@ function innerThought(){
   return pick(["今天天气真好。", "嘿嘿。", "小窝真舒服。", "我很好，你呢？"]);
 }
 
+// 小龙电视播报：屏幕下面那条字幕，每秒更新；心里话 9 秒换一句；生态日志有新事会闪一下
+let castThought = "", castThoughtAt = 0, castLast = "";
+function castTick(){
+  const now = $("castNow"); if (!now || !now.offsetParent) return;
+  const t1 = doingText() + " · " + WEATHER_NAME[world.weather] + " · " + partOfDay();
+  if (now.textContent !== t1){ now.textContent = t1; now.title = t1; }
+  if (Date.now() - castThoughtAt > 9000){ castThoughtAt = Date.now(); castThought = innerThought(); $("castThink").textContent = $("castThink").title = "💭 " + castThought; }
+  const l = world.log[0], t3 = l ? "🌱 " + l.t + " " + l.text : "🌱 小窝里还很安静";
+  if (t3 !== castLast){ const el = $("castLog"); el.textContent = el.title = t3; if (castLast){ el.classList.remove("new"); void el.offsetWidth; el.classList.add("new"); } castLast = t3; }
+}
+setInterval(castTick, 1000);
 
 /* ================= 进化 ================= */
 function evolve(){
