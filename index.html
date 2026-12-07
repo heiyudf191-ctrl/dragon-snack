@@ -68,6 +68,16 @@ canvas,.pix{image-rendering:pixelated;image-rendering:crisp-edges}
 .device[data-sp="cloud"]{--shell:#7f97bd;--btn:#f4f4f4;--plate:#f4f4f4}
 .device[data-sp="bone"]{--shell:#3a3f4a;--btn:#e8e2c9;--plate:#e8e2c9}
 .device[data-sp="star"]{--shell:#23205a;--btn:#ffcd75;--plate:#ffcd75}
+.device[data-sp="bee"]{--shell:#d9a514;--btn:#2b2b2b;--plate:#fff4b0}
+.device[data-sp="jelly"]{--shell:#7a4fb0;--btn:#7ff0e8;--plate:#f6e8ff}
+.device[data-sp="shroom"]{--shell:#b8423a;--btn:#fff4e0;--plate:#fff4e0}
+.device[data-sp="crystal"]{--shell:#4a5578;--btn:#7af0ff;--plate:#e8fbff}
+.device[data-sp="angler"]{--shell:#173442;--btn:#ffe066;--plate:#ffe066}
+.device[data-sp="kite"]{--shell:#c9a77a;--btn:#e8455a;--plate:#ffffff}
+.device[data-sp="forge"]{--shell:#4a4248;--btn:#ff7a2a;--plate:#ffd27a}
+.device[data-sp="lunar"]{--shell:#3b3870;--btn:#ffcf5a;--plate:#ffcf5a}
+.device[data-sp="dune"]{--shell:#b5823f;--btn:#8a3a2a;--plate:#fff0c8}
+.device[data-sp="gear"]{--shell:#7a5a26;--btn:#5fd0ff;--plate:#fff0c0}
 .device.shiny{border-color:#ffcd75;box-shadow:inset -6px -6px 0 rgba(0,0,0,.32),inset 6px 6px 0 rgba(255,255,255,.1),0 0 0 4px var(--line),6px 6px 0 4px #ffcd75}
 .shiny-tag{font-size:11px;padding:0 6px;border:2px solid var(--line);background:#ffcd75;color:var(--accent-ink);margin-left:4px}
 .talk .gbtns{display:flex;gap:10px;margin-top:6px}
@@ -641,6 +651,28 @@ details.done-list summary{cursor:pointer}
 .settag{font-size:11px;border:2px dashed #566c86;padding:1px 6px;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
 .settag.on{border-style:solid;border-color:var(--lime);color:var(--lime)}
 .egg-card .egg-el{color:var(--accent)}
+
+/* ---------- 重构：子分页、可收起的面板、说明框 ---------- */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px;padding:4px;border:3px solid var(--line);background:var(--bg);box-shadow:3px 3px 0 var(--line)}
+.subtabs button{flex:1 1 0;min-width:0;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);padding:5px 6px;font-size:14px;position:relative;white-space:nowrap}
+.subtabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.subtabs .dot{position:absolute;top:2px;right:4px;width:7px;height:7px;background:var(--orange);border:2px solid var(--line)}
+.subpage:not(.sub-on){display:none!important}
+.tipbox{margin:6px 0 10px;font-size:13px;color:var(--muted)}
+.tipbox summary{cursor:pointer;display:inline-block;color:var(--muted)}
+.tipbox summary:hover{color:var(--ink)}
+.tipbox p{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:rgba(0,0,0,.18);line-height:1.6}
+.f-setup{display:flex;flex-direction:column;gap:8px;padding:8px;border:2px dashed #3b4766;border-radius:4px}
+.fold > summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary h3{font-size:16px;color:var(--accent);margin:0}
+.fold > summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+.fold:not([open]) > summary::after{content:"▸"}
+.fold-sum{font-size:12px;color:var(--muted)}
+.fold[open] .fold-sum{display:none}
+.panel.fold{display:flex;flex-direction:column;gap:4px}
+.intro p{margin:4px 0 0}
+@media (max-width:480px){ .subtabs button{font-size:13px;padding:5px 2px} }
 @media (prefers-reduced-motion:reduce){ .bar i{transition:none} .dev-top .led.focus,.skill-row.pending .skill{animation:none} }
 /* 手机：按钮更好按，字号不让浏览器自动放大，点击没有蓝色闪光 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -695,8 +727,8 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="dev-actions" id="devActions"></div>
     </div>
 
-    <div class="rewards box" aria-label="奖励">
-      <h3>奖励板</h3>
+    <details class="rewards box fold" id="rewardsBox" open>
+      <summary><h3>奖励板</h3><span class="fold-sum" id="rbSum"></span></summary>
       <div class="rb-row"><span class="lab">今日小目标</span><span class="pips daily" id="dailyPips"></span><span class="val" id="dailyWord"></span></div>
       <div class="rb-row"><span class="lab">龙鳞币</span><span class="val" id="miniCoins"></span></div>
       <div class="rb-row"><span class="lab">玩耍时间</span><span class="val" id="playWord2"></span></div>
@@ -704,9 +736,10 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="rb-row"><span class="lab">进化倾向</span><span class="val" id="evoWord"></span></div>
       <div class="perk"><b id="perkTag"></b><span id="perkText"></span></div>
       <ul class="rlog" id="rewardLog"></ul>
-    </div>
+    </details>
 
-    <div class="panel box">
+    <details class="panel box fold" id="setBox">
+      <summary><h3>设置与备份</h3></summary>
       <div class="setting">
         <label for="temperSel">脾气</label>
         <select id="temperSel">
@@ -725,7 +758,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         </span>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
-    </div>
+    </details>
   </aside>
 
   <main class="main">
@@ -741,7 +774,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
     <header class="intro">
       <h1>小龙零食罐</h1>
       <button class="btn sm soft guide-btn" type="button" id="guideBtn">玩法指南</button>
-      <p>把拖着的事放进文件夹，拆成小步骤，用专注计时一口一口啃掉。只有完整坚持完一次专注，小龙才吃得到东西；中途放弃，它会很失望。</p>
+      <p>拖着的事拆成小步，专注一口一口啃掉。坚持完才有奖励。</p>
     </header>
 
     <section class="focus box" id="focusPanel" aria-labelledby="t-focus" data-phase="idle" data-page="focus">
@@ -750,9 +783,10 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="f-bar"><i id="fBar"></i></div>
       <div class="f-phase" id="fPhase"></div>
       <div class="f-exp" id="fExp"></div>
-      <div class="tabs f-len" id="fLen" aria-label="专注时长"></div>
-      <div class="wish-bar" id="wishBar" hidden></div>
-      <div class="goal-pick" id="goalPick"></div>
+      <div class="f-setup">
+        <div class="tabs f-len" id="fLen" aria-label="专注时长"></div>
+        <div class="goal-pick" id="goalPick"></div>
+      </div>
       <select id="fTarget" hidden aria-hidden="true"></select>
       <div class="f-btns" id="fBtns"></div>
       <div class="ask-done" id="askDone" hidden>
@@ -763,6 +797,7 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
         <label for="diaryInput" id="diaryLab"></label>
         <div class="diary-row"><input class="field" id="diaryInput" maxlength="60" placeholder="比如：画完了三张分镜草图"><button class="btn sm" type="submit">记下</button><button class="x" type="button" id="diarySkip">不写了</button></div>
       </div></form>
+      <div class="wish-bar" id="wishBar" hidden></div>
       <details class="f-set">
         <summary>计时设置</summary>
         <div class="f-set-body">
@@ -831,40 +866,60 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
     </details>
 
     <section aria-labelledby="t-adv" data-page="adv">
-      <h2 class="sec-title" id="t-adv">远征 <small id="advPower"></small></h2>
-      <p class="tip">专注 15 分钟以上，小龙就会出发去远征：每专注 5 分钟发生一次冒险，属性越高越容易成功。成功能带回素材，素材可以打造装备，装备让下一次远征更顺利。中途放弃的话，它会迷路，空手回来。</p>
+      <h2 class="sec-title" id="t-adv">冒险 <small id="advPower"></small></h2>
       <div class="adv-now box" id="advNow"></div>
-      <h3 class="sub-title">⚔ 讨伐 <small id="bossPower"></small></h3>
-      <p class="tip">在「今天」页选「讨伐」目标去专注：每专注 5 分钟打一回合。Boss 的血量会一直记着，可以分几次慢慢打；中途放弃，Boss 会趁机回 10% 的血。第一次打败 Boss 必掉一件稀有以上的装备，还有龙魂石（强化装备用）。</p>
-      <div class="boss-stats" id="bossStats"></div>
-      <div class="boss-elem box" id="bossElem"></div>
-      <div class="boss-list" id="bossList"></div>
-      <div id="bossLast"></div>
-      <div class="maps" id="advMaps"></div>
-      <h3 class="sub-title">上次远征</h3>
-      <div class="adv-last box" id="advLast"></div>
-      <h3 class="sub-title">进行中的故事</h3>
-      <div class="adv-story box" id="advStory"></div>
-      <h3 class="sub-title">明信片相册 <small id="albumCount"></small></h3>
-      <p class="tip">远征成功时，小龙有机会从路上带回一张明信片。每张地图 3 张，还有一张藏在故事的结尾。点开能看大图。</p>
-      <div class="album" id="advAlbum"></div>
-      <h3 class="sub-title">技能 <small>每 5 级二选一，选了就不能改</small></h3>
-      <div class="skills" id="advSkills"></div>
-      <h3 class="sub-title">素材袋</h3>
-      <div class="mat-bag" id="advMats"></div>
-      <h3 class="sub-title">装备 <small>装备只加远征时的实力，不影响进化</small></h3>
-      <div class="slots" id="advSlots"></div>
-      <h3 class="sub-title">龙谷工坊 <small>素材 + 龙鳞币打造，打造好自动装上</small></h3>
-      <div class="shop-grid" id="advGear"></div>
+      <div class="subtabs" data-group="adv" role="tablist" aria-label="冒险分类">
+        <button type="button" data-sub="boss">⚔ 讨伐</button>
+        <button type="button" data-sub="exped">🗺 远征</button>
+        <button type="button" data-sub="gear">🛡 装备<b class="dot" id="dotGear" hidden></b></button>
+        <button type="button" data-sub="album">📮 故事</button>
+      </div>
+      <div class="subpage" data-group="adv" data-sub="boss">
+        <details class="tipbox"><summary>ⓘ 讨伐怎么玩</summary><p>在「今天」页选「讨伐」目标去专注：每专注 5 分钟打一回合。Boss 的血量会一直记着，可以分几次慢慢打；中途放弃，Boss 会趁机回 10% 的血。第一次打败 Boss 必掉一件稀有以上的装备，还有龙魂石（强化装备用）。</p></details>
+        <h3 class="sub-title">战斗数值 <small id="bossPower"></small></h3>
+        <div class="boss-stats" id="bossStats"></div>
+        <div class="boss-elem box" id="bossElem"></div>
+        <h3 class="sub-title">Boss</h3>
+        <div class="boss-list" id="bossList"></div>
+        <div id="bossLast"></div>
+      </div>
+      <div class="subpage" data-group="adv" data-sub="exped">
+        <details class="tipbox"><summary>ⓘ 远征怎么玩</summary><p>在「今天」页选「远征」目标、专注 15 分钟以上，小龙就会出发：每专注 5 分钟发生一次冒险，属性越高越容易成功。成功能带回素材，素材可以打造装备。中途放弃的话，它会迷路，空手回来。</p></details>
+        <div class="maps" id="advMaps"></div>
+        <h3 class="sub-title">上次远征</h3>
+        <div class="adv-last box" id="advLast"></div>
+      </div>
+      <div class="subpage" data-group="adv" data-sub="gear">
+        <h3 class="sub-title">身上的装备 <small>只影响远征和讨伐，不影响进化</small></h3>
+        <div class="slots" id="advSlots"></div>
+        <h3 class="sub-title">技能 <small>每 5 级二选一，选了就不能改</small></h3>
+        <div class="skills" id="advSkills"></div>
+        <h3 class="sub-title">素材袋</h3>
+        <div class="mat-bag" id="advMats"></div>
+        <h3 class="sub-title">龙谷工坊 <small>素材 + 龙鳞币打造，打造好自动装上</small></h3>
+        <div class="shop-grid" id="advGear"></div>
+      </div>
+      <div class="subpage" data-group="adv" data-sub="album">
+        <h3 class="sub-title">进行中的故事</h3>
+        <div class="adv-story box" id="advStory"></div>
+        <h3 class="sub-title">明信片相册 <small id="albumCount"></small></h3>
+        <details class="tipbox"><summary>ⓘ 明信片怎么拿</summary><p>远征成功时，小龙有机会从路上带回一张明信片。每张地图 3 张，还有一张藏在故事的结尾。点开能看大图。</p></details>
+        <div class="album" id="advAlbum"></div>
+      </div>
     </section>
 
-    <section aria-labelledby="t-shop" data-page="dex">
+    <div class="subtabs" data-page="dex" data-group="dex" role="tablist" aria-label="收藏分类">
+      <button type="button" data-sub="shop">🏮 商店</button>
+      <button type="button" data-sub="dex">📖 图鉴</button>
+      <button type="button" data-sub="shelf">💎 宝物架</button>
+    </div>
+    <section aria-labelledby="t-shop" data-page="dex" class="subpage" data-group="dex" data-sub="shop">
       <h2 class="sec-title" id="t-shop">龙谷商店 <small>龙鳞币：<b id="coinWord"></b></small></h2>
       <div class="shop-stage box">
         <canvas id="shopLcd" width="640" height="400" aria-label="龙谷商店：龙人商人阿鳞站在柜台后面，点他可以聊天"></canvas>
         <div class="shop-talk" aria-live="polite"><b class="who">阿鳞</b><span id="shopTalk"></span></div>
       </div>
-      <p class="tip">每专注 5 分钟得 1 枚龙鳞币，开宝箱、拿徽章也有。买来的背景和摆件会出现在小龙的屏幕里。点一下阿鳞可以跟他聊天。</p>
+      <details class="tipbox"><summary>ⓘ 龙鳞币和商店</summary><p>每专注 5 分钟得 1 枚龙鳞币，开宝箱、拿徽章、打 Boss 也有。买来的背景和摆件会出现在小龙的屏幕里。点一下阿鳞可以跟他聊天。</p></details>
       <h3 class="sub-title">小窝背景</h3>
       <div class="shop-grid" id="shopBg"></div>
       <h3 class="sub-title">摆件 <small>屏幕左右两边各能摆一个</small></h3>
@@ -873,14 +928,19 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="shop-grid" id="shopSell"></div>
     </section>
 
-    <section aria-labelledby="t-together" data-page="record">
+    <div class="subtabs" data-page="record" data-group="record" role="tablist" aria-label="记录分类">
+      <button type="button" data-sub="together">🐉 你和小龙</button>
+      <button type="button" data-sub="stats">📊 统计与徽章</button>
+      <button type="button" data-sub="done">✅ 做完的事</button>
+    </div>
+    <section aria-labelledby="t-together" data-page="record" class="subpage" data-group="record" data-sub="together">
       <h2 class="sec-title" id="t-together">你和小龙</h2>
       <div class="together box" id="together"></div>
       <h3 class="sub-title">成长日记 <small>专注结束时写的一句话，小龙都记着</small></h3>
       <ul class="diary-list box" id="diaryList"></ul>
     </section>
 
-    <section aria-labelledby="t-stats" data-page="record">
+    <section aria-labelledby="t-stats" data-page="record" class="subpage" data-group="record" data-sub="stats">
       <h2 class="sec-title" id="t-stats">专注记录</h2>
       <div class="stats box">
         <p id="statToday"></p>
@@ -891,19 +951,19 @@ button,.dex-card{-webkit-tap-highlight-color:transparent;touch-action:manipulati
       <div class="ach-list" id="achList"></div>
     </section>
 
-    <section aria-labelledby="t-dex" data-page="dex">
+    <section aria-labelledby="t-dex" data-page="dex" class="subpage" data-group="dex" data-sub="dex">
       <h2 class="sec-title" id="t-dex">龙种图鉴 <small id="dexCount"></small></h2>
-      <p class="tip">点开任意一种龙，可以看它的动作预览、性格和特长奖励。养到「成龙」能送去龙谷，再挑一颗新蛋。一开始只有 3 种蛋，其余要达成条件才解锁；每颗蛋有 1/10 机会孵出异色龙。</p>
+      <details class="tipbox"><summary>ⓘ 图鉴说明</summary><p>点开任意一种龙，可以看它的动作预览、属性、性格和特长奖励。养到「成龙」能送去龙谷，再挑一颗新蛋。一开始只有 3 种蛋，其余要达成条件才解锁；每颗蛋有 1/10 机会孵出异色龙。</p></details>
       <div class="dex" id="dex"></div>
     </section>
 
-    <section aria-labelledby="t-shelf" data-page="dex">
+    <section aria-labelledby="t-shelf" data-page="dex" class="subpage" data-group="dex" data-sub="shelf">
       <h2 class="sec-title" id="t-shelf">宝物架 <small id="shelfCount"></small></h2>
-      <p class="tip">每做完一整件事，小龙会从宝库里叼一件宝物送你。</p>
+      <p class="tip">专注过的事做完、开宝箱、远征和讨伐都可能拿到宝物。</p>
       <div class="shelf" id="shelf"></div>
     </section>
 
-    <div id="doneWrap" data-page="record"></div>
+    <div id="doneWrap" data-page="record" class="subpage" data-group="record" data-sub="done"></div>
   </main>
 </div>
 
@@ -1035,20 +1095,42 @@ const SPECIES = {
   cloud: {name:"云团龙", nick:"小云", desc:"软乎乎的一团，从来不落地，一直飘在半空打瞌睡。", unlock:{stat:"plays", n:5, text:"玩「猜方向」赢 5 局"}},
   bone:  {name:"骨灵龙", nick:"小骨", desc:"半透明的幽灵龙，看得见肋骨，偶尔会一闪消失。", unlock:{stat:"calms", n:3, text:"让生气的小龙消气 3 次"}},
   rock:  {name:"岩甲龙", nick:"小岩", desc:"不会飞，但背着一排石板，鼻子上一根角，尾巴是一把锤子。", unlock:{stat:"raised", n:1, text:"养大 1 只成龙，送去龙谷"}},
-  star:  {name:"星辉龙", nick:"小星", desc:"身上的鳞片会一闪一闪，像把夜空披在身上。", unlock:{stat:"treasureKinds", n:8, text:"宝物架收集 8 种宝物"}}
+  star:  {name:"星辉龙", nick:"小星", desc:"身上的鳞片会一闪一闪，像把夜空披在身上。", unlock:{stat:"treasureKinds", n:8, text:"宝物架收集 8 种宝物"}},
+  bee:    {name:"蜜翅龙", nick:"小蜜", desc:"圆滚滚的条纹肚子，四片透明的小翅膀嗡嗡地扇，尾巴尖是一根小刺。", unlock:{stat:"pomos", n:15, text:"一共完成 15 个番茄"}},
+  jelly:  {name:"水母龙", nick:"小漂", desc:"半透明的伞盖下面拖着长长的触须，永远慢悠悠地漂着。", unlock:{stat:"advRuns", n:5, text:"远征 5 次"}},
+  shroom: {name:"菇背龙", nick:"小菇", desc:"背上长着一朵大红蘑菇，走过的地方会冒出小蘑菇。", unlock:{stat:"diary", n:10, text:"写 10 篇成长日记"}},
+  crystal:{name:"晶簇龙", nick:"小晶", desc:"背上一排青色水晶，像一只穿着水晶盔甲的穿山甲。", unlock:{stat:"bossKills", n:2, text:"打败 Boss 2 次"}},
+  angler: {name:"提灯龙", nick:"小灯", desc:"住在深海的龙，头上挑着一盏会发光的小灯，大嘴巴里一排小白牙。", unlock:{stat:"nightPomos", n:3, text:"晚上 10 点以后完成 3 个番茄"}},
+  kite:   {name:"纸鸢龙", nick:"小鸢", desc:"用纸折出来的龙，身上有折痕，拖着一条系着红结的飘带。", unlock:{stat:"cards", n:4, text:"收集 4 张明信片"}},
+  forge:  {name:"锻炉龙", nick:"小炉", desc:"铁铸的身体，背上两根烟囱，肚子里是一座烧得通红的熔炉。", unlock:{stat:"upgrades", n:3, text:"强化装备 3 次"}},
+  lunar:  {name:"月兔龙", nick:"小月", desc:"长着两只长长的兔耳朵，额头有一枚金色弯月，尾巴是一团绒球。", unlock:{stat:"friendsMade", n:3, text:"和 3 种龙成为朋友"}},
+  dune:   {name:"沙丘龙", nick:"小沙", desc:"一节一节的长身体，总是从沙堆里探出半截，大颚咔嚓咔嚓。", unlock:{stat:"focusHours", n:10, text:"累计专注 10 小时"}},
+  gear:   {name:"齿轮龙", nick:"小钟", desc:"黄铜做的发条龙，身上的齿轮会转，背上插着一把发条钥匙。", unlock:{stat:"maxLv", n:10, text:"有一只龙升到 Lv.10"}}
 };
-// 解锁条件先只给一句模糊的线索，进度过半才说清楚
+// 旧的模糊线索（现在不用了：获取条件一直直接显示）
 const VAGUE = {frost:"好像和「坚持计时」有关……", storm:"好像和「把事情做完」有关……", tide:"好像和「喂了多少口」有关……",
   plume:"好像和「温柔地对待它」有关……", cloud:"好像和「一起玩」有关……", bone:"好像和「龙的坏心情」有关……",
-  rock:"好像要先「送别一只龙」……", star:"好像和「收集亮晶晶的东西」有关……"};
+  rock:"好像要先「送别一只龙」……", star:"好像和「收集亮晶晶的东西」有关……",
+  bee:"好像和「勤劳」有关……", jelly:"好像和「出远门」有关……", shroom:"好像和「写下心里话」有关……", crystal:"好像要「战胜强大的对手」……", angler:"好像和「深夜」有关……",
+  kite:"好像和「远方寄来的东西」有关……", forge:"好像和「打磨装备」有关……", lunar:"好像和「交朋友」有关……", dune:"好像要「很久很久的坚持」……", gear:"好像和「成长」有关……"};
 function unlockHint(k){
   const u = SPECIES[k].unlock; if (!u) return "一开始就有";
   const v = Math.min(u.n, statVal(u.stat));
-  return v / u.n >= .5 ? "解锁：" + u.text + "（" + v + "/" + u.n + "）" : "线索：" + VAGUE[k];
+  return "解锁：" + u.text + "（" + v + "/" + u.n + "）";   // 获取条件一直直接写清楚
 }
-const SP_ORDER = ["shadow", "flame", "moss", "frost", "storm", "tide", "plume", "cloud", "bone", "rock", "star"];
+const SP_ORDER = ["shadow", "flame", "moss", "frost", "storm", "tide", "plume", "cloud", "bone", "rock", "star", "bee", "jelly", "shroom", "crystal", "angler", "kite", "forge", "lunar", "dune", "gear"];
 /* 每种龙的性格：怎么动（move）、多久犯困（sleepAfter 秒）、做事给什么额外奖励（perk） */
 const TRAITS = {
+  bee:    {tag:"勤劳", move:{style:"hop", every:3}, sleepAfter:60, act:"一刻不停地嗡嗡飞，看见花就凑过去。", perk:"每天第 3 个番茄起，每个番茄多喂 1 口。"},
+  jelly:  {tag:"随波", move:{style:"drift", every:9}, sleepAfter:40, act:"慢悠悠地漂来漂去，触须一摆一摆。", perk:"45 分钟的长专注，多喂 3 口。"},
+  shroom: {tag:"喜雨", move:{style:"walk", every:14}, sleepAfter:35, act:"慢吞吞地走，下雨天特别开心。", perk:"下雨时完成的番茄，多喂 2 口。"},
+  crystal:{tag:"收藏家", move:{style:"walk", every:10}, sleepAfter:45, act:"走两步就停下来擦擦背上的水晶。", perk:"做完一整件事，宝物至少是稀有。"},
+  angler: {tag:"深夜", move:{style:"sway", every:7}, sleepAfter:45, act:"在黑暗里提着小灯晃来晃去，越晚越精神。", perk:"晚上 10 点到早上 6 点完成的番茄，多喂 2 口。"},
+  kite:   {tag:"顺风", move:{style:"drift", every:5}, sleepAfter:45, act:"被风吹得飘来飘去，飘带哗啦啦地响。", perk:"晴天完成的番茄，多喂 1 口。"},
+  forge:  {tag:"锻造", move:{style:"walk", every:9}, sleepAfter:50, act:"走起路来叮叮当当，烟囱里冒着白烟。", perk:"选「修炼」时，经验从 ×1.5 变成 ×1.8。"},
+  lunar:  {tag:"月相", move:{style:"hop", every:6}, sleepAfter:45, act:"蹦蹦跳跳，晚上会坐着看月亮。", perk:"每天晚上 7 点后完成的第一个番茄，多喂 3 口。"},
+  dune:   {tag:"埋头苦干", move:{style:"sway", every:10}, sleepAfter:45, act:"从沙堆里探出头来左右张望，有动静就缩回去一点。", perk:"同一件事累计专注满 60 分钟后，再专注它，每个番茄多喂 2 口。"},
+  gear:   {tag:"精准", move:{style:"walk", every:5}, sleepAfter:60, act:"走路一格一格的，身上的齿轮咔嗒咔嗒转。", perk:"刚好 25 分钟的番茄，多喂 2 口。"},
   shadow:{tag:"夜猫子", move:{style:"walk", every:6}, sleepAfter:45,
     act:"白天老是打瞌睡，天黑以后才精神。晚上眼睛会发紫光。",
     perk:"晚上 8 点到凌晨 2 点完成的番茄，多喂 1 口。"},
@@ -1251,13 +1333,23 @@ const PAL = {
   cloud: ["#4a5878", "#f6f8ff", "#c6d0ea", "#ff9fbd", "#ffffff"],
   bone:  ["#23262e", "#ebe5cc", "#a8a089", "#5ff0c0", "#ffffff"],
   rock:  ["#2a221c", "#a28c76", "#6b5847", "#ff7b2e", "#dccbb6"],
-  star:  ["#0d0b2e", "#4646b4", "#2a2a78", "#ffd84a", "#cfd0ff"]
+  star:  ["#0d0b2e", "#4646b4", "#2a2a78", "#ffd84a", "#cfd0ff"],
+  bee:    ["#2a1f05", "#f5c518", "#5a3d0a", "#a8e6ff", "#fff4b0"],
+  jelly:  ["#3a1450", "#c58cf0", "#8a52c4", "#7ff0e8", "#f6e8ff"],
+  shroom: ["#2e1a12", "#d9b38c", "#9c6b45", "#e2403a", "#fff4e0"],
+  crystal:["#1c2238", "#8f9bb8", "#58627f", "#7af0ff", "#e8fbff"],
+  angler: ["#081a24", "#2f5a6e", "#1a3442", "#ffe066", "#a8d8e8"],
+  kite:   ["#3a1a12", "#f2e6c8", "#c9b48a", "#e8455a", "#ffffff"],
+  forge:  ["#1a1210", "#6b6470", "#3a3238", "#ff7a2a", "#ffd27a"],
+  lunar:  ["#1d1a33", "#e8e6f5", "#a9a6c9", "#ffcf5a", "#ffffff"],
+  dune:   ["#3a2410", "#e0b070", "#b07e40", "#8a3a2a", "#fff0c8"],
+  gear:   ["#1e1a14", "#c8a050", "#8a6a30", "#5fd0ff", "#fff0c0"]
 };
 // 进化后呼出来的东西也会变：威武形是蓝色能量，萌系形吐爱心泡泡，暴走形喷红色烈焰
 function formBreath(sp, form){ return form === "cool" ? [22, 16] : form === "cute" ? [21, 16] : form === "wild" ? [17, 14] : (BREATH[sp] || [14, 15]); }
 const GRAY = ["#5d6457", "#8c9384", "#7a8173", "#9aa192", "#a6ad9e"];
 // 呼出来的东西：[颜色1, 颜色2]
-const BREATH = {shadow:[4, 5], flame:[14, 15], moss:[2, 5], frost:[5, 16], storm:[15, 4], tide:[12, 16], plume:[4, 5], cloud:[10, 16], bone:[4, 16], rock:[14, 15], star:[15, 16]};
+const BREATH = {bee:[15, 5], jelly:[4, 5], shroom:[4, 5], crystal:[4, 16], angler:[4, 15], kite:[4, 5], forge:[14, 15], lunar:[4, 16], dune:[5, 3], gear:[4, 16], shadow:[4, 5], flame:[14, 15], moss:[2, 5], frost:[5, 16], storm:[15, 4], tide:[12, 16], plume:[4, 5], cloud:[10, 16], bone:[4, 16], rock:[14, 15], star:[15, 16]};
 function hueShift(hex, deg){
   let r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
   const mxv = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mxv + mn) / 2, d = mxv - mn;
@@ -1277,6 +1369,21 @@ const FORMS = {
   wild:  {name:"暴走形", look:"狂野帅", how:"经常放弃专注、让它生气时会长成这样。身子压低往前冲，满背乱刺，红眼，翅膀破了洞。"}
 };
 const FORM_ORDER = ["normal", "cool", "cute", "wild"];
+// 新龙种的进化形态有自己的名字和样子（老龙种用通用的「威武形 / 萌系形 / 暴走形」）
+const SP_FORMS = {
+  bee:    {cool:["女王蜂形", "头戴金冠，尾刺镀金"], cute:["花蜜形", "头上一朵小花，脸颊粉粉的"], wild:["黄蜂形", "条纹变红，尾刺变成锯齿"]},
+  jelly:  {cool:["王冠水母形", "伞盖上一圈金色尖刺"], cute:["泡泡形", "身边飘着小泡泡"], wild:["毒刺形", "触须尖端变红，伞盖长出毒刺"]},
+  shroom: {cool:["古树形", "蘑菇上长出一对树枝角"], cute:["小伞形", "蘑菇上的白点变大，身边冒出小蘑菇"], wild:["毒菇形", "斑点变成了紫色"]},
+  crystal:{cool:["钻石形", "最高的水晶变成白钻"], cute:["糖晶形", "水晶变成粉色的糖"], wild:["黑曜形", "水晶变黑，裂出红色的光"]},
+  angler: {cool:["灯塔形", "小灯变成一盏耀眼的金灯"], cute:["萤光形", "小灯变成一颗粉色爱心"], wild:["深渊形", "满嘴尖牙，灯变成血红色"]},
+  kite:   {cool:["白鹤形", "头上和翅尖折出白色的鹤羽"], cute:["纸花形", "飘带上系满粉色纸花"], wild:["破风形", "纸面被风撕开了口子"]},
+  forge:  {cool:["神匠形", "背上扛着一把金锤"], cute:["茶炉形", "长出茶壶嘴，烟囱冒出爱心"], wild:["爆炉形", "烟囱喷火，熔炉烧得通红"]},
+  lunar:  {cool:["满月形", "背后升起一轮满月"], cute:["糯米形", "粉色耳朵，尾巴绒球更大"], wild:["血月形", "额头的弯月变成血红色"]},
+  dune:   {cool:["金沙形", "头冠变成金色的高冠"], cute:["沙堡形", "沙堆上插着一面小旗"], wild:["流沙形", "大颚变成暗红，背上竖起尖刺"]},
+  gear:   {cool:["钟楼形", "身上的大齿轮变成一面钟"], cute:["八音盒形", "身边飘出小音符"], wild:["过载形", "背上噼啪冒电火花，眼睛发红"]}
+};
+function formName(sp, f){ return (SP_FORMS[sp] && SP_FORMS[sp][f] && SP_FORMS[sp][f][0]) || FORMS[f].name; }
+function formLook(sp, f){ return (SP_FORMS[sp] && SP_FORMS[sp][f] && SP_FORMS[sp][f][1]) || FORMS[f].look; }
 function mixHex(a, b, k){
   const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16));
   return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * k).toString(16).padStart(2, "0")).join("");
@@ -1301,6 +1408,161 @@ function palFor(sp, shiny, locked, form){
 
 /* ---------- 11 种原创龙：每种自己的体型和姿势（朝左，26×24 小格） ---------- */
 const DRAW = {
+  // ===== 新的 10 种龙（每种还带着自己专属的进化装饰：cool 威武 / cute 萌系 / wild 暴走） =====
+  // 蜜翅龙：悬在半空的小蜂龙，条纹圆肚子，四片透明翅膀，尾巴尖一根小刺
+  bee(H){
+    const {P, E, L, S, up} = H;
+    if (up){ E(12, 5, 4, 2.4, 4); E(16.5, 6, 3.4, 1.8, 4); } else { E(13, 8.5, 4.6, 1.6, 4); E(17.5, 9, 3.6, 1.4, 4); }
+    E(18, 14, 5.5, 4.5, 2); L(15.5, 10, 15.5, 18, 3); L(18.5, 9.6, 18.5, 18.4, 3); L(21.5, 11, 21.5, 17, 3);
+    P([[23, 13], [26, 14.5], [23, 16]], 3);
+    E(11, 13, 3.6, 3.4, 2);
+    L(10, 16, 9, 20, 3); L(12, 16, 13, 20, 3); L(14, 16, 15, 19, 3);
+    E(5, 11, 4, 3.6, 2); P([[0, 11], [3, 9], [5, 12], [1, 13.5]], 2);
+    L(6, 8, 4, 3, 3); L(4, 3, 3, 2, 4); L(7, 8, 9, 3, 3); L(9, 3, 10, 2, 4);
+    return {eye:[4, 10], eyeC:1, mouth:[0, 12.5], mlen:3, forms:{
+      cool(){ P([[2, 6], [3, 3], [4, 5], [5, 2], [6, 5], [7, 3], [8, 6]], 15); P([[23, 13], [26, 13], [26, 16], [23, 16]], 15); },
+      cute(){ E(8, 6, 1.5, 1.5, 21); S(8, 6, 15); S(2, 12, 21); S(6, 13, 21); },
+      wild(){ L(15.5, 10, 15.5, 18, 17); L(21.5, 11, 21.5, 17, 17); P([[23, 12], [26, 14.5], [23, 17], [25, 14.5]], 17); }
+    }};
+  },
+  // 水母龙：半透明伞盖 + 龙脸，下面拖着会摆的长触须，永远漂着
+  jelly(H){
+    const {P, E, L, S, t} = H;
+    for (let k = 0; k < 5; k++){ const x0 = 8 + k * 3; for (let y = 12; y < 23; y++) S(x0 + Math.round(Math.sin(y * .6 + t * .3 + k) * 1.2), y, k % 2 ? 3 : 4); }
+    E(12, 8, 9, 6.5, 2); E(12, 12, 9.5, 1.8, 3); E(10, 5.5, 4, 2, 5);
+    P([[1, 9], [4, 7], [7, 8], [6, 11.5], [1, 11.5]], 2);
+    L(8, 3, 6, 0, 4); L(13, 2, 14, 0, 4);
+    S(15, 6, 4); S(17, 8, 4); S(13, 9, 4); S(18, 5, 5);
+    return {eye:[5, 8], eyeC:1, mouth:[1, 10.5], mlen:3, forms:{
+      cool(){ for (let x = 6; x <= 18; x += 3) L(x, 2, x + 1, 0, 15); },
+      cute(){ [[20, 3], [22, 7], [3, 3]].forEach(([x, y]) => { S(x, y, 16); S(x + 1, y, 26); }); S(3, 10, 21); },
+      wild(){ for (let k = 0; k < 5; k++) S(8 + k * 3 + Math.round(Math.sin(22 * .6 + t * .3 + k) * 1.2), 22, 17); P([[19, 5], [21, 2], [22, 6]], 17); }
+    }};
+  },
+  // 菇背龙：四脚着地的矮胖龙，背上一朵大红蘑菇
+  shroom(H){
+    const {P, E, L, RF, S} = H;
+    E(14, 17, 8, 4.5, 2); P([[21, 16], [26, 19], [21, 20]], 2);
+    RF(8, 19, 3, 4, 3); RF(18, 19, 3, 4, 3); RF(11, 20, 2, 3, 2); RF(15, 20, 2, 3, 2);
+    E(15, 10, 9, 5.5, 4); E(15, 13.6, 8.5, 1.5, 5);
+    E(11, 8, 1.3, 1.1, 5); E(16, 7, 1.6, 1.3, 5); E(20, 10, 1.2, 1, 5); E(14, 11, 1, 1, 5);
+    E(5, 16, 4, 3.5, 2); P([[0, 16], [3, 14], [6, 16], [4, 19], [0, 18]], 2);
+    L(6, 12, 6, 13, 5); E(6, 11.5, 1.6, 1, 4);
+    return {eye:[4, 15], eyeC:1, mouth:[0, 17.5], mlen:3, forms:{
+      cool(){ L(10, 5, 8, 1, 13); L(9, 3, 7, 3, 13); L(20, 5, 22, 1, 13); L(21, 3, 23, 3, 13); },
+      cute(){ E(11, 8, 1.8, 1.5, 16); E(19, 9, 1.8, 1.5, 16); S(2, 17, 21); E(22, 21, 1.4, 1, 4); },
+      wild(){ E(11, 8, 1.3, 1.1, 23); E(16, 7, 1.6, 1.3, 23); E(20, 10, 1.2, 1, 23); E(14, 11, 1, 1, 23); }
+    }};
+  },
+  // 晶簇龙：穿山甲一样的身体，背上一排水晶
+  crystal(H){
+    const {P, E, L, RF} = H;
+    P([[9, 12], [10, 5], [12, 12]], 4); P([[12, 11], [14, 2], [16, 11]], 4); P([[16, 11], [18, 4], [20, 12]], 4); P([[19, 12], [22, 7], [22.5, 13]], 4);
+    L(14, 3, 14.6, 10, 5); L(18, 5, 18.5, 10, 5);
+    E(14, 16, 9, 5, 2); E(13, 18.5, 7, 2.2, 5);
+    L(10, 12, 10, 20, 3); L(14, 11, 14, 21, 3); L(18, 12, 18, 20, 3);
+    RF(7, 19, 3, 4, 3); RF(18, 19, 3, 4, 3);
+    P([[22, 16], [26, 18], [22, 19.5]], 3); P([[24, 15], [26, 12.5], [26, 17]], 4);
+    P([[0, 15], [3, 13], [7, 14], [7, 18], [2, 19], [0, 18]], 2); P([[3, 13], [4, 9], [6, 13]], 4);
+    return {eye:[4, 15], eyeC:4, mouth:[0, 17], mlen:3, forms:{
+      cool(){ P([[12, 11], [14, 0], [16, 11]], 16); L(13, 3, 14, 9, 22); },
+      cute(){ P([[9, 12], [10, 5], [12, 12]], 21); P([[16, 11], [18, 4], [20, 12]], 21); P([[19, 12], [22, 7], [22.5, 13]], 21); },
+      wild(){ P([[9, 12], [10, 5], [12, 12]], 11); P([[12, 11], [14, 2], [16, 11]], 11); P([[16, 11], [18, 4], [20, 12]], 11); L(14, 4, 13, 9, 17); L(18, 6, 19, 10, 17); }
+    }};
+  },
+  // 提灯龙：深海的龙，头上挑着一盏发光的小灯，大嘴里一排小白牙
+  angler(H){
+    const {P, E, L, S, t} = H;
+    P([[21, 13], [26, 8], [25, 13], [26, 18]], 3);
+    P([[14, 7.5], [18, 4], [19, 8.5]], 3); P([[12, 18], [14, 22], [16, 18]], 3);
+    E(14, 13, 8, 6, 2); E(15, 9, 6, 2, 3); E(13, 16.5, 6, 2.2, 5);
+    P([[1, 12], [7, 9.5], [8, 17], [2, 17.5]], 2);
+    S(2, 15, 5); S(4, 15, 5); S(6, 15, 5); S(3, 16, 5); S(5, 16, 5);
+    L(8, 8, 6, 3, 3); L(6, 3, 3, 2, 3);
+    return {eye:[8, 11], eyeC:4, mouth:[1, 14.2], mlen:6, post(){ E(2, 3, 1.3, 1.3, 4); if (t % 6 < 3) S(2, 3, 5); }, forms:{
+      cool(){ E(2, 3, 2.2, 2.2, 15); S(2, 3, 16); L(8, 8, 9, 4, 15); },
+      cute(){ P([[0, 3], [1, 1.5], [2, 2.5], [3, 1.5], [4, 3], [2, 5]], 21); },
+      wild(){ S(2, 13.5, 16); S(4, 13, 16); S(6, 12.6, 16); E(2, 3, 1.5, 1.5, 17); P([[19, 7], [22, 3], [22, 9]], 17); }
+    }};
+  },
+  // 纸鸢龙：纸折的龙，菱形身体，折痕，系着红结的飘带
+  kite(H){
+    const {P, L, S, t, up} = H;
+    const w = Math.round(Math.sin(t * .3));
+    for (let i = 0; i < 8; i++) S(16 + i * 1.3, 16 + Math.sin(i * .9 + t * .4) * 2, 3);
+    P([[24, 15 + w], [26, 13 + w], [26, 17 + w]], 4);
+    if (up) P([[11, 9], [13, 0], [17, 7]], 5); else P([[11, 10], [19, 3], [18, 10]], 5);
+    L(12, 9, up ? 13 : 18, up ? 1 : 4, 3);
+    P([[8, 12], [14, 6], [20, 12], [14, 19]], 2); L(14, 6, 14, 19, 3); L(8, 12, 20, 12, 3);
+    P([[14, 6.5], [16, 8.5], [14, 10.5], [12, 8.5]], 4);
+    P([[1, 8], [5, 5], [9, 7], [8, 11], [2, 11]], 2); P([[5, 5], [6, 1], [8, 6]], 4); L(5, 7, 8, 9, 3);
+    return {eye:[5, 8], eyeC:1, mouth:[1, 10], mlen:3, forms:{
+      cool(){ P([[6, 1], [9, 0], [8, 4]], 16); P([[13, 0], [16, 0], [15, 3]], 16); },
+      cute(){ [[18, 14], [21, 17]].forEach(([x, y]) => { S(x, y + w, 21); S(x + 1, y + w, 21); S(x, y + 1 + w, 21); }); S(3, 10, 21); },
+      wild(){ S(9, 12, 0); S(19, 12, 0); L(15, 15, 17, 13, 3); P([[24, 14 + w], [26, 11 + w], [26, 18 + w]], 17); }
+    }};
+  },
+  // 锻炉龙：铁铸的身体，背上两根烟囱，肚子里一座熔炉
+  forge(H){
+    const {P, E, L, RF, S, t} = H;
+    P([[11, 5], [14, 5], [14, 11], [11, 11]], 3); P([[16, 7], [19, 7], [19, 11], [16, 11]], 3);
+    P([[8, 11], [21, 11], [23, 19], [7, 20]], 2); L(8, 14, 22, 14, 3);
+    E(14, 17, 4, 2.5, 4); E(14, 17, 2.2, 1.3, 5);
+    RF(8, 20, 3, 3, 3); RF(19, 20, 3, 3, 3);
+    P([[22, 15], [26, 17], [22, 19]], 3);
+    P([[0, 11], [9, 11], [8, 14], [6, 15], [6, 17], [2, 17], [2, 14], [0, 14]], 2); L(7, 11, 8, 8, 4);
+    return {eye:[5, 12], eyeC:4, mouth:[0, 13.6], mlen:3, post(){ const k = t % 8; S(12, 4 - (k >> 1), 19); S(13, 2 - (k >> 2), 19); S(17, 6 - (k >> 1), 19); }, forms:{
+      cool(){ P([[17, 2], [22, 2], [22, 5], [17, 5]], 15); L(19, 5, 19, 8, 13); },
+      cute(){ P([[22, 12], [25, 10], [25, 12]], 2); [[12, 2], [17, 4]].forEach(([x, y]) => { S(x, y - (t % 8 >> 1), 21); S(x + 1, y - (t % 8 >> 1), 21); }); },
+      wild(){ [[12, 4], [17, 6]].forEach(([x, y]) => { S(x, y - (t % 4), 14); S(x + 1, y - 1 - (t % 3), 15); S(x, y - 2 - (t % 2), 14); }); E(14, 17, 4.5, 2.8, 14); E(14, 17, 2.5, 1.4, 15); }
+    }};
+  },
+  // 月兔龙：坐着的兔子形龙，两只长耳朵，额头一枚金色弯月，绒球尾巴
+  lunar(H){
+    const {P, E, L, RF, S, up} = H;
+    E(21, 18, 3, 3, 5);
+    if (up) P([[16, 10], [21, 5], [20, 12]], 3); else P([[16, 11], [22, 9], [19, 13]], 3);
+    E(15, 17, 6, 5, 2); E(13, 18, 3, 3.5, 5); E(18, 20, 4, 2.5, 3); RF(9, 21, 3, 2, 2);
+    E(9, 11, 4.5, 4, 2); P([[2, 11], [6, 9], [8, 12], [5, 14], [2, 13]], 2);
+    P([[8, 8], [7, 0], [10, 1], [10, 8]], 2); L(8.5, 2, 9, 7, 5);
+    P([[11, 8], [12, 1], [14, 2], [13, 8]], 2); L(12.5, 3, 12.5, 7, 5);
+    S(8, 9, 4); S(9, 8, 4);
+    return {eye:[6, 10], eyeC:1, mouth:[2, 12.5], mlen:3, forms:{
+      cool(){ E(20, 5, 3, 3, 15); E(20, 5, 2, 2, 16); },
+      cute(){ L(8.5, 2, 9, 7, 21); L(12.5, 3, 12.5, 7, 21); E(21, 18, 3.6, 3.6, 16); S(4, 12, 21); },
+      wild(){ S(8, 9, 17); S(9, 8, 17); S(10, 9, 17); E(20, 5, 2.5, 2.5, 17); }
+    }};
+  },
+  // 沙丘龙：一节一节的长身体，从沙堆里探出半截，大颚
+  dune(H){
+    const {P, E, L, S} = H;
+    const segs = [[20, 19], [19, 15.5], [17, 12.5], [14, 10.5], [11, 9.5]];
+    segs.forEach((p, i) => { E(p[0], p[1], 3.4 - i * .1, 3.1, 2); L(p[0] - 2, p[1] - 2.5, p[0] - 2.5, p[1] + 2, 3); });
+    P([[6, 5], [9, 2], [10, 6]], 3); P([[13, 7], [15, 5], [15, 8]], 3);
+    E(6, 9, 4.5, 3.8, 2);
+    P([[0, 8.5], [3, 6.5], [4, 9.5]], 4); P([[0, 12], [3, 10], [4, 12.5]], 4);
+    return {eye:[6, 8], eyeC:1, mouth:[2, 10.3], mlen:2, post(){ for (let x = 12; x < 26; x++){ const y = Math.round(19.5 + Math.abs(x - 20) * .35); for (let yy = y; yy <= 23; yy++) S(x, yy, yy === y ? 24 : (x * 3 + yy) % 4 ? 13 : 24); } }, forms:{
+      cool(){ P([[6, 5], [9, 0], [10, 6]], 15); P([[13, 7], [15, 2], [16, 8]], 15); },
+      cute(){ L(22, 19, 22, 15, 13); P([[22, 15], [25, 16], [22, 17]], 21); S(3, 9, 21); },
+      wild(){ P([[0, 8.5], [3, 5.5], [4, 9.5]], 17); P([[0, 12.5], [3, 10], [4, 13]], 17); [[19, 12], [17, 9], [14, 7.5]].forEach(([x, y]) => L(x, y, x + 1, y - 2, 1)); }
+    }};
+  },
+  // 齿轮龙：黄铜发条龙，身上一个会转的大齿轮，背上插着发条钥匙
+  gear(H){
+    const {P, E, L, RF, S, t} = H;
+    L(15, 10, 15, 6, 3); E(15, 5, 2, 1.4, 3); E(15, 5, .8, .6, 5);
+    E(14, 15, 7.5, 4.5, 2);
+    RF(8, 18, 2, 5, 3); RF(18, 18, 2, 5, 3); RF(11, 19, 2, 4, 2); RF(16, 19, 2, 4, 2);
+    L(21, 15, 25, 13, 3); E(25, 12.5, 1.2, 1.2, 4);
+    P([[0, 11], [4, 9], [9, 10], [9, 14], [3, 15], [0, 14]], 2); L(6, 9, 7, 5, 3); S(7, 4, 4);
+    return {eye:[5, 11], eyeC:4, mouth:[0, 13.6], mlen:3, post(){
+      E(14, 15, 3, 3, 3); for (let a = 0; a < 8; a++){ const g = a * Math.PI / 4 + t * .2; S(14 + Math.cos(g) * 3.6, 15 + Math.sin(g) * 3.6, 3); } S(14, 15, 4);
+    }, forms:{
+      cool(){ E(14, 15, 2.6, 2.6, 16); L(14, 15, 14, 13, 1); L(14, 15, 15.5, 15, 1); },
+      cute(){ if (t % 16 < 8){ S(20, 5, 10); S(21, 4, 10); S(21, 5, 10); S(22, 3, 10); } },
+      wild(){ if (t % 4 < 2){ L(10, 10, 8, 7, 22); L(19, 11, 21, 8, 22); } S(5, 11, 17); }
+    }};
+  },
   // 影鳞龙：两腿站立的高个子，翅膀高高张开，刀刃尾
   shadow(H){
     const {P, E, L, RF, up} = H;
@@ -1482,6 +1744,7 @@ function drawSpecies(bm, sp, stage, pose){
   outline(bm);
   if (info.post) info.post();
   if (stage === 4 && pose.form && pose.form !== "normal") applyForm(bm, T, info, pose.form, t);
+  if (stage === 4 && pose.form && info.forms && info.forms[pose.form]) info.forms[pose.form]();   // 新龙种自己的进化装饰
   drawFace(bm, T, info, pose);
   const m = T(info.mouth[0], info.mouth[1]), e = T(info.eye[0], info.eye[1]);
   return {mx:Math.round(m[0]), my:Math.round(m[1]), ex:Math.round(e[0]), ey:Math.round(e[1])};
@@ -1611,8 +1874,20 @@ function drawBaby(bm, sp, pose){
   if (sp === "bone") M([[13, 15], [13, 17], [14, 16]], 3);
   if (sp === "rock") M([[4, 14], [4, 13], [11, 11], [12, 11], [14, 11], [15, 11]], 3);
   if (sp === "star") M([[9, 11], [9, 10], [14, 11], [14, 10]], 4);
+  if (sp === "bee") M([[11, 11], [10, 10], [10, 9], [14, 11], [15, 10], [15, 9]], 3);
+  if (sp === "jelly") M([[10, 11], [12, 11], [14, 11], [11, 10], [13, 10]], 4);
+  if (sp === "shroom") M([[11, 11], [12, 10], [13, 10], [14, 11], [12, 11], [13, 11], [11, 10], [14, 10]], 4);
+  if (sp === "crystal") M([[12, 11], [12, 10], [12, 9], [13, 10], [14, 11]], 4);
+  if (sp === "angler") M([[12, 11], [11, 10], [10, 9], [9, 9]], 3);
+  if (sp === "kite") M([[11, 11], [12, 10], [13, 11], [12, 11]], 4);
+  if (sp === "forge") M([[13, 11], [13, 10], [14, 11], [14, 10], [13, 9]], 3);
+  if (sp === "lunar") M([[10, 11], [10, 10], [10, 9], [10, 8], [13, 11], [13, 10], [13, 9], [13, 8]], 2);
+  if (sp === "dune") M([[11, 11], [12, 10], [13, 11], [12, 9]], 3);
+  if (sp === "gear") M([[12, 11], [12, 10], [11, 9], [12, 9], [13, 9]], 3);
   outline(bm);
   if (sp === "star" && t % 8 < 4) bset(bm, 12, 15 + b, 5);
+  if (sp === "angler" && t % 6 < 3) bset(bm, 9, 8 + b, 4);
+  if (sp === "bee") { bset(bm, 11, 19 + b, 3); bset(bm, 13, 19 + b, 3); }
   const ex = 9, ey = 15 + b, eye = pose.eye || "normal";
   if (eye === "sleep"){ bset(bm, ex - 1, ey + 1, 1); bset(bm, ex, ey + 1, 1); }
   else if (eye === "happy"){ bset(bm, ex - 1, ey + 1, 1); bset(bm, ex, ey, 1); bset(bm, ex + 1, ey + 1, 1); }
@@ -1640,6 +1915,16 @@ function drawEggBM(bm, sp, food, wob){
   if (sp === "bone"){ [-4, -1, 2, 5].forEach(dy => ln(cx - 4, cy + dy, cx + 4, cy + dy, 3)); ln(cx, cy - 6, cx, cy + 6, 3); }
   if (sp === "rock"){ ln(cx - 6, cy - 2, cx + 6, cy - 2, 3); ln(cx - 6, cy + 3, cx + 6, cy + 3, 3); ln(cx - 2, cy - 2, cx - 2, cy + 3, 3); ln(cx + 3, cy - 8, cx + 3, cy - 2, 3); ln(cx + 1, cy + 3, cx + 1, cy + 8, B); }
   if (sp === "star"){ [[0, -5], [-3, 0], [3, 2], [-1, 5], [4, -3]].forEach(p => { [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].forEach(q => dot(cx + p[0] + q[0], cy + p[1] + q[1], q[0] || q[1] ? A : B)); }); }
+  if (sp === "bee"){ [-5, -1, 3].forEach(dy => { ln(cx - 6, cy + dy, cx + 6, cy + dy, 3); ln(cx - 6, cy + dy + 1, cx + 6, cy + dy + 1, 3); }); }
+  if (sp === "jelly"){ [-3, 0, 3].forEach(dx => { for (let y = -2; y <= 7; y++) dot(cx + dx + Math.round(Math.sin(y * .9) * .8), cy + y, B); }); ln(cx - 5, cy - 4, cx + 5, cy - 4, A); }
+  if (sp === "shroom"){ [[-3, -4], [2, -2], [-1, 3], [3, 5], [-4, 1]].forEach(p => { dot(cx + p[0], cy + p[1], B); dot(cx + p[0] + 1, cy + p[1], B); dot(cx + p[0], cy + p[1] + 1, B); dot(cx + p[0] + 1, cy + p[1] + 1, B); }); }
+  if (sp === "crystal"){ [[-2, -4], [2, 1], [-3, 4]].forEach(p => { for (let k = 0; k < 3; k++){ dot(cx + p[0] - k, cy + p[1] + k, B); dot(cx + p[0] + k, cy + p[1] + k, B); dot(cx + p[0] - k, cy + p[1] + 4 - k, B); dot(cx + p[0] + k, cy + p[1] + 4 - k, B); } }); }
+  if (sp === "angler"){ ln(cx - 6, cy + 2, cx + 6, cy + 2, A); ln(cx - 6, cy + 5, cx + 6, cy + 5, A); [[0, -5], [1, -5], [0, -4], [1, -4]].forEach(p => dot(cx + p[0], cy + p[1], B)); }
+  if (sp === "kite"){ ln(cx - 6, cy, cx, cy - 7, 3); ln(cx, cy - 7, cx + 6, cy, 3); ln(cx - 6, cy, cx, cy + 8, 3); ln(cx, cy + 8, cx + 6, cy, 3); [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].forEach(p => dot(cx + p[0], cy + p[1], B)); }
+  if (sp === "forge"){ for (let y = -6; y <= 6; y += 4) for (let x = -4; x <= 4; x += 4) dot(cx + x, cy + y, 3); ln(cx - 5, cy + 2, cx + 5, cy + 2, B); }
+  if (sp === "lunar"){ for (let a = -1.2; a <= 1.2; a += .15){ dot(cx - 1 + Math.round(Math.cos(a) * 4), cy - 2 + Math.round(Math.sin(a) * 4), B); } }
+  if (sp === "dune"){ [-5, 0, 5].forEach(dy => { for (let x = -6; x <= 6; x++) dot(cx + x, cy + dy + Math.round(Math.abs(x) * .4), A); }); }
+  if (sp === "gear"){ for (let a = 0; a < 16; a++){ const g = a * Math.PI / 8, r = a % 2 ? 4 : 3; dot(cx + Math.round(Math.cos(g) * r), cy + Math.round(Math.sin(g) * r), A); } dot(cx, cy, B); }
   outline(bm);
   if (food >= 1) ln(cx - 6, cy - 1, cx - 3, cy + 1, 1);
   if (food >= 2) ln(cx + 6, cy - 3, cx + 3, cy - 1, 1);
@@ -1656,6 +1941,17 @@ function paintLCD(canvas, bm, dim, pal, room){
   const grad = g.createLinearGradient(0, 0, 0, H);
   grad.addColorStop(0, shade(base, .1)); grad.addColorStop(.7, base); grad.addColorStop(1, shade(base, -.08));
   g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  // 太阳 / 月亮：沿着弧线走，带一圈柔光（下雨、多云时变淡）
+  if (room && room.sky){
+    const S = room.sky, cx = S.x * W, cy = S.y * H, r = CELL * 1.5;
+    g.globalAlpha = S.alpha;
+    const gl = g.createRadialGradient(cx, cy, r * .6, cx, cy, r * 3.4);
+    gl.addColorStop(0, S.kind === "sun" ? "rgba(255,236,170,.6)" : "rgba(210,222,255,.35)"); gl.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    g.fillStyle = S.kind === "sun" ? "#ffe39a" : "#eef1ff"; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+    if (S.kind === "moon"){ g.fillStyle = room.bg; g.beginPath(); g.arc(cx + r * .5, cy - r * .25, r * .85, 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = 1;
+  }
   // 小窝的远景：两层起伏的小山 + 地面（画在格子后面，淡淡的，不抢龙的风头）
   if (room && room.land){
     const hill = (amp, per, ph, top, col) => {
@@ -1958,7 +2254,15 @@ function staleLevel(t){
 function daysText(d){ return d < 1 ? "不到 1 天" : Math.floor(d) + " 天"; }
 
 /* ================= 成就 / 解锁龙蛋 ================= */
-function statVal(k){ return k === "treasureKinds" ? Object.keys(state.treasures).filter(id => state.treasures[id] > 0).length : (state.stats[k] || 0); }
+function statVal(k){
+  if (k === "treasureKinds") return Object.keys(state.treasures).filter(id => state.treasures[id] > 0).length;
+  if (k === "advRuns") return (state.adv && state.adv.runs) || 0;
+  if (k === "cards") return state.adv && state.adv.cards ? Object.keys(state.adv.cards).length : 0;
+  if (k === "friendsMade") return state.friends ? Object.keys(state.friends).filter(sp => (state.friends[sp] || 0) >= 3).length : 0;
+  if (k === "focusHours") return Math.floor(Object.values(state.days || {}).reduce((a, x) => a + (x.m || 0), 0) / 60);
+  if (k === "maxLv") return Math.max(state.stats.maxLv || 0, (state.pet && state.pet.rpg && state.pet.rpg.lv) || 1);
+  return state.stats[k] || 0;
+}
 function isUnlocked(sp){ return !SPECIES[sp].unlock || state.unlocked.indexOf(sp) >= 0; }
 function bump(k, n){ state.stats[k] = (state.stats[k] || 0) + (n || 1); checkUnlocks(); }
 function checkUnlocks(){
@@ -2156,10 +2460,12 @@ function frame(){
 
   if (st > 0 && state.focus && state.focus.phase === "focus" && state.focus.goal && act !== "eat"){ drawFocusScene(t, st, sp, form, pal); $("screen").classList.toggle("dark", !!state.lightsOff); return; }
   drawRoom(lcd, t);
+  worldTick(t); worldDrawBack(lcd, t);
   // 走动：按龙种自己的方式动；生气时原地跺脚，不高兴时背对着你
+  let brainOut = null;   // 小龙的大脑：平时自己决定做什么
   if (st > 0 && act === "idle"){
     if (emo.k === "grumpy" || emo.k === "sulk"){ petSim.face = 1; petSim.moved = false; }
-    else if (emo.k !== "angry") behave(petSim, sp, t);
+    else if (emo.k !== "angry") brainOut = brainTick(petSim, sp, t);
   }
   petX = petSim.x; face = petSim.face;
   const flip = face === 1, dir = flip ? 1 : -1, lift = petSim.lift;
@@ -2179,7 +2485,8 @@ function frame(){
     else if (emo.k === "angry") pose = {eye:"angry", mouth:t % 8 < 4 ? "open" : "closed", wing:t % 4 < 2 ? 1 : 0, bob:t % 2, t};
     else if (emo.k === "grumpy" || emo.k === "sulk") pose = {eye:"angry", mouth:"closed", wing:0, bob:0, t};
     else if (emo.k === "hungry") pose = {eye:"normal", mouth:"open", wing:0, bob:Math.floor(t / 8) % 2, t};
-    else pose = idlePose(sp, t, petSim);
+    else pose = (brainOut && brainOut.pose) || idlePose(sp, t, petSim);
+    if (sp === "bone" && petSim.vanish > 0) petSim.vanish--;
     const hidden = sp === "bone" && petSim.vanish > 1 && act === "idle";
     if (!hidden){
       pose.form = form;
@@ -2203,6 +2510,8 @@ function frame(){
       bicon(lcd, Math.max(0, Math.min(35, fx)), Math.max(0, sy - 2), phase < 1 ? ICON.cookie : phase < 2 ? ICON.bite : ICON.crumb, 13);
     }
     if (act === "idle" && emo.k !== "angry" && emo.k !== "grumpy" && !hidden) drawQuirk(lcd, sp, petSim, t, sx, sy, dir);
+    if (brainOut && !hidden) brainDraw(lcd, petSim, t, sx, sy, dir);
+    if (brainOut && brain.cur === "shelter" && !brain.decor && !hidden) rowsAt2(lcd, sx - 4 + (dir > 0 ? 0 : 0), Math.max(0, sy - 10), [".ggggggg.", "ggmgggmgg", "....n...."]);
   }
 
   // 状态小图标（左上角）和特效
@@ -2212,13 +2521,14 @@ function frame(){
     else if (emo.k === "angry"){ if (t % 4 < 2) bicon(lcd, flip ? petX + 16 : petX + 6, 0, ICON.vein, 17); if (t % 6 < 3){ bset(lcd, sx + dir, sy - 3, 11); bset(lcd, sx + dir * 2, sy - 4, 11); } }
     else if (emo.k === "grumpy"){ bicon(lcd, petX + 12, 1, ICON.dots, 11); }
     else if (emo.k === "hungry"){ if (t % 8 < 4) bicon(lcd, petX + 7, 0, ICON.bang, 17); }
-    else if (emo.k === "happy" && t % 40 < 20){ bicon(lcd, petX + 18, 1, ICON.note, 10); }
+    else if (emo.k === "happy" && t % 40 < 20 && !brain.bubble){ bicon(lcd, petX + 18, 1, ICON.note, 10); }
   }
   // 左上角：心情图标
   const icon = act === "sleep" ? [ICON.z, 12] : emo.k === "angry" ? [ICON.vein, 17] : emo.k === "hungry" ? [ICON.drop, 12] : [ICON.heart, 10];
   if (st > 0) bicon(lcd, 0, 0, icon[0], icon[1]);
+  worldDrawFront(lcd, t);
   if (lvFxUntil > now && st > 0){ for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4 + t * .4, rr = 9 + (t % 4); bset(lcd, Math.round(petX + 12 + Math.cos(a) * rr), Math.round(15 + Math.sin(a) * rr * .7), i % 2 ? 15 : 16); } bicon(lcd, 15, 0, ["X...X.XXX", "X...X.X.X", "X...X.XXX", "X....XX..", "XXX..X..."], 15); }
-  paintLCD($("lcd"), lcd, act === "sleep", pal, roomColors());
+  paintLCD($("lcd"), lcd, act === "sleep", pal, worldRoom(roomColors()));
   $("screen").classList.toggle("dark", !!state.lightsOff);
 }
 function drawStats(emo, st){
@@ -2250,7 +2560,8 @@ function petIt(){
   sfx.beep();
   if (st === 0){ say(pick(LINES.eggPoke)); act = "eat"; actUntil = Date.now() + 600; return; }
   if (act === "sleep" && state.lightsOff){ say("Zzz……（关着灯睡得正香）"); return; }
-  act = "pet"; actUntil = Date.now() + 1500; lastActive = Date.now();
+  if (brain.cur){ const bp = brainPref(); bp[brain.cur] = Math.min(1.6, (bp[brain.cur] || 1) + .05); }
+  act = "pet"; actUntil = Date.now() + 1500; lastActive = Date.now(); brain.need.you = 0; brain.need.play = Math.max(0, brain.need.play - 20);
   if (emo.k === "sulk"){ say("（扭过头去）……说好坚持的。"); sfx.angry(); return; }
   if (emo.k === "angry" || emo.k === "grumpy"){ say(pick(LINES.petGrumpy)); sfx.angry(); return; }
   if (emo.k === "hungry"){ say(pick(LINES.petHungry)); return; }
@@ -2309,7 +2620,7 @@ function renderPet(){
   const p = state.pet, st = petStage();
   $("device").setAttribute("data-sp", p.species);
   $("device").classList.toggle("shiny", !!p.shiny && st > 0);
-  $("plate").textContent = (ELEM[SP_ELEM[p.species]] || {}).icon + SPECIES[p.species].name + (st === 4 && p.form ? "·" + FORMS[p.form].name : "") + (p.shiny && st > 0 ? " · 异色" : "");
+  $("plate").textContent = (ELEM[SP_ELEM[p.species]] || {}).icon + SPECIES[p.species].name + (st === 4 && p.form ? "·" + formName(p.species, p.form) : "") + (p.shiny && st > 0 ? " · 异色" : "");
   $("stageName").textContent = STAGES[st].name + (st > 0 ? " · 成长值 " + p.food : "");
   const next = STAGES[st + 1], reqs = growReqs(), gl = $("growList"); gl.textContent = "";
   if (next){
@@ -2422,7 +2733,7 @@ function renderDexView(){
   tabs($("dxMoods"), DX_MOODS, v.mood, x => { v.mood = x; });
   const got = state.forms[k] || {};
   // 没见过的形态只显示问号，预览是灰色剪影
-  tabs($("dxForms"), FORM_ORDER.map(f => [f, f === "normal" || got[f] ? FORMS[f].name + (got[f] ? " ✓" : "") : "？？？形"]), v.form, x => { v.form = x; v.stage = 4; });
+  tabs($("dxForms"), FORM_ORDER.map(f => [f, f === "normal" || got[f] ? formName(k, f) + (got[f] ? " ✓" : "") : "？？？形"]), v.form, x => { v.form = x; v.stage = 4; });
   v.formHidden = v.form !== "normal" && !got[v.form];
   const info = $("dxInfo"); info.textContent = "";
   const row = (a, b) => { info.appendChild(h("dt", {text:a})); info.appendChild(h("dd", {text:b})); };
@@ -2435,8 +2746,8 @@ function renderDexView(){
   row("养大过", n ? n + " 只" : "还没有");
   state.history.filter(x => x.species === k && x.book).slice(0, 3).forEach(x => row("手账 · " + x.name, bookText(x.book)));
   const FCLUE = {cool:"听说和「头脑与力气」有关……", cute:"听说和「创造与人缘」有关……", wild:"听说和「半途而废」有关……"};
-  row("进化形态", v.formHidden ? "还没见过这种形态。" + FCLUE[v.form] : FORMS[v.form].name + "（" + FORMS[v.form].look + "）：" + FORMS[v.form].how);
-  row("已收集形态", FORM_ORDER.filter(f => got[f]).map(f => FORMS[f].name).join("、") || "还没有");
+  row("进化形态", v.formHidden ? "还没见过这种形态。" + FCLUE[v.form] : formName(k, v.form) + "（" + formLook(k, v.form) + "）：" + FORMS[v.form].how);
+  row("已收集形态", FORM_ORDER.filter(f => got[f]).map(f => formName(k, f)).join("、") || "还没有");
 }
 $("dxClose").addEventListener("click", () => { $("dexOverlay").hidden = true; dexView = null; });
 // 每帧刷新图鉴小屏幕（只刷看得见的）
@@ -2671,8 +2982,20 @@ function renderAdv(){
   // 现在：下一次专注去哪里
   const now = $("advNow"); now.textContent = "";
   const going = f && f.phase === "focus" && f.adv, gm = going && MAPS.find(x => x.id === f.adv.map);
-  now.appendChild(h("b", {class:"adv-head", text:egg ? "龙蛋还不能出远门，先孵出来吧" : going ? state.pet.name + " 正在「" + gm.name + "·" + TIERS[f.adv.tier].name + "」远征中……" : "下一次专注，" + state.pet.name + " 会去：" + m.name + "·" + TIERS[ti].name}));
-  if (!egg) now.appendChild(h("span", {class:"tip", text:going ? "坚持到专注结束，它就会带着素材回来。现在放弃，它会迷路。" : "每次冒险成功率约 " + Math.round(successRate(m, ti) * 100) + "%。专注 25 分钟 = 5 次冒险，45 分钟 = 9 次。"}));
+  // 顶部一行：这次 / 下次专注会让小龙去干什么（按「今天」页选的目标）
+  const g = curGoal(), fb = f && f.phase === "focus" && f.bossId && BOSSES.find(x => x.id === f.bossId), nb = curBoss();
+  const head = egg ? "龙蛋还不能出远门，先孵出来吧"
+    : going ? state.pet.name + " 正在「" + gm.name + "·" + TIERS[f.adv.tier].name + "」远征中……"
+    : fb ? state.pet.name + " 正在讨伐「" + fb.name + "」……"
+    : g === "adv" ? "下一次专注：远征「" + m.name + "·" + TIERS[ti].name + "」"
+    : g === "boss" ? "下一次专注：讨伐「" + nb.name + "」（还剩 " + bossHp(nb) + "/" + nb.hp + " 血）"
+    : "下一次专注的目标是「" + (GOALS[g] ? GOALS[g].name : "孵蛋") + "」";
+  const sub = egg ? "" : going || fb ? "坚持到专注结束才算数。现在放弃，" + (fb ? "Boss 会回血。" : "它会迷路。")
+    : g === "adv" ? "每次冒险成功率约 " + Math.round(successRate(m, ti) * 100) + "%。专注 25 分钟 = 5 次冒险。"
+    : g === "boss" ? "每专注 5 分钟打一回合。换目标在「讨伐」里点「设为目标」。"
+    : "想去冒险，在「今天」页把目标换成「远征」或「讨伐」。";
+  now.appendChild(h("b", {class:"adv-head", text:head}));
+  if (sub) now.appendChild(h("span", {class:"tip", text:sub}));
   // 地图
   const box = $("advMaps"); box.textContent = "";
   MAPS.forEach(mp => {
@@ -2759,7 +3082,7 @@ function renderAdv(){
     card.style.borderColor = worn ? "" : R.col;
     gBox.appendChild(card);
   });
-  const ps = pendingSkill(); $("dotAdv").hidden = !ps;
+  const ps = pendingSkill(); $("dotAdv").hidden = !ps; if ($("dotGear")) $("dotGear").hidden = !ps;
   renderAlbum(); renderBoss();
 }
 // 「今天」页计时器下面的一行：这次专注小龙会去哪里
@@ -2773,7 +3096,7 @@ function renderFocusAdv(){
   if (f) return;
   const m = curMap(), ti = curTier();
   el.appendChild(h("span", {text:"🗺 专注 " + MIN_POMO + " 分钟以上，" + state.pet.name + " 会去" + m.name + "·" + TIERS[ti].name + "远征"}));
-  el.appendChild(h("button", {class:"x", type:"button", text:"换地方 ›", onclick:() => setTab("adv")}));
+  el.appendChild(h("button", {class:"x", type:"button", text:"换地方 ›", onclick:() => goAdv("exped")}));
 }
 // 远征回来的报告弹窗
 function showAdvReport(rep){
@@ -2786,7 +3109,7 @@ function showAdvReport(rep){
   $("advOverlay").hidden = false;
 }
 $("arClose").addEventListener("click", () => { $("advOverlay").hidden = true; });
-$("arGo").addEventListener("click", () => { $("advOverlay").hidden = true; setTab("adv"); });
+$("arGo").addEventListener("click", () => { $("advOverlay").hidden = true; goAdv("exped"); });
 
 /* ================= 专注目标 · 饱食 · 成长关卡 · 成长日记（你和小龙同步成长） =================
    每次专注前给小龙派一个目标：
@@ -2846,7 +3169,7 @@ function onGrow(before, after){
     sfx.up();
     if (before === 0) checkAch("hatch");
     if (before === 0 && state.pet.shiny){ sfx.prize(); say("咔嚓——是稀有的异色" + SPECIES[state.pet.species].name + "！十颗蛋里才有一颗！"); }
-    else if (after === 4){ const f = evolve(); sfx.prize(); say("进化了！长成了「" + SPECIES[state.pet.species].name + "·" + FORMS[f].name + "」（" + FORMS[f].look + "）！"); }
+    else if (after === 4){ const f = evolve(); sfx.prize(); say("进化了！长成了「" + SPECIES[state.pet.species].name + "·" + formName(state.pet.species, f) + "」（" + formLook(state.pet.species, f) + "）！"); }
     else say(before === 0 ? pick(LINES.hatch) : "我长大了，现在是「" + STAGES[after].name + "」！");
     if (before >= 1) setTimeout(() => showGrowRecap(before, after), 1800);
     renderPet(); renderRewards();
@@ -2869,6 +3192,7 @@ function gainExp(n){
   let ups = 0;
   while (r.exp >= expNeed(r.lv) && r.lv < 50){ r.exp -= expNeed(r.lv); r.lv++; ups++; }
   if (ups){
+    state.stats.maxLv = Math.max(state.stats.maxLv || 0, r.lv);
     if (pendingSkill()) setTimeout(() => say("Lv." + r.lv + " 了！去「冒险」页学一个新技能吧。"), 4000);
     state.coins = (state.coins || 0) + 3 * ups;
     lvFxUntil = Date.now() + 2500;
@@ -2886,7 +3210,7 @@ function settleGoal(f, min, task, items){
   const out = {goal, hungry, lines:[]};
   const perk = items.slice(1).reduce((a, i) => a + i.n, 0);
   // 经验：每个目标都有，修炼更多
-  const mult = goal === "train" ? (hungry ? .75 : 1.5) : 1;
+  const mult = goal === "train" ? (hungry ? .75 : state.pet.species === "forge" ? 1.8 : 1.5) : 1;
   const tr = trainFromFocus(min, task, f.pauses === 1, mult);
   out.gain = tr.gain;
   if (goal === "hatch"){
@@ -2961,12 +3285,12 @@ function renderGoalPick(){
   if (g === "boss"){
     const B = curBoss();
     sub.appendChild(h("span", {text:"目标：" + B.name + "（" + bossHp(B) + "/" + B.hp + "），每 5 分钟打一回合，消耗饱食 3"}));
-    sub.appendChild(h("button", {class:"x", type:"button", text:"换目标 ›", onclick:() => setTab("adv")}));
+    sub.appendChild(h("button", {class:"x", type:"button", text:"换目标 ›", onclick:() => goAdv("boss")}));
   }
   if (g === "adv"){
     const m = curMap();
     sub.appendChild(h("span", {text:m.name + "·" + TIERS[curTier()].name + "，消耗饱食 " + SAT_COST}));
-    sub.appendChild(h("button", {class:"x", type:"button", text:"换地方 ›", onclick:() => setTab("adv")}));
+    sub.appendChild(h("button", {class:"x", type:"button", text:"换地方 ›", onclick:() => goAdv("exped")}));
   }
   box.appendChild(sub);
   const hint = goalHint();
@@ -2987,6 +3311,7 @@ function saveDiary(){
     const p = state.pet; p.diary = p.diary || [];
     p.diary.unshift({t:Date.now(), text, min:pd.min, goal:pd.goal, stage:pd.stage});
     p.diary = p.diary.slice(0, 300);
+    state.stats.diary = (state.stats.diary || 0) + 1; checkUnlocks();
     const bonus = Math.max(1, Math.round((pd.gain || 0) * .1));
     gainExp(bonus); logRewards([], ["写成长日记：经验 +" + bonus]);
     const kw = kwReact(text);
@@ -3317,7 +3642,7 @@ function combat(){
   };
 }
 function power(){ const c = combat(); return Math.round(c.atk * 3 + c.def * 2 + c.hp * .5 + c.crit * 4); }
-const BREATH_NAME = {shadow:"暗影吐息", flame:"烈焰吐息", moss:"藤蔓缠击", frost:"冰雾吐息", storm:"雷霆一击", tide:"巨浪冲击", plume:"羽刃风暴", cloud:"爱心泡泡", bone:"鬼火", rock:"岩锤重击", star:"星辉流光"};
+const BREATH_NAME = {bee:"蜂刺连击", jelly:"触须电流", shroom:"孢子云", crystal:"晶刺爆发", angler:"深海灯光", kite:"纸刃旋风", forge:"熔铁喷射", lunar:"月光一击", dune:"流沙冲撞", gear:"发条重拳", shadow:"暗影吐息", flame:"烈焰吐息", moss:"藤蔓缠击", frost:"冰雾吐息", storm:"雷霆一击", tide:"巨浪冲击", plume:"羽刃风暴", cloud:"爱心泡泡", bone:"鬼火", rock:"岩锤重击", star:"星辉流光"};
 // 打一场：返回整场的回合记录（回放动画用）
 function fightBoss(B, rounds, hungry){
   const me = combat(), log = [], bEl = BOSS_ELEM[B.id], aEl = atkElem(), dEl = petElem();
@@ -3405,6 +3730,7 @@ function upgrade(g){
   if ((state.coins || 0) < c.coins || (a.mats.soul || 0) < c.soul){ say("强化需要龙鳞币 " + c.coins + " 和龙魂石 " + c.soul + "。讨伐 Boss 能拿到龙魂石。"); return; }
   state.coins -= c.coins; a.mats.soul -= c.soul;
   a.plus = a.plus || {}; a.plus[g.id] = plusOf(g) + 1;
+  state.stats.upgrades = (state.stats.upgrades || 0) + 1; checkUnlocks();
   sfx.up(); say("「" + g.name + "」强化到 +" + a.plus[g.id] + " 了！");
   scheduleSave(); renderAdv(); renderShop();
 }
@@ -3703,7 +4029,7 @@ const ELEM = {
   thunder:{name:"雷", icon:"⚡", col:"#ffd23f"}, water:{name:"水", icon:"💧", col:"#4a8ad6"}, dark:{name:"暗", icon:"🌙", col:"#9b5de5"}, light:{name:"光", icon:"✨", col:"#fff1a8"}
 };
 const BEATS = {fire:"wood", wood:"earth", earth:"thunder", thunder:"water", water:"fire", dark:"light", light:"dark"};
-const SP_ELEM = {shadow:"dark", flame:"fire", moss:"wood", frost:"water", storm:"thunder", tide:"water", plume:"light", cloud:"light", bone:"dark", rock:"earth", star:"light"};
+const SP_ELEM = {bee:"thunder", jelly:"water", shroom:"wood", crystal:"earth", angler:"dark", kite:"light", forge:"fire", lunar:"dark", dune:"earth", gear:"thunder", shadow:"dark", flame:"fire", moss:"wood", frost:"water", storm:"thunder", tide:"water", plume:"light", cloud:"light", bone:"dark", rock:"earth", star:"light"};
 const MAP_ELEM = {forest:"wood", ruins:"earth", bazaar:"light", aurora:"water", nest:"fire"};
 const BOSS_ELEM = {thorn:"wood", golem:"earth", ratking:"dark", icegiant:"water", lava:"fire", demon:"dark"};
 function elemMult(att, def){ if (!att || !def) return 1; if (BEATS[att] === def) return 1.5; if (BEATS[def] === att) return .7; return 1; }
@@ -3727,6 +4053,456 @@ function setOf(g){ return Object.keys(SETS).find(k => SETS[k].pieces.indexOf(g.i
 function setCounts(){ const on = gearOn().map(g => g.id), out = {}; Object.keys(SETS).forEach(k => { out[k] = SETS[k].pieces.filter(id => on.indexOf(id) >= 0).length; }); return out; }
 function setOn(k, n){ return (setCounts()[k] || 0) >= n; }
 function activeSets(){ const c = setCounts(); return Object.keys(SETS).filter(k => c[k] >= 2).map(k => ({k, n:c[k], s:SETS[k]})); }
+
+/* ================= 小龙的大脑：需求 + 行为选择 =================
+   小龙心里有 5 个会慢慢变化的「需求」：精力、好奇、玩心、想你、冷暖。
+   每隔一段时间，它给能做的事情打分（需求越强、越合性格、越合当下的环境，分越高；刚做过的事会扣分），挑分最高的去做。
+   能做的事：散步、去摆件那里玩、追虫子、踢球、挖土、梳理、看着你、发呆想事、打盹、伸懒腰、练吐息……
+   它还会注意到：你的鼠标在屏幕上动、是不是休息时间、白天还是夜晚、小窝是不是下雪。 */
+const BRAIN_W = {   // 性格：每个龙种对各种行为的偏好（1 = 普通）
+  bee:{decor:1.8, plant:2, chase:1.4, nap:.6}, jelly:{think:1.6, nap:1.3, wander:.7}, shroom:{dig:1.6, plant:1.5, shelter:.3, nap:1.3},
+  crystal:{groom:1.8, dig:1.4}, angler:{stargaze:1.6, catchfly:2, think:1.3}, kite:{wander:1.6, you:1.3, chase:1.2}, forge:{breath:2, dig:1.2, groom:.6},
+  lunar:{stargaze:2, you:1.4, ball:1.2}, dune:{dig:2.2, sneak:1.5, wander:.6}, gear:{think:1.4, wander:1.2, nap:.7},
+  shadow:{nap:1.3, stargaze:1.6, groom:1.2, sneak:1.4},
+  flame: {ball:1.6, chase:1.5, breath:1.8, nap:.6, wander:1.3},
+  moss:  {nap:1.6, dig:1.6, decor:1.3, wander:.6},
+  frost: {think:1.8, groom:1.3, wander:.6, ball:.6},
+  storm: {chase:1.7, wander:1.6, breath:1.4, think:.5},
+  tide:  {think:1.2, groom:1.2, ball:1.2},
+  plume: {groom:2, decor:1.4, you:1.3},
+  cloud: {nap:2, think:1.3, wander:.7},
+  bone:  {sneak:2.2, think:1.2, you:1.2},
+  rock:  {dig:2, nap:1.3, ball:1.3, chase:.6},
+  star:  {stargaze:2, think:1.5, you:1.2}
+};
+const BRAIN_SPEED = {bee:2, jelly:7, shroom:9, crystal:7, angler:5, kite:3, forge:8, lunar:3, dune:8, gear:4, flame:2, storm:1, plume:3, moss:10, rock:7, cloud:6, frost:6, tide:6, star:5, shadow:4, bone:4};
+const brain = {need:{energy:70, curious:40, play:40, you:30, cold:0}, cur:null, until:0, hist:[], mouseX:null, mouseAt:0, prop:null, bubble:null, sayAt:0, startT:0};
+const SAY_BASE = say;
+say = function(text){ brain.sayAt = Date.now(); SAY_BASE(text); };
+function brainSay(text){ if (Date.now() - brain.sayAt > 25000 && Math.random() < .6) say(text); }
+function decorSide(){ const ds = decorState(), out = []; if (ds.left) out.push({side:-1, id:ds.left}); if (ds.right) out.push({side:1, id:ds.right}); return out; }
+const DECOR_TALK = {flower:["这朵花好香……", "我闻闻……阿嚏！"], mush:["这个蘑菇弹弹的！", "不能吃，我知道的。"], flag:["我们的旗子在飘～"], tree:["树荫下好凉快。"], lantern:["灯笼亮亮的，好好看。"],
+  snow:["雪人，你冷不冷？", "我给雪人加了个鼻子。"], fire:["篝火好暖和……", "烤烤爪子～"], crystal:["水晶里有我的倒影！"], tent:["帐篷里好舒服，想睡了……"], chest:["宝箱里……什么都没有嘛。", "我把亮晶晶的东西藏进去了。"]};
+// 每个行为：能不能做、打分、开始时、每一帧
+const BEHAVIORS = {
+  wander:{score:n => 20 + n.curious * .2, start:b => { b.tx = SIM_LO + Math.floor(Math.random() * (SIM_HI - SIM_LO + 1)); return 50 + Math.random() * 60; }},
+  decor:{ok:() => decorSide().length > 0, score:n => 18 + n.curious * .45 + n.play * .2 + (n.cold > 30 ? 25 : 0),
+    start:b => { const ds = decorSide(), fire = ds.find(d => d.id === "fire"); const d = brain.need.cold > 30 && fire ? fire : pick(ds); b.decor = d; b.tx = d.side < 0 ? 0 : SIM_HI; b.faceTo = d.side; return 90; }},
+  chase:{score:n => 10 + n.play * .5 + n.curious * .2 + (world.critters.some(c => c.kind === "butterfly") ? 25 : 0), start:b => {
+    const real = world.critters.find(c => c.kind === "butterfly");
+    b.prop = real ? Object.assign(real, {ext:true}) : {kind:"bug", x:Math.random() < .5 ? 2 : 37, y:8 + Math.floor(Math.random() * 8), vx:0, vy:0}; return 110; }},
+  shelter:{ok:() => world.weather === "rain", score:n => 70, start:b => { const d = decorSide().find(x => x.id === "tent" || x.id === "tree"); b.decor = d || null; b.tx = d ? (d.side < 0 ? 0 : SIM_HI) : 7; b.faceTo = d ? d.side : null; return 100; }},
+  social:{ok:() => !!(world.visitor && world.visitor.phase === "stay"), score:n => 60 + n.you * .2, start:b => { b.tx = Math.max(SIM_LO, Math.min(SIM_HI, world.visitor.x - 14)); return 90; }},
+  plant:{ok:() => world.plants.some(p => Date.now() - p.born > 3 * MIN), score:n => 10 + n.curious * .4, start:b => { const p = pick(world.plants.filter(q => Date.now() - q.born > 3 * MIN)); b.plant = p; b.tx = Math.max(SIM_LO, Math.min(SIM_HI, p.x - 4)); b.faceTo = -1; return 70; }},
+  catchfly:{ok:() => world.critters.some(c => c.kind === "firefly"), score:n => 15 + n.play * .4, start:b => { b.prop = Object.assign(world.critters.find(c => c.kind === "firefly"), {ext:true}); return 90; }},
+  forage:{ok:() => petStage() > 0 && sat() <= 3, score:n => 45, start:b => { b.tx = SIM_LO + Math.floor(Math.random() * (SIM_HI - SIM_LO + 1)); return 80; }},
+  ball:{score:n => 8 + n.play * .6 + (canPlay() ? 20 : 0), start:b => { b.prop = {kind:"ball", x:Math.random() < .5 ? 6 : 32, y:25, vx:0}; return 120; }},
+  dig:{score:n => 6 + n.curious * .4, start:b => { b.found = Math.random() < .3; return 70; }},
+  groom:{score:n => 12 + (100 - n.energy) * .1, start:() => 50},
+  you:{score:n => 6 + n.you * .7, start:b => { b.tx = 7; return 60; }},
+  think:{score:n => 14 + (100 - n.play) * .08, start:b => { b.what = isNight() ? "star" : pick(["dots", "q", "note"]); return 60 + Math.random() * 40; }},
+  stargaze:{ok:() => isNight(), score:n => 25, start:() => 80},
+  nap:{score:n => (100 - n.energy) * .9 + (isNight() ? 15 : 0), start:() => 120 + Math.random() * 80},
+  stretch:{score:n => 6 + (n.energy > 60 ? 8 : 0), start:() => 30},
+  breath:{ok:() => petStage() >= 2, score:n => 4 + n.play * .3, start:() => 40},
+  sneak:{score:n => 4 + n.play * .3, start:b => { b.tx = Math.random() < .5 ? SIM_LO : SIM_HI; return 50; }},
+  shiver:{ok:() => decorState().bg === "snowbg" && !decorSide().some(d => d.id === "fire"), score:n => n.cold * .6, start:() => 40}
+};
+function brainPref(){ const p = state.pet; p.brainPref = p.brainPref && typeof p.brainPref === "object" ? p.brainPref : {}; return p.brainPref; }
+function pickBehavior(sp){
+  const n = brain.need, W = BRAIN_W[sp] || {}, list = [];
+  Object.keys(BEHAVIORS).forEach(k => {
+    const B = BEHAVIORS[k]; if (B.ok && !B.ok()) return;
+    let s = B.score(n) * (W[k] || 1);
+    if (canPlay() && (k === "ball" || k === "chase" || k === "you")) s *= 1.4;                 // 休息时间更想玩、更想黏你
+    if (state.focus && state.focus.phase === "focus" && (k === "ball" || k === "chase" || k === "breath")) s *= .3;   // 你在专注时，它安静一点
+    const recent = brain.hist.indexOf(k); if (recent >= 0) s *= [.15, .4, .7][recent] || 1;   // 刚做过的事不想马上再做
+    const hr = new Date().getHours(), R = hr >= 6 && hr < 9 ? {stretch:2, groom:1.5} : hr >= 11 && hr < 14 ? {ball:1.3, chase:1.3} : hr >= 18 && hr < 23 ? {think:1.4, stargaze:1.4} : hr >= 23 || hr < 6 ? {nap:2} : {};
+    s *= R[k] || 1;                                                                                // 作息：早上伸懒腰、中午爱玩、晚上爱发呆、深夜爱睡
+    s *= (brainPref()[k] || 1);                                                                    // 学会的偏好：你常在它做这件事时摸它，它就更爱做
+    s *= .8 + Math.random() * .4;
+    list.push([k, s]);
+  });
+  list.sort((a, b) => b[1] - a[1]);
+  return list.length ? list[0][0] : "wander";
+}
+// 每一帧：更新需求、执行当前行为，返回 {pose, moving}
+function brainTick(sim, sp, t){
+  const n = brain.need, now = Date.now();
+  if (now - brain.sayAt > 150e3 && Math.random() < .002) say("💭 " + innerThought());
+  // 突然下雨、来了客人：马上重新想一想要做什么（每次只触发一回）
+  if (world.weather === "rain" && !brain.rainSeen){ brain.rainSeen = true; if (brain.cur !== "nap") brain.until = 0; }
+  if (world.weather !== "rain") brain.rainSeen = false;
+  if (world.visitor && world.visitor.phase === "stay" && brain.metVisitor !== world.visitor){ brain.metVisitor = world.visitor; brain.until = 0; }
+  if (!world.visitor) brain.metVisitor = null;
+  const cold = decorState().bg === "snowbg" && !decorSide().some(d => d.id === "fire");
+  n.energy = Math.max(0, n.energy - (sim.moved ? .05 : .015)); n.curious = Math.min(100, n.curious + .03); n.play = Math.min(100, n.play + .035);
+  n.you = Math.min(100, n.you + (now - lastActive > 60e3 ? .06 : .01)); n.cold = Math.max(0, Math.min(100, n.cold + (cold ? .08 : -.2)));
+  // 你的鼠标在屏幕上晃：它会注意到，跟着看
+  const mouse = brain.mouseX != null && now - brain.mouseAt < 2500;
+  if (mouse && brain.cur !== "nap"){
+    sim.moved = false; if (sim.lift > 0) sim.lift--;
+    const target = Math.max(SIM_LO, Math.min(SIM_HI, Math.round(brain.mouseX - 12)));
+    if (t % 3 === 0 && target !== sim.x){ sim.x += target > sim.x ? 1 : -1; sim.moved = true; }
+    sim.face = brain.mouseX > sim.x + 12 ? 1 : -1;
+    n.you = Math.max(0, n.you - .5);
+    brain.bubble = t % 30 < 15 ? "bang" : null;
+    return {pose:{eye:"happy", mouth:"closed", wing:Math.floor(t / 4) % 2, t}};
+  }
+  if (!brain.cur || t >= brain.until){
+    if (brain.cur) brain.hist.unshift(brain.cur), brain.hist.length = Math.min(brain.hist.length, 3);
+    brain.cur = pickBehavior(sp); brain.prop = null; brain.bubble = null; brain.decor = null; brain.tx = null; brain.startT = t;
+    brain.until = t + Math.round(BEHAVIORS[brain.cur].start(brain) || 60);
+  }
+  const k = brain.cur, lt = t - brain.startT, speed = BRAIN_SPEED[sp] || 4;
+  sim.moved = false; if (sim.lift > 0) sim.lift--;
+  const walkTo = (tx, face) => {
+    if (tx == null) return true;
+    if (sim.x === tx){ if (face) sim.face = face; return true; }
+    if (sp === "bone" && Math.abs(tx - sim.x) > 3){ sim.vanish = 4; sim.x = tx; sim.face = face || sim.face; return true; }   // 骨灵龙直接闪过去
+    if (t % speed === 0){ const d = tx > sim.x ? 1 : -1; sim.x += d; sim.face = d; sim.moved = true; if (sp === "plume" || sp === "flame") sim.lift = sp === "plume" ? 2 : 0; }
+    return false;
+  };
+  let pose = null;
+  switch (k){
+    case "wander": walkTo(brain.tx); break;
+    case "decor": {
+      const there = walkTo(brain.tx, brain.faceTo);
+      if (there){
+        brain.bubble = brain.decor.id === "fire" ? "heart" : t % 40 < 20 ? "heart" : null;
+        pose = {eye:"happy", mouth:lt % 20 < 10 ? "open" : "closed", wing:0, t};
+        if (!brain.talked){ brain.talked = true; brainSay(pick(DECOR_TALK[brain.decor.id] || ["嘿嘿。"])); }
+        n.curious = Math.max(0, n.curious - .6); n.play = Math.max(0, n.play - .2); if (brain.decor.id === "fire") n.cold = 0;
+        if (brain.decor.id === "tent" && lt > 50) pose.eye = "sleep";
+      } else brain.talked = false;
+      break;
+    }
+    case "chase": {
+      const p = brain.prop;
+      if (p.ext && !world.critters.includes(p)){ brain.until = t; break; }
+      if (!p.ext) p.vx += (Math.random() - .5) * .6; p.vy += (Math.random() - .5) * .5; p.vx = Math.max(-1, Math.min(1, p.vx)); p.vy = Math.max(-.7, Math.min(.7, p.vy));
+      if (!p.ext){ p.x = Math.max(1, Math.min(38, p.x + p.vx)); p.y = Math.max(3, Math.min(20, p.y + p.vy)); }
+      walkTo(Math.max(SIM_LO, Math.min(SIM_HI, Math.round(p.x - (sim.face > 0 ? 22 : 3)))));
+      sim.face = p.x > sim.x + 12 ? 1 : -1;
+      if (lt % 25 === 0) sim.lift = 2;
+      pose = {eye:"happy", mouth:lt % 6 < 3 ? "open" : "closed", wing:Math.floor(t / 2) % 2, t};
+      if (lt > brain.until - brain.startT - 12 && !p.caught){ p.caught = true; brainSay(pick(["抓到虫子了！……又放走了。", "差一点点！"])); }
+      n.play = Math.max(0, n.play - .4); n.energy = Math.max(0, n.energy - .05);
+      break;
+    }
+    case "ball": {
+      const p = brain.prop, mouthX = sim.x + (sim.face > 0 ? 22 : 3);
+      p.x += p.vx; p.vx *= .93; if (p.x < 1){ p.x = 1; p.vx = -p.vx; } if (p.x > 37){ p.x = 37; p.vx = -p.vx; }
+      walkTo(Math.max(SIM_LO, Math.min(SIM_HI, Math.round(p.x - (p.x > sim.x + 12 ? 20 : 5)))));
+      sim.face = p.x > sim.x + 12 ? 1 : -1;
+      if (Math.abs(p.x - mouthX) < 4 && Math.abs(p.vx) < .4){ p.vx = sim.face * (1.2 + Math.random()); sfx.beep && tone(520, 0, .03, "square", .02); }
+      pose = {eye:"happy", mouth:"closed", wing:Math.floor(t / 3) % 2, bob:Math.floor(t / 3) % 2, t};
+      n.play = Math.max(0, n.play - .5); n.energy = Math.max(0, n.energy - .06);
+      if (lt === 20) brainSay(pick(["踢球！", "你也来玩嘛～"]));
+      break;
+    }
+    case "dig":
+      pose = {eye:"normal", mouth:"closed", wing:0, bob:lt % 4 < 2 ? 1 : 0, t};
+      if (brain.found && lt > 50){ pose.eye = "happy"; brain.bubble = "star"; if (lt === 51) brainSay(pick(["挖到一颗亮晶晶的石头！", "地里有宝贝！"])); }
+      n.curious = Math.max(0, n.curious - .5);
+      break;
+    case "groom": pose = {eye:"sleep", mouth:"closed", wing:lt % 6 < 3 ? 1 : 0, t}; if (lt === 10 && Math.random() < .5) brainSay(pick(["梳一梳……", "今天也很好看。"])); break;
+    case "you":
+      if (walkTo(brain.tx)){ sim.face = lt % 40 < 20 ? -1 : 1; pose = {eye:"happy", mouth:"closed", wing:Math.floor(t / 3) % 2, t}; brain.bubble = "heart"; n.you = Math.max(0, n.you - .8);
+        if (lt === 30) brainSay(pick(["你在忙吗？我在这儿陪你。", "看看你～", "需要的话就叫我。"])); }
+      break;
+    case "think": pose = {eye:"normal", mouth:"closed", wing:0, t}; brain.bubble = brain.what; break;
+    case "stargaze": pose = {eye:"normal", mouth:"closed", wing:0, t}; brain.bubble = "star"; if (lt === 20) brainSay("星星好多……"); break;
+    case "nap":
+      pose = {eye:"sleep", mouth:"closed", wing:0, bob:Math.floor(t / 12) % 2, t}; brain.bubble = "z";
+      n.energy = Math.min(100, n.energy + .5);
+      if (n.energy > 95) brain.until = t;
+      break;
+    case "stretch": pose = {eye:lt < 15 ? "sleep" : "happy", mouth:lt < 15 ? "open" : "closed", wing:1, t}; if (lt === 5) brainSay(pick(["哈——欠——", "伸个懒腰～"])); break;
+    case "breath": pose = {eye:"normal", mouth:lt % 20 < 8 ? "open" : "closed", wing:lt % 20 < 8 ? 1 : 0, t}; break;
+    case "sneak": walkTo(brain.tx); if (sim.x === brain.tx){ pose = {eye:"happy", mouth:"closed", wing:0, t}; brain.bubble = lt % 20 < 10 ? "q" : null; } break;
+    case "shiver": pose = {eye:"normal", mouth:"closed", wing:0, bob:t % 2, t}; if (lt === 5) brainSay("好冷……要是有个篝火就好了。"); break;
+    case "shelter":
+      if (walkTo(brain.tx, brain.faceTo)){ pose = {eye:lt % 60 < 30 ? "normal" : "sleep", mouth:"closed", wing:0, t}; if (lt === 10) brainSay(brain.decor ? "躲进来就淋不到了。" : "下雨啦，顶片叶子。"); }
+      if (world.weather !== "rain"){ brain.until = t; brainSay(pick(["雨停了！", "空气好清新～"])); }
+      break;
+    case "social": {
+      const v = world.visitor;
+      if (!v || v.phase !== "stay"){ brain.until = t; break; }
+      walkTo(Math.max(SIM_LO, Math.min(SIM_HI, v.x - 14))); sim.face = v.x > sim.x + 12 ? 1 : -1;
+      pose = {eye:"happy", mouth:lt % 20 < 10 ? "open" : "closed", wing:Math.floor(t / 3) % 2, bob:lt % 16 < 8 ? 1 : 0, t};
+      brain.bubble = lt % 40 < 20 ? "heart" : "note"; n.you = Math.max(0, n.you - .3); n.play = Math.max(0, n.play - .3);
+      if (lt === 15) brainSay(pick(["是" + SPECIES[v.sp].name + "！快来玩！", "我们来比赛跑步吧！", "你也来吃点心吗？"]));
+      break;
+    }
+    case "plant":
+      if (!brain.plant || !world.plants.includes(brain.plant)){ brain.until = t; break; }
+      if (walkTo(brain.tx, brain.faceTo)){
+        pose = {eye:"happy", mouth:lt % 10 < 5 ? "open" : "closed", wing:0, t}; brain.bubble = "heart";
+        if (lt === 30) brainSay(brain.plant.kind === "mush" ? "长出蘑菇了！" : "雨后开的小花～");
+        if (sp === "moss" && lt === 60){ world.plants = world.plants.filter(q => q !== brain.plant); worldLog(state.pet.name + "把小花吃掉了"); }
+        n.curious = Math.max(0, n.curious - .5);
+      }
+      break;
+    case "catchfly": {
+      const p = brain.prop;
+      if (!world.critters.includes(p)){ brain.until = t; break; }
+      walkTo(Math.max(SIM_LO, Math.min(SIM_HI, Math.round(p.x - (sim.face > 0 ? 22 : 3))))); sim.face = p.x > sim.x + 12 ? 1 : -1;
+      if (lt % 30 === 0) sim.lift = 2;
+      pose = {eye:"happy", mouth:"open", wing:Math.floor(t / 2) % 2, t}; n.play = Math.max(0, n.play - .3);
+      break;
+    }
+    case "forage":
+      walkTo(brain.tx);
+      pose = {eye:"normal", mouth:lt % 8 < 4 ? "open" : "closed", wing:0, bob:lt % 6 < 3 ? 1 : 0, t};
+      brain.bubble = "q";
+      if (lt === 20) brainSay("肚子饿了……找找有没有吃的。（觅食一下吧）");
+      break;
+  }
+  return {pose};
+}
+// 画行为用到的小道具和头上的念头泡泡
+const BUBBLE = {bang:ICON.bang, heart:ICON.heart, note:ICON.note, dots:ICON.dots, z:ICON.z,
+  q:["XXX", "..X", ".X.", "...", ".X."], star:[".X.", "XXX", ".X."]};
+const BUBBLE_COL = {bang:17, heart:10, note:10, dots:11, z:12, q:12, star:15};
+function brainDraw(L, sim, t, sx, sy, dir){
+  const p = brain.prop;
+  if (p && p.kind === "bug"){ const f = t % 4 < 2; bset(L, p.x, p.y, 11); bset(L, p.x - 1, p.y - (f ? 1 : 0), 26); bset(L, p.x + 1, p.y - (f ? 1 : 0), 26); }
+  if (p && p.kind === "ball"){ const x = Math.round(p.x), r = Math.floor(p.x) % 2; bset(L, x, 24, r ? 10 : 16); bset(L, x + 1, 24, r ? 16 : 10); bset(L, x, 25, r ? 16 : 10); bset(L, x + 1, 25, r ? 10 : 16); }
+  if (brain.cur === "dig"){ const fx = sim.face > 0 ? sim.x + 20 : sim.x + 5; if (t % 4 < 2){ bset(L, fx + (t % 3) - 1, 24 - (t % 2), 13); bset(L, fx - sim.face * 2, 23, 13); } if (brain.found && t - brain.startT > 50) bset(L, fx, 25, t % 4 < 2 ? 16 : 15); }
+  if (brain.cur === "groom" && t % 6 < 3){ bset(L, sim.x + 8 + (t % 9), 8 + (t % 5), 16); }
+  if (brain.cur === "breath" && t % 20 < 8 && petStage() >= 2){ const P = state.pet, cols = formBreath(P.species, petStage() === 4 ? P.form : null); for (let i = 1; i <= 3 + (t % 20) / 2; i++) bset(L, sx + dir * i, sy + ((i + t) % 3) - 1, i % 2 ? cols[0] : cols[1]); }
+  if (brain.cur === "shiver" && t % 6 < 3){ bset(L, sim.x + 5, 10, 26); bset(L, sim.x + 20, 12, 26); }
+  if (brain.bubble && BUBBLE[brain.bubble]){ const bx = Math.max(0, Math.min(35, (sim.face > 0 ? sim.x + 17 : sim.x + 5))); bicon(L, bx, 0 + (t % 16 < 8 ? 0 : 1), BUBBLE[brain.bubble], BUBBLE_COL[brain.bubble]); }
+}
+// 鼠标在掌机屏幕上移动：告诉大脑（换算成屏幕格子坐标）
+$("screen").addEventListener("mousemove", e => {
+  const c = $("lcd").getBoundingClientRect(); if (!c.width) return;
+  brain.mouseX = (e.clientX - c.left) / c.width * LCD_W; brain.mouseAt = Date.now();
+});
+$("screen").addEventListener("mouseleave", () => { brain.mouseX = null; });
+
+/* ================= 小窝生态：天空、天气、小动物、植物、来串门的朋友 =================
+   小窝是一个一直在运转的小世界，小龙的大脑会对它做出反应：
+   - 天空跟着真实时间慢慢变色：清晨橘粉、白天、傍晚晚霞、夜里深蓝；太阳和月亮会沿着弧线走
+   - 天气每几分钟变一次：晴、多云、下雨（雪原小窝会下雪）；雨停后有水洼、彩虹，地上冒出小芽，慢慢长成花和蘑菇
+   - 小动物有自己的行为：蝴蝶会停在花上歇脚，小鸟会落地啄食、小龙一靠近就被吓飞，萤火虫晚上围着花转
+   - 别的龙会来串门；来得多了会成为朋友，好朋友走的时候会留下一朵花
+   - 世界里发生的事都记进「生态日志」
+   这些小东西（雨、雪、小动物、植物）都用 2 倍精度来画，比背景更细致。 */
+const world = {weather:"sun", wUntil:0, critters:[], plants:[], visitor:null, nextVisit:Date.now() + (4 + Math.random() * 6) * MIN, log:[], rainEnd:0, puddles:[]};
+const WEATHER_NAME = {sun:"晴", cloud:"多云", rain:"下雨", snow:"下雪"};
+const visS = BM2(26, 24), wBack = BM2(LCD_W, LCD_H), wFront = BM2(LCD_W, LCD_H);
+function worldLog(text){
+  const d = new Date(), hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  if (world.log[0] && world.log[0].text === text) return;
+  world.log.unshift({t:hm, text}); world.log = world.log.slice(0, 12);
+}
+function partOfDay(){ const h = new Date().getHours(); return h < 6 ? "深夜" : h < 9 ? "早上" : h < 12 ? "上午" : h < 14 ? "中午" : h < 18 ? "下午" : h < 20 ? "傍晚" : "晚上"; }
+// ---------- 友情：来串门的次数越多越熟 ----------
+const FRIEND_LV = ["初次见面", "认识", "朋友", "好朋友", "死党"];
+function friends(){ state.friends = state.friends && typeof state.friends === "object" ? state.friends : {}; return state.friends; }
+function friendLv(sp){ const p = (friends()[sp] || 0); return p >= 12 ? 4 : p >= 7 ? 3 : p >= 3 ? 2 : p >= 1 ? 1 : 0; }
+function pickVisitor(){
+  const pool = SP_ORDER.filter(k => k !== state.pet.species), w = pool.map(k => 1 + friendLv(k) * 1.5);   // 越熟越常来
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++){ r -= w[i]; if (r <= 0) return pool[i]; }
+  return pool[0];
+}
+// ---------- 每一帧让世界动起来 ----------
+function worldTick(t){
+  const now = Date.now(), snowy = decorState().bg === "snowbg", night = isNight();
+  if (now > world.wUntil){
+    const prev = world.weather, r = Math.random();
+    world.weather = snowy ? (r < .45 ? "snow" : r < .7 ? "cloud" : "sun") : (r < .5 ? "sun" : r < .75 ? "cloud" : "rain");
+    world.wUntil = now + (3 + Math.random() * 5) * MIN;
+    if (world.weather !== prev){
+      worldLog(world.weather === "rain" ? "下起了小雨" : world.weather === "snow" ? "飘起了雪花" : world.weather === "cloud" ? "云多了起来" : "天晴了");
+      if (prev === "rain"){ world.rainEnd = now; world.puddles = [6, 18, 31].map(x => ({x:x + Math.random() * 4, w:3 + Math.random() * 3})); if (!night) worldLog("天边出现了彩虹"); }
+    }
+  }
+  if (world.rainEnd && now - world.rainEnd > 3 * MIN) world.puddles = [];
+  if (world.rainEnd && now - world.rainEnd < 2 * MIN && world.plants.length < 5 && Math.random() < .01) sprout(4 + Math.floor(Math.random() * 32), "雨后冒出了一棵小芽");
+  // 小动物出没
+  world.critters = world.critters.filter(c => c.x > -6 && c.x < 46 && c.y > -6 && now < c.until);
+  const want = night ? 4 : 2;
+  if (world.critters.length < want && Math.random() < (night ? .01 : .004) && world.weather !== "rain"){
+    const kind = night ? "firefly" : Math.random() < .65 ? "butterfly" : "bird", fromL = Math.random() < .5;
+    world.critters.push({kind, x:fromL ? -2 : 42, y:kind === "bird" ? 2 + Math.random() * 4 : 5 + Math.random() * 12, vx:(fromL ? 1 : -1) * (kind === "bird" ? .5 : .22), vy:0,
+      until:now + (kind === "bird" ? 70e3 : 100e3), col:kind === "butterfly" ? pick([21, 15, 26, 14, 23]) : 15, phase:Math.random() * 6});
+    if (kind === "butterfly" && Math.random() < .5) worldLog("一只蝴蝶飞进了小窝");
+    if (kind === "firefly" && Math.random() < .3) worldLog("萤火虫亮起来了");
+    if (kind === "bird") worldLog("一只小鸟飞来了");
+  }
+  const dragonX = petSim.x + 12, flowers = world.plants.filter(p => now - p.born > 3 * MIN && p.kind === "flower").map(p => p.x)
+    .concat(decorSide().filter(d => d.id === "flower").map(d => d.side < 0 ? 3 : 36));
+  world.critters.forEach(c => {
+    c.phase += .2;
+    if (c.kind === "bird"){
+      if (c.mode === "ground"){
+        if (Math.abs(dragonX - c.x) < 7 && petStage() > 0){ c.mode = "flee"; c.vx = c.x < dragonX ? -.9 : .9; c.vy = -.6; if (Math.random() < .5) worldLog("小鸟被" + state.pet.name + "吓飞了"); }
+        else if (Math.random() < .03) c.x += Math.random() < .5 ? -.5 : .5;     // 啄啄、蹦蹦
+        if (now > c.until - 15e3){ c.mode = "flee"; c.vy = -.5; c.vx = c.vx || .8; }
+        return;
+      }
+      if (c.mode === "flee"){ c.x += c.vx; c.y += c.vy; return; }
+      c.x += c.vx;
+      if (!c.mode && c.x > 8 && c.x < 32 && Math.random() < .01){ c.mode = "land"; }
+      if (c.mode === "land"){ c.y = Math.min(25, c.y + .3); if (c.y >= 25){ c.mode = "ground"; c.vx = 0; } }
+      return;
+    }
+    if (c.rest > now){ c.vx = c.vy = 0; return; }                                                // 停在花上歇一会儿
+    let tx = null;
+    if (c.kind === "butterfly" && flowers.length && Math.random() < .004){ c.target = pick(flowers); }
+    if (c.kind === "firefly" && flowers.length && !c.target) c.target = pick(flowers);
+    if (c.target != null) tx = c.target;
+    if (brain.cur === "chase" && brain.prop === c && Math.abs(dragonX - c.x) < 8){ c.vx += c.x < dragonX ? -.06 : .06; c.vy -= .04; c.target = null; }   // 被追时逃开
+    else if (tx != null){ c.vx += (tx - c.x) * .004; c.vy += ((c.kind === "firefly" ? 20 + Math.sin(c.phase) * 3 : 22) - c.y) * .004;
+      if (c.kind === "butterfly" && Math.abs(tx - c.x) < .8 && Math.abs(22 - c.y) < 1){ c.rest = now + 6000 + Math.random() * 8000; c.target = null; } }
+    c.vx += (Math.random() - .5) * .06; c.vy += (Math.random() - .5) * .08;
+    c.vx = Math.max(-.4, Math.min(.4, c.vx)); c.vy = Math.max(-.3, Math.min(.3, c.vy));
+    c.x += c.vx; c.y = Math.max(2, Math.min(23, c.y + c.vy));
+    if (now > c.until - 8000){ c.target = null; c.vx += c.x < 20 ? -.05 : .05; }
+  });
+  // 来串门的朋友
+  if (!world.visitor && now > world.nextVisit && petStage() > 0 && !(state.focus && state.focus.phase === "focus")){
+    const sp = pickVisitor(), lv = friendLv(sp);
+    world.visitor = {sp, x:42, phase:"in", until:now + (60 + Math.random() * 60) * 1000, face:-1};
+    worldLog((lv >= 2 ? "老朋友" : "") + SPECIES[sp].name + "来串门了");
+  }
+  const v = world.visitor;
+  if (v){
+    if (v.phase === "in"){ if (t % 3 === 0) v.x--; if (v.x <= 22) v.phase = "stay"; }
+    else if (v.phase === "stay"){
+      if (now > v.until){
+        v.phase = "out";
+        const f = friends(), before = friendLv(v.sp); f[v.sp] = (f[v.sp] || 0) + 1; const after = friendLv(v.sp);
+        if (after > before) worldLog("和" + SPECIES[v.sp].name + "成了「" + FRIEND_LV[after] + "」");
+        if (after >= 3) sprout(Math.max(4, Math.min(36, v.x + 10)), SPECIES[v.sp].name + "留下了一朵花", true);
+        worldLog(SPECIES[v.sp].name + "回家了"); scheduleSave();
+      } else if (t % 40 === 0) v.face = -v.face;
+    }
+    else { v.face = 1; if (t % 3 === 0) v.x++; if (v.x > 42){ world.visitor = null; world.nextVisit = now + (8 + Math.random() * 12) * MIN; } }
+  }
+}
+function sprout(x, log, grown){
+  if (world.plants.some(p => Math.abs(p.x - x) < 3)) return;
+  world.plants.push({x, born:Date.now() - (grown ? 4 * MIN : 0), kind:grown ? "flower" : Math.random() < .3 ? "mush" : "flower", col:pick([21, 15, 23, 26, 10])});
+  if (world.plants.length > 6) world.plants.shift();
+  if (log) worldLog(log);
+}
+// ---------- 天空：跟着真实时间变色 ----------
+const SKY_KEYS = [[0, "#151a35"], [4.5, "#1b2148"], [6, "#e8a48c"], [7.5, null], [16.5, null], [18.3, "#ef9a70"], [19.4, "#5b4486"], [20.6, "#1b2148"], [24, "#151a35"]];
+function skyAt(base){
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  let i = 0; while (i < SKY_KEYS.length - 2 && h >= SKY_KEYS[i + 1][0]) i++;
+  const [h0, c0] = SKY_KEYS[i], [h1, c1] = SKY_KEYS[i + 1], k = (h - h0) / (h1 - h0);
+  return mixHex(c0 || base, c1 || base, Math.max(0, Math.min(1, k)));
+}
+function darkness(){ const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h < 5 || h > 20.5 ? 1 : h < 7 ? (7 - h) / 2 : h > 18 ? (h - 18) / 2.5 : 0; }
+function worldRoom(room){
+  if (decorState().bg === "night") return room;
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60, dk = darkness();
+  let bg = skyAt(room.bg);
+  if (world.weather === "rain" || world.weather === "cloud") bg = mixHex(bg, "#8a93a6", world.weather === "rain" ? .35 : .18);
+  const day = h >= 6 && h <= 18.5, p = day ? (h - 6) / 12.5 : ((h < 6 ? h + 24 : h) - 18.5) / 11.5;
+  const sky = {kind:day ? "sun" : "moon", x:.08 + p * .84, y:.42 - Math.sin(p * Math.PI) * .34, alpha:world.weather === "rain" ? .25 : world.weather === "cloud" ? .55 : 1};
+  return {bg, off:dk > .5 ? "rgba(255,255,255,.04)" : room.off, land:room.land ? mixHex(room.land, "#1b2148", dk * .7) : null, sky};
+}
+// ---------- 画在小龙后面的：星星、云、彩虹、植物、水洼 ----------
+function worldDrawBack(L, t){
+  const now = Date.now(), dk = darkness();
+  if (dk > .5) for (let i = 0; i < 12; i++){ if ((i + Math.floor(t / 6)) % 4) bset(L, (i * 17 + 3) % 40, (i * 7 + 1) % 11, i % 3 ? 16 : 15); }
+  if (world.weather === "cloud" || world.weather === "rain"){
+    const off = Math.floor(t / 8);
+    [[4, 2], [24, 4], [14, 1]].forEach(([x0, y0], k) => { const x = ((x0 + off * (k % 2 ? 1 : -1)) % 48 + 48) % 48 - 6; rowsAt2(L, x, y0, [".www..", "wwwwww", ".wwww."], world.weather === "rain" ? 19 : 16); });
+  }
+  wBack.d.fill(0);
+  const W = wBack.W, H = wBack.H;
+  // 雨后的彩虹（1 分钟）：2 倍精度的细彩虹
+  if (world.rainEnd && now - world.rainEnd < MIN && dk < .5){
+    [10, 14, 15, 20, 12, 23].forEach((c, k) => { const R = 34 - k; for (let a = 0; a <= 180; a += 1.5){ const r = a * Math.PI / 180; bsetN(wBack, W / 2 + Math.cos(r) * R * 1.15, H * .78 - Math.sin(r) * R * .9, c); } });
+  }
+  world.puddles.forEach(p => { for (let i = 0; i < p.w * 2; i++){ bsetN(wBack, p.x * 2 + i, H - 3, (i + Math.floor(t / 4)) % 5 ? 12 : 26); if (i > 0 && i < p.w * 2 - 1) bsetN(wBack, p.x * 2 + i, H - 2, 26); } });
+  world.plants.forEach(p => {
+    const age = (now - p.born) / MIN, X = p.x * 2, G = H - 3, sway = Math.round(Math.sin(t / 10 + p.x) * .6);
+    const stem = Math.min(7, 2 + Math.floor(age * 1.5));
+    for (let y = 0; y < stem; y++) bsetN(wBack, X + (y > 3 ? sway : 0), G - y, 20);
+    if (age < 1.5){ bsetN(wBack, X - 1, G - stem + 1, 20); bsetN(wBack, X + 1, G - stem + 2, 20); return; }    // 小芽
+    bsetN(wBack, X - 1, G - 3, 20); bsetN(wBack, X - 2, G - 4, 20); bsetN(wBack, X + 1, G - 2, 20);              // 叶子
+    const tx = X + sway, ty = G - stem;
+    if (p.kind === "mush"){ for (let i = -2; i <= 2; i++){ bsetN(wBack, tx + i, ty, 10); bsetN(wBack, tx + i, ty - 1, Math.abs(i) < 2 ? 10 : 0 || 10); } bsetN(wBack, tx - 1, ty - 1, 16); bsetN(wBack, tx + 1, ty, 16); return; }
+    if (age < 3){ bsetN(wBack, tx, ty - 1, p.col); return; }                                                     // 花苞
+    [[0, -2], [-1, -1], [1, -1], [0, 0], [-1, -2], [1, -2], [0, -3], [-2, -1], [2, -1]].forEach(([dx, dy], i) => bsetN(wBack, tx + dx, ty + dy, i === 0 ? 15 : p.col));
+    bsetN(wBack, tx, ty - 1, 15);
+  });
+  if (world.plants.length || world.puddles.length || (world.rainEnd && now - world.rainEnd < MIN)) blit(L, wBack, 0, 0, false);
+}
+// ---------- 画在小龙前面的：雨、雪、小动物、来串门的朋友 ----------
+function worldDrawFront(L, t){
+  const v = world.visitor;
+  if (v){
+    visS.d.fill(0);
+    drawSpecies(visS, v.sp, 2, {eye:v.phase === "stay" ? "happy" : "normal", mouth:"closed", wing:Math.floor(t / 3) % 2, bob:v.phase !== "stay" ? Math.floor(t / 3) % 2 : 0, t});
+    (PAL[v.sp] || PAL.shadow).forEach((c, i) => { ICON_COL[40 + i] = c; });      // 朋友用它自己的颜色
+    for (let i = 0; i < visS.d.length; i++){ const q = visS.d[i]; if (q >= 1 && q <= 5) visS.d[i] = 39 + q; }
+    blit(L, visS, v.x, 6, v.face > 0);
+    if (v.phase === "stay" && friendLv(v.sp) >= 3 && t % 30 < 15) bicon(L, Math.min(36, v.x + 12), 4, ICON.heart, 10);
+  }
+  wFront.d.fill(0);
+  const W = wFront.W, H = wFront.H, w = world.weather;
+  if (w === "rain") for (let i = 0; i < 26; i++){ const x = (i * 13 + t * 2) % W, y = (i * 23 + t * 5) % H; bsetN(wFront, x, y, 26); bsetN(wFront, x - 1, y + 1, 12); bsetN(wFront, x - 1, y + 2, 12); }
+  if (w === "snow") for (let i = 0; i < 18; i++){ const x = (i * 17 + Math.floor(t / 2) + Math.round(Math.sin(t / 9 + i) * 2)) % W, y = (i * 11 + t) % H; bsetN(wFront, x, y, 16); if (i % 3 === 0){ bsetN(wFront, x + 1, y, 16); bsetN(wFront, x, y + 1, 16); } }
+  world.critters.forEach(c => {
+    const X = Math.round(c.x * 2), Y = Math.round(c.y * 2), f = c.rest > Date.now() ? Math.floor(t / 8) % 2 : Math.floor(t / 2) % 2;
+    if (c.kind === "firefly"){ const on = Math.sin(c.phase) > -.3; if (on){ bsetN(wFront, X, Y, 15); if (Math.sin(c.phase) > .5) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => bsetN(wFront, X + a, Y + b, 24)); } return; }
+    if (c.kind === "bird"){
+      if (c.mode === "ground"){ bsetN(wFront, X, Y, 13); bsetN(wFront, X + 1, Y, 13); bsetN(wFront, X - 1, Y - 1, 13); bsetN(wFront, X + 2, Y - 1, 11); bsetN(wFront, X - 1 + (t % 20 < 4 ? 1 : 0), Y - 2, 13); return; }
+      const up = Math.floor(t / 3) % 2; [[-2, up ? -1 : 0], [-1, up ? -1 : 0], [0, 0], [1, up ? -1 : 0], [2, up ? -1 : 0]].forEach(([a, b]) => bsetN(wFront, X + a, Y + b, 11)); return;
+    }
+    // 蝴蝶：身体 + 两对翅膀，扇动时翅膀收起来
+    bsetN(wFront, X, Y, 11); bsetN(wFront, X, Y + 1, 11);
+    if (f){ [[-2, -1], [-1, -1], [-1, 0], [-2, 1], [1, -1], [2, -1], [1, 0], [2, 1]].forEach(([a, b]) => bsetN(wFront, X + a, Y + b, c.col)); bsetN(wFront, X - 2, Y - 1, 16); }
+    else { [[-1, -1], [-1, 0], [1, -1], [1, 0]].forEach(([a, b]) => bsetN(wFront, X + a, Y + b, c.col)); }
+  });
+  blit(L, wFront, 0, 0, false);
+}
+function rowsAt2(bm, x, y, rows, col){ rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const c = r[i]; if (c !== ".") bset(bm, x + i, y + j, col || DECOR_COL[c]); } }); }
+// ---------- 小龙现在在做什么 + 它心里在想什么（给小龙电视的解说用） ----------
+const DOING = {wander:"散步", decor:"玩摆件", chase:"追蝴蝶", ball:"踢球", dig:"挖土", groom:"梳理自己", you:"看着你", think:"发呆想事情", stargaze:"看星星", nap:"打盹",
+  stretch:"伸懒腰", breath:"练吐息", sneak:"躲在角落", shiver:"冷得发抖", shelter:"躲雨", social:"和朋友玩", plant:"闻小花", forage:"找吃的", catchfly:"扑萤火虫"};
+function doingText(){
+  const n = state.pet.name, f = state.focus;
+  if (petStage() === 0) return "一颗蛋在晃";
+  if (f && f.phase === "focus" && f.goal) return n + "正在" + ({food:"觅食", train:"修炼", adv:"远征", boss:"讨伐", hatch:"孵蛋"}[f.goal] || "陪你专注");
+  if (act === "sleep") return n + "睡着了";
+  if (act === "eat") return n + "在吃东西";
+  if (act === "pet") return n + "被摸得很开心";
+  if (game) return n + "在玩猜方向";
+  const emo = emotion();
+  if (emo.k === "angry") return n + "在生气";
+  if (emo.k === "grumpy" || emo.k === "sulk") return n + "背对着你";
+  if (brain.cur === "social" && world.visitor) return n + "正在和" + SPECIES[world.visitor.sp].name + "玩（" + FRIEND_LV[friendLv(world.visitor.sp)] + "）";
+  return n + "正在" + (DOING[brain.cur] || "发呆");
+}
+// 内心活动：看它最强的需求和周围发生的事
+function innerThought(){
+  if (petStage() === 0) return "（蛋里传来轻轻的心跳）";
+  const n = brain.need, f = state.focus, w = world.weather, v = world.visitor, h = new Date().getHours();
+  if (f && f.phase === "focus") return pick(["你在努力，我也不能偷懒。", "专心的你好帅。", "等你忙完一起玩～"]);
+  if (act === "sleep") return pick(["（梦到了一大堆零食）", "（梦里在飞）", "Zzz……"]);
+  if (v && v.phase === "stay") return friendLv(v.sp) >= 3 ? "和" + SPECIES[v.sp].name + "在一起最开心了！" : "新朋友！要不要请它吃点心？";
+  if (w === "rain") return pick(["雨声好好听。", "雨停了会有彩虹吗？"]);
+  if (w === "snow") return "雪花凉凉的～";
+  if (world.rainEnd && Date.now() - world.rainEnd < MIN) return "彩虹！快看快看！";
+  const top = [["energy", 100 - n.energy, ["有点困了……", "想找个地方打盹。"]], ["play", n.play, ["好想玩……", "有没有球？"]], ["you", n.you, ["你什么时候来摸摸我？", "你在忙吗？"]],
+    ["curious", n.curious, ["那边是什么？", "地下会不会有宝藏？"]], ["cold", n.cold, ["好冷……"]]].sort((a, b) => b[1] - a[1])[0];
+  if (top[1] > 55) return pick(top[2]);
+  if (h >= 22 || h < 5) return "星星好安静。";
+  if (sat() <= 3) return "肚子有点饿……";
+  return pick(["今天天气真好。", "嘿嘿。", "小窝真舒服。", "我很好，你呢？"]);
+}
+
 
 /* ================= 进化 ================= */
 function evolve(){
@@ -3840,6 +4616,14 @@ function focusRewards(min, task, wasStale){
     if (sp === "tide" && hr < 12 && !(d.pomos > 0)) items.push({n:2, why:"早潮"});
     if (sp === "bone" && wasStale) items.push({n:3, why:"复活旧任务"});
     if (sp === "star" && Math.random() < .2) items.push({n:2, why:"幸运星"});
+    if (sp === "bee" && (d.pomos || 0) >= 2) items.push({n:1, why:"勤劳"});
+    if (sp === "jelly" && min >= 45) items.push({n:3, why:"随波·长专注"});
+    if (sp === "shroom" && world.weather === "rain") items.push({n:2, why:"喜雨"});
+    if (sp === "angler" && (hr >= 22 || hr < 6)) items.push({n:2, why:"深夜"});
+    if (sp === "kite" && world.weather === "sun") items.push({n:1, why:"顺风"});
+    if (sp === "lunar" && hr >= 19 && !d.lunar){ d.lunar = true; items.push({n:3, why:"月相"}); }
+    if (sp === "dune" && task && (task.focusMin || 0) - min >= 60) items.push({n:2, why:"埋头苦干"});
+    if (sp === "gear" && min === 25) items.push({n:2, why:"精准"});
   }
   return items;
 }
@@ -3852,6 +4636,7 @@ function taskRewards(task){
   if (n >= 5){ items.push({n:0, why:"大任务：宝物更稀有"}); addScore("focus", 2); }
   if (sp === "storm" && age < 1){ items.push({n:3, why:"闪电完成"}); boost++; }
   if (sp === "rock" && n >= 5){ items.push({n:5, why:"大工程"}); minR = 2; }
+  if (sp === "crystal") minR = Math.max(minR, 2);
   prizes.push(rollTreasure(boost, minR, sp === "star"));
   if (sp === "moss" && age >= 3){ prizes.push(rollTreasure(0)); items.push({n:0, why:"老任务清道夫：多一件宝物"}); }
   if (sp === "plume" && Math.random() < .5){ prizes.push(rollTreasure(0)); items.push({n:0, why:"爱漂亮：多一件宝物"}); }
@@ -3876,9 +4661,10 @@ function checkDailyChest(){
 function renderRewards(){
   const d = daily(), tr = TRAITS[state.pet.species];
   pips($("dailyPips"), Math.min(DAILY_GOAL, d.pomos || 0), DAILY_GOAL);
+  if ($("rbSum")) $("rbSum").textContent = "今日 " + Math.min(DAILY_GOAL, d.pomos || 0) + "/" + DAILY_GOAL + " · 币 " + (state.coins || 0);
   $("dailyWord").textContent = d.chest ? "宝箱已领" : (d.pomos || 0) + "/" + DAILY_GOAL + " 个番茄";
   const sc = state.pet.score, st4 = petStage() === 4;
-  $("evoWord").textContent = st4 ? "已经进化成「" + FORMS[state.pet.form || "normal"].name + "」" : "看属性决定，长成成龙时揭晓" + ((sc.rage || 0) ? "（放弃和生气会让它变暴躁）" : "");
+  $("evoWord").textContent = st4 ? "已经进化成「" + formName(state.pet.species, state.pet.form || "normal") + "」" : "看属性决定，长成成龙时揭晓" + ((sc.rage || 0) ? "（放弃和生气会让它变暴躁）" : "");
   $("pomoWord").textContent = (d.pomos || 0) ? "🍅".repeat(Math.min(8, d.pomos)) + "（" + d.pomos + " 个）" + (d.gaveUp ? "　放弃 " + d.gaveUp + " 次" : "") : "还没有。专注 " + MIN_POMO + " 分钟以上算一个" + (d.gaveUp ? "　放弃 " + d.gaveUp + " 次" : "");
   renderPlay();
   $("perkTag").textContent = tr.tag;
@@ -4219,12 +5005,14 @@ $("guideBtn").addEventListener("click", () => startGuide(state.needEgg ? 0 : sta
 
 /* ================= 带龙去探险（跑酷小游戏） ================= */
 const EXP_W = 64, EXP_H = 32, GROUND = 28;
-const FLYERS = ["shadow", "storm", "plume", "cloud", "star", "bone"];
+const FLYERS = ["shadow", "storm", "plume", "cloud", "star", "bone", "bee", "jelly", "kite", "angler"];
 const EXP_PERK = {
   shadow:"有翅膀：可以二段跳", flame:"跑得快：分数和宝石更多，但更难躲", moss:"跑得慢：更容易躲开障碍",
   frost:"腿长：跳得更高", storm:"会飞：可以二段跳", tide:"会游：跳得更远（落得慢）",
   plume:"羽毛翅膀：可以二段跳", cloud:"会飘：二段跳，而且落得很慢", bone:"幽灵：多一条命，还能二段跳",
-  rock:"岩甲：撞碎石头不受伤，还能捡到宝石", star:"幸运星：宝石出现得更多，还能二段跳"
+  rock:"岩甲：撞碎石头不受伤，还能捡到宝石", star:"幸运星：宝石出现得更多，还能二段跳",
+  bee:"会飞：可以二段跳", jelly:"会漂：二段跳，落得很慢", shroom:"矮胖：跑得慢一点，更好躲", crystal:"水晶甲：撞碎石头不受伤", angler:"会游：二段跳",
+  kite:"乘风：二段跳，落得很慢", forge:"铁身体：撞碎石头不受伤", lunar:"兔子腿：跳得更高", dune:"钻沙：跑得慢一点，更好躲", gear:"发条：跑得快，宝石更多"
 };
 let exRun = null, exIv = null;
 
@@ -4256,7 +5044,7 @@ function startRun(){
   if (!canPlay()) return;
   const sp = state.pet.species;
   exRun = {sp, t:0, dist:0, y:GROUND, vy:0, jumps:0, buf:0, lives:sp === "bone" ? 2 : 1, inv:0, gems:0, obs:[], gemList:[], nextObs:70, nextGem:24,
-    speed:sp === "flame" ? 1 : sp === "moss" ? .72 : .85, smashed:0, over:false};
+    speed:sp === "flame" || sp === "gear" ? 1 : sp === "moss" || sp === "shroom" || sp === "dune" ? .72 : .85, smashed:0, over:false};
   $("exStart").hidden = true; $("exJump").hidden = false; $("exJump").focus();
   clearInterval(exIv); exIv = setInterval(exTick, 50);
   if (musicOn){ Music.pat = null; }
@@ -4265,19 +5053,19 @@ function exJump(){
   const r = exRun; if (!r || r.over) return;
   const canDouble = FLYERS.indexOf(r.sp) >= 0;
   if (r.jumps === 0 || (r.jumps === 1 && canDouble)){
-    r.vy = r.jumps === 1 ? EX_JV2 : r.sp === "frost" ? EX_JV - .4 : EX_JV;
+    r.vy = r.jumps === 1 ? EX_JV2 : r.sp === "frost" || r.sp === "lunar" ? EX_JV - .4 : EX_JV;
     r.jumps++; r.buf = 0; tone(r.jumps === 1 ? 660 : 880, 0, .06, "square", .05);
   } else r.buf = 5;   // 快落地时按的跳，落地后马上跳起来
 }
 // 这个速度下，跳一次在空中能飘多远（障碍之间至少留这么宽，加上落地后反应的距离）
-function exAirDist(spd, sp){ const jv = sp === "frost" ? EX_JV - .4 : EX_JV, g = (sp === "cloud" || sp === "tide") ? (EX_GRAV + .17) / 2 : EX_GRAV; return spd * (-2 * jv / g); }
+function exAirDist(spd, sp){ const jv = sp === "frost" || sp === "lunar" ? EX_JV - .4 : EX_JV, g = ["cloud", "tide", "jelly", "kite"].includes(sp) ? (EX_GRAV + .17) / 2 : EX_GRAV; return spd * (-2 * jv / g); }
 function exTick(){
   const r = exRun; if (!r || r.over) return;
   r.t++;
   const sp = r.sp, spd = Math.min(EX_MAXSPD, r.speed + r.dist * .00035);
   r.dist += spd;
   // 物理
-  const grav = (sp === "cloud" || sp === "tide") && r.vy > 0 ? .17 : EX_GRAV;
+  const grav = ["cloud", "tide", "jelly", "kite"].includes(sp) && r.vy > 0 ? .17 : EX_GRAV;
   r.vy += grav; r.y += r.vy;
   if (r.y >= GROUND){ r.y = GROUND; r.vy = 0; r.jumps = 0; if (r.buf > 0) exJump(); }
   if (r.buf > 0) r.buf--;
@@ -4296,14 +5084,14 @@ function exTick(){
   r.obs = r.obs.filter(o => o.x > -6); r.gemList = r.gemList.filter(g => g.x > -4 && !g.got);
   // 碰撞：宝石用大一点的框（好捡），障碍用小一点的框（擦边不算）
   const py1 = r.y, gx0 = 8, gx1 = 20, gy0 = r.y - 13;
-  r.gemList.forEach(g => { if (g.x + 2 >= gx0 && g.x <= gx1 && g.y + 2 >= gy0 && g.y <= py1){ g.got = true; r.gems += sp === "flame" ? 2 : 1; tone(1320, 0, .05, "square", .04); } });
+  r.gemList.forEach(g => { if (g.x + 2 >= gx0 && g.x <= gx1 && g.y + 2 >= gy0 && g.y <= py1){ g.got = true; r.gems += sp === "flame" || sp === "gear" ? 2 : 1; tone(1320, 0, .05, "square", .04); } });
   const px0 = EX_BOX.x0, px1 = EX_BOX.x1, py0 = r.y - EX_BOX.top;
   if (r.inv > 0) r.inv--;
   else r.obs.forEach(o => {
     if (o.hit) return;
     if (o.x + o.w - 1 >= px0 && o.x <= px1 && o.y + o.h - 1 >= py0 && o.y <= py1 - 1){
       o.hit = true;
-      if (sp === "rock" && o.type === "rock"){ r.smashed++; r.gems += 2; tone(180, 0, .08, "sawtooth", .06); return; }
+      if ((sp === "rock" || sp === "crystal" || sp === "forge") && o.type === "rock"){ r.smashed++; r.gems += 2; tone(180, 0, .08, "sawtooth", .06); return; }
       r.lives--; r.inv = 30; sfx.angry();
       if (r.lives <= 0) endRun();
     }
@@ -4459,6 +5247,7 @@ function finishFocus(){
     if (min >= 5) state.pendingDiary = {min, goal:res.goal, gain, stage:petStage()};
     if (real){
       addScore("focus", 2); state.stats.pomos = (state.stats.pomos || 0) + 1;
+      { const hh = new Date().getHours(); if (hh >= 22 || hh < 6) state.stats.nightPomos = (state.stats.nightPomos || 0) + 1; }
       const d = daily(); d.pomos = (d.pomos || 0) + 1; rec.p++;
       if (t) t.pomos = (t.pomos || 0) + 1;
       state.setCount = (state.setCount || 0) + 1;
@@ -4678,6 +5467,24 @@ function setTab(tab, noScroll){
   else if (tab === "focus") renderFocus();
 }
 document.querySelectorAll("#tabbar button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+// ---------- 子分页：冒险 / 收藏 / 记录里再分几块，一次只看一块 ----------
+const SUB_DEFAULT = {adv:"boss", dex:"shop", record:"together"};
+function setSub(group, key){
+  if (!key){ try { key = localStorage.getItem("dragon-snack-sub-" + group); } catch(e){} }
+  if (!document.querySelector('.subpage[data-group="' + group + '"][data-sub="' + key + '"]')) key = SUB_DEFAULT[group];
+  document.querySelectorAll('.subpage[data-group="' + group + '"]').forEach(el => el.classList.toggle("sub-on", el.dataset.sub === key));
+  document.querySelectorAll('.subtabs[data-group="' + group + '"] button').forEach(b => b.setAttribute("aria-selected", String(b.dataset.sub === key)));
+  try { localStorage.setItem("dragon-snack-sub-" + group, key); } catch(e){}
+}
+document.querySelectorAll(".subtabs").forEach(bar => bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { setSub(bar.dataset.group, b.dataset.sub); window.scrollTo({top:0}); })));
+Object.keys(SUB_DEFAULT).forEach(g => setSub(g));
+function goAdv(sub){ setSub("adv", sub); setTab("adv"); }
+// 奖励板、设置：记住展开还是收起
+["rewardsBox", "setBox"].forEach(id => {
+  const el = $(id); if (!el) return;
+  try { const v = localStorage.getItem("dragon-snack-fold-" + id); if (v != null) el.open = v === "1"; } catch(e){}
+  el.addEventListener("toggle", () => { try { localStorage.setItem("dragon-snack-fold-" + id, el.open ? "1" : "0"); } catch(e){} });
+});
 $("minibar").addEventListener("click", () => setTab("dragon"));
 matchMedia("(max-width:840px)").addEventListener("change", () => setTab(curTab, true));
 // 手机上不在「小龙」页时，顶上有一条小龙状态条
